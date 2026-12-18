@@ -1,0 +1,9 @@
+[project]
+name = "citizix-scripts"
+version = "0.1.0"
+description = "Content/SEO/OG-image tooling for the citizix.com Hugo site. Run from the repo root with `uv run --project scripts scripts/<name>.py`."
+requires-python = ">=3.14"
+dependencies = [
+    # Only generate_og_image.py needs a third party lib (Pillow); the rest are stdlib.
+    "pillow>=12.3.0",
+]

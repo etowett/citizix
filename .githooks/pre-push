@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# pre-push: run the same checks CI runs, before the push instead of after it.
+#
+# Catches the class of bug that a plain `hugo` build does not: a link to a post
+# that exists in content/ but is never rendered (draft, future-dated), which
+# builds clean locally and then fails the lychee job in CI.
+#
+# Enable once per clone (git does not track .git/hooks):
+#     make hooks     # -> git config core.hooksPath .githooks
+#
+# Takes ~5s on a full 1186-page build. Bypass with `git push --no-verify`.
+set -uo pipefail
+
+# Nothing to validate when we are only deleting a remote ref: git feeds us a
+# local sha of all-zeros, and there is no worktree state the push would publish.
+deleting_only=true
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+	case "$local_sha" in
+	"" | *[!0]*) deleting_only=false ;;
+	esac
+done
+[ "$deleting_only" = true ] && exit 0
+
+echo "pre-push: running CI checks (build, content sanity, link check)..."
+
+if ! make check; then
+	cat >&2 <<-'EOF'
+
+		pre-push: checks failed — push aborted.
+
+		Fix the errors above and try again. A [ERROR] from the link check usually
+		means a link points at a post that is `draft: true`, future-dated, or whose
+		`url:` does not match — Hugo skips those, so the link dangles.
+
+		To push anyway (CI will still run these):  git push --no-verify
+	EOF
+	exit 1
+fi
+
+exit 0

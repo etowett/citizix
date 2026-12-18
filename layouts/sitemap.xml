@@ -1,0 +1,52 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  {{ range .Data.Pages }}
+  {{- /* Thin taxonomy terms (< 3 posts) are noindex (head/custom.html); keep them out too. */ -}}
+  {{- if and (ne .Kind "sitemap") (not (and (eq .Kind "term") (lt (len .Pages) 3))) -}}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- end }}
+    {{- with .Sitemap.ChangeFreq }}
+    <changefreq>{{ . }}</changefreq>
+    {{- else }}
+      {{- if eq .Kind "page" }}
+    <changefreq>monthly</changefreq>
+      {{- else if eq .Kind "section" }}
+    <changefreq>weekly</changefreq>
+      {{- else if eq .Kind "home" }}
+    <changefreq>daily</changefreq>
+      {{- end }}
+    {{- end }}
+    {{- if ge .Sitemap.Priority 0.0 }}
+    <priority>{{ .Sitemap.Priority }}</priority>
+    {{- else }}
+      {{- if eq .Kind "home" }}
+    <priority>1.0</priority>
+      {{- else if eq .Kind "section" }}
+    <priority>0.8</priority>
+      {{- else if .IsPage }}
+        {{- if .Params.featured }}
+    <priority>0.9</priority>
+        {{- else if lt (now.Sub .Date).Hours 720 }}
+    <priority>0.8</priority>
+        {{- else }}
+    <priority>0.6</priority>
+        {{- end }}
+      {{- else }}
+    <priority>0.5</priority>
+      {{- end }}
+    {{- end }}
+    {{- with .Params.image }}
+    <image:image>
+      <image:loc>{{ . | absURL }}</image:loc>
+      <image:title>{{ $.Title }}</image:title>
+    </image:image>
+    {{- end }}
+  </url>
+  {{- end -}}
+  {{ end }}
+</urlset>

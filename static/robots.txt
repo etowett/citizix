@@ -1,0 +1,23 @@
+User-agent: *
+Disallow: /search/
+Disallow: /page/
+Disallow: /*?*utm_source=*
+Disallow: /*?*utm_medium=*
+Disallow: /*?*utm_campaign=*
+Disallow: /*?amp=*
+Disallow: /*?noamp=*
+Disallow: /*&amp=*
+Disallow: /*?customize_changeset_uuid=*
+Disallow: /*?customize_autosaved=*
+Disallow: /*?ez_force_cookie_consent=*
+Disallow: /*?nonamp=*
+Allow: /
+
+# Prevent aggressive crawlers from overloading server
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+Sitemap: https://citizix.com/sitemap.xml

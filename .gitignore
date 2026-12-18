@@ -1,0 +1,20 @@
+public
+resources
+assets/jsconfig.json
+.hugo_build.lock
+
+.DS_Store
+
+# Python / uv (scripts/) — pyproject.toml, uv.lock, .python-version ARE committed
+.venv/
+__pycache__/
+*.pyc
+
+# Claude Code local scratch (e.g. generated PR descriptions)
+.claude/local/
+
+# SEO fix backups (originals preserved in git history)
+seo-backups/
+seo-descriptions.json
+seo-targets.txt
+seo-targets-missing.txt

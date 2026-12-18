@@ -1,0 +1,64 @@
+name: Test changes
+
+on: pull_request
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test Citizix
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 2
+
+      - name: Initialize Git submodules
+        run: git submodule update --init --recursive
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+
+      - name: Build (production, fail on warnings)
+        run: |
+          make hugo
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Content sanity (drafts/future/expired)
+        run: make content-sanity
+
+      - name: Link check (internal links and #fragments in public/)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >
+            --verbose
+            --no-progress
+            --include-fragments=anchor-only
+            --index-files index.html
+            --exclude "(?i)^https?://"
+            --root-dir public
+            public/**/*.html
+
+      - name: Markdown lint (content + docs)
+        continue-on-error: true
+        uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: |
+            README.md
+            content/**/*.md
+
+      - name: Spellcheck (codespell)
+        continue-on-error: true
+        uses: codespell-project/actions-codespell@v2
+        with:
+          path: "content"

@@ -1,0 +1,61 @@
+{{- /* Thin tag/category pages (< 3 posts): GSC shows ~70% of them not indexed and they
+       dilute crawl on a site Google already crawls sparingly. Keep links followable. */ -}}
+{{- if and (eq .Kind "term") (lt (len .Pages) 3) -}}
+<meta name="robots" content="noindex, follow">
+{{- end -}}
+{{- /* Add JSON-LD structured data for SEO */ -}}
+{{- partial "head/schema.html" . -}}
+{{- /*
+    OpenGraph / Twitter image fallback.
+    The theme's opengraph providers only emit og:image / twitter:image when
+    `.Params.image` resolves via `partial "helper/image"`, which uses
+    `.Resources.Get` and therefore only finds page-bundle resources, not files
+    in static/. To guarantee a social share image on every page (including the
+    homepage, whose `image` points at a static/ file), emit a fallback here from
+    params.defaultImage.opengraph.src whenever the theme produced no image.
+*/ -}}
+{{- $themeImage := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) -}}
+{{- if not $themeImage -}}
+    {{- with .Site.Params.defaultImage.opengraph -}}
+        {{- if and .enabled .src -}}
+            {{- $src := .src -}}
+            {{- $url := cond .local ($src | relURL) (absURL $src) -}}
+            <meta property="og:image" content="{{ $url }}">
+            <meta name="twitter:card" content="{{ $.Site.Params.opengraph.twitter.card | default "summary_large_image" }}">
+            <meta name="twitter:image" content="{{ $url }}">
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- /* Admonition shortcode styles (tip, note, warning, danger, success) */ -}}
+<style>
+.admonition {
+  margin: 1.5em 0;
+  padding: 0;
+  border-radius: 4px;
+  border-inline-start: 4px solid;
+  background: var(--blockquote-background-color, rgb(248 248 248));
+  overflow: hidden;
+}
+.admonition-title {
+  font-weight: 600;
+  padding: 0.5em 1em;
+  margin: 0;
+}
+.admonition-content {
+  padding: 0.5em 1em 1em;
+  margin: 0;
+}
+.admonition-content p:last-child { margin-bottom: 0; }
+.admonition-tip { border-color: #198754; }
+.admonition-tip .admonition-title { background: rgba(25, 135, 84, 0.1); color: #198754; }
+.admonition-note { border-color: #0d6efd; }
+.admonition-note .admonition-title { background: rgba(13, 110, 253, 0.1); color: #0d6efd; }
+.admonition-warning { border-color: #ffc107; }
+.admonition-warning .admonition-title { background: rgba(255, 193, 7, 0.2); color: #856404; }
+.admonition-danger { border-color: #dc3545; }
+.admonition-danger .admonition-title { background: rgba(220, 53, 69, 0.1); color: #dc3545; }
+.admonition-success { border-color: #198754; }
+.admonition-success .admonition-title { background: rgba(25, 135, 84, 0.1); color: #198754; }
+[data-scheme="dark"] .admonition { background: rgb(55 55 55); }
+[data-scheme="dark"] .admonition-warning .admonition-title { color: #ffc107; }
+</style>

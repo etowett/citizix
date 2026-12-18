@@ -1,0 +1,11 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- $title := .Get "title" | default (humanize $type) -}}
+{{- $open := .Get "open" | default "true" -}}
+{{- $content := .Inner | markdownify -}}
+
+<div class="admonition admonition-{{ $type }}" role="note">
+  <div class="admonition-title">{{ $title }}</div>
+  <div class="admonition-content">
+    {{ $content }}
+  </div>
+</div>

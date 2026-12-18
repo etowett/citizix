@@ -1,0 +1,52 @@
+version: 2
+
+# Dependabot version updates for citizix.com.
+#
+# Two ecosystems are watched:
+#   - uv      -> scripts/ (the self-contained uv project; pyproject.toml + uv.lock)
+#   - actions -> .github/workflows/ (action versions drift badly when hand-pinned)
+#
+# The theme lives in themes/hugo-theme-stack as a git submodule. It is deliberately
+# NOT watched here: submodule bumps pull in template changes that need a visual
+# check against a local `make serve`, not an auto-merged PR.
+
+updates:
+  # Python tooling in scripts/. Uses the native "uv" ecosystem (GA since March
+  # 2025), NOT "pip" — it reads pyproject.toml and updates uv.lock directly, so
+  # the lockfile stays consistent with what `uv run --project scripts` resolves.
+  - package-ecosystem: "uv"
+    directory: "/scripts"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    open-pull-requests-limit: 5
+    groups:
+      # One PR per week for routine bumps instead of one per package. Majors are
+      # excluded so a breaking change always arrives as its own reviewable PR.
+      python-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # GitHub Actions used by the CI, external-link, and lint workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"

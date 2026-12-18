@@ -1,0 +1,3 @@
+---
+title: AlmaLinux 10
+---

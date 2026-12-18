@@ -1,0 +1,6 @@
+// Local SCSS, imported last by the theme's style.scss.
+
+// #131: off the homepage the sidebar site name is a <p>, not an <h1>; keep the h1 weight.
+.site-name {
+    font-weight: bold;
+}

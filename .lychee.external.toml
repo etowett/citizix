@@ -1,0 +1,60 @@
+# lychee config for the EXTERNAL link sweep (make link-check-external, and the
+# weekly workflow). The per-PR check in `make link-check` stays internal-only and
+# does not use this file — external checks are too slow and too flaky to gate a
+# pull request on.
+
+# Be gentle: several of these hosts rate-limit, and a sweep of ~8,400 links that
+# hammers them produces failures that say nothing about our content.
+max_concurrency = 6
+timeout = 20
+max_retries = 2
+retry_wait_time = 3
+
+# Treat a redirect as success. Upstream projects reorganise docs constantly; a
+# 301 to the new location is not link rot.
+accept = ["200..=299", "429"]
+
+# Send a real browser UA. A default UA gets 403 from Cloudflare-fronted sites.
+user_agent = "Mozilla/5.0 (compatible; citizix-linkcheck/1.0; +https://citizix.com)"
+
+exclude = [
+  # Our own site. Internal links are root-relative (#75) and checked on every PR by
+  # `make link-check` against the local build. Sweeping citizix.com from CI also hits
+  # Cloudflare hundreds of times in a burst and produces spurious 500s.
+  "^https?://(www\\.)?citizix\\.com",
+
+  # Example subdomains used in tutorials — these hosts do not exist.
+  "^https?://(example|site1|blog|community|gitlab|grafana)\\.citizix\\.com",
+
+  # Placeholder hosts used in tutorials. localhost/127.0.0.1 are deliberately
+  # left as real links in content because they resolve for a reader following
+  # along on their own machine; they can never resolve from CI.
+  "^https?://localhost",
+  "^https?://127\\.0\\.0\\.1",
+  "^https?://(?i)server[_-]?ip",
+  "^https?://your[.\\-_]",
+  "^https?://kubernetes\\.default\\.svc",
+
+  # Sites that block automated checkers but work fine in a browser. Verified by
+  # hand — each returns 403/400 to a checker and 200 to a real visitor. Removing
+  # one of these means someone has to re-verify it manually first.
+  "^https://www\\.opencart\\.com",           # Cloudflare JS challenge, 403 even with a browser UA
+  "^https?://dev\\.mysql\\.com",             # 403 to non-browser clients
+  "^https://slack\\.com/create",
+  "^https://gitlab\\.com/-/profile",         # requires auth
+  "^https://build\\.opensuse\\.org",
+  "^https://www\\.cyberciti\\.biz",
+  "^https://bit\\.ly/",                      # shortener, 403s checkers
+  "^https://passhulk\\.com",
+  "^https://m\\.do\\.co/",                   # DigitalOcean referral: 400 to checkers, 200 in a browser
+  "^https://www\\.hashicorp\\.com",          # aggressive rate limiting
+  "^https://console\\.developers\\.google\\.com",  # auth redirect
+  "^https://hub\\.docker\\.com/settings",    # auth redirect
+  "^https://platform\\.robusta\\.dev/",      # app behind login
+  "^https://community\\.bitwarden\\.com",    # Discourse forum, 403 to checkers
+  "^https://www\\.freedesktop\\.org",        # returns 418 to non-browser clients
+  "^https://launchpad\\.net",                # does not answer automated clients at all (curl times out at 45s)
+  "^https://(www|dash)\\.cloudflare\\.com",   # bot protection: 403 / HTTP2 reset to checkers and curl, loads in a browser (checked 2026-11-03)
+  "^https://medium\\.com",                    # JS challenge: 403 to every non-browser client (checked 2026-11-03)
+  "^https://(www\\.)?ffmpeg\\.org",           # HTTPS intermittently times out from CI and locally; http:// and trac.ffmpeg.org answer (checked 2026-11-03)
+]

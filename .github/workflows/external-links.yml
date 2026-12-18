@@ -1,0 +1,94 @@
+name: External links
+
+# Outbound link rot, checked on a schedule rather than per-PR.
+#
+# This is deliberately NOT part of the PR job. External checks take ~80s against
+# ~8,400 links, hit rate limits, and fail for reasons unrelated to the change
+# under review — a vendor moving their docs, a site being down. A red X nobody
+# can act on trains people to ignore CI. So: run it weekly, and open an issue
+# when something actually rots.
+#
+# Exclusions (sites that block checkers but work in a browser) live in
+# .lychee.external.toml, next to the reasoning for each one.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check outbound links
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Initialize Git submodules
+        run: git submodule update --init --recursive
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+
+      - name: Build
+        run: make hugo
+
+      - name: Check external links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >
+            --no-progress
+            --config .lychee.external.toml
+            --root-dir public
+            public/**/*.html
+          output: lychee-report.md
+          fail: false # handled below, so a failure still produces a readable issue
+
+      # One tracking issue, updated in place. Without issue-number the action opens a
+      # new issue every week (13 duplicates piled up before this was fixed).
+      - name: Find the open tracking issue
+        id: tracking
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label link-rot \
+                --search 'in:title "Broken outbound links detected"' --json number -q '.[0].number')
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the tracking issue
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v6
+        with:
+          title: Broken outbound links detected
+          content-filepath: lychee-report.md
+          issue-number: ${{ steps.tracking.outputs.number }}
+          labels: |
+            link-rot
+            automated
+
+      - name: Close the tracking issue when the sweep is clean
+        if: steps.lychee.outputs.exit_code == 0 && steps.tracking.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close "${{ steps.tracking.outputs.number }}" --repo "$GITHUB_REPOSITORY" --comment "Weekly sweep is clean (run ${{ github.run_id }})."
+
+      - name: Fail the run if links are broken
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          echo "::error::lychee found broken outbound links — see the tracking issue"
+          exit 1

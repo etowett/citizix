@@ -1,0 +1,13 @@
+{{/* Local override of the theme partial. The only change from upstream is
+     compiling with Dart Sass instead of LibSass: Hugo 0.169 logs LibSass as a
+     deprecation WARN, which --panicOnWarning turns into a failed build, and
+     LibSass is due to be removed outright. Needs the `sass` binary on PATH
+     (build.sh installs it on CI and Cloudflare). The theme still uses @import
+     and global map-get, so those two Dart Sass deprecations are silenced.
+
+     Keep this file in sync with
+     themes/hugo-theme-stack/layouts/_partials/head/style.html on theme upgrades. */}}
+{{ $opts := dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin") }}
+{{ $sass := resources.Get "scss/style.scss" }}
+{{ $style := $sass | css.Sass $opts | minify | resources.Fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">

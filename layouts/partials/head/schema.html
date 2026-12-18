@@ -1,0 +1,123 @@
+{{- /*
+  JSON-LD structured data.
+
+  Build the whole object as a map and serialise it once with `jsonify`, then mark
+  the result `safeJS`. Do NOT interpolate `{{ .Foo | jsonify }}` into a
+  hand-written JSON literal: inside `<script type="application/ld+json">` Go's
+  html/template treats the body as a JS context and re-escapes jsonify's
+  already-quoted output, producing double-encoded values such as
+  "headline":"\"How to …\"" and a "datePublished" that is not a valid ISO 8601
+  date. That affected all 493 article pages — see issue #61.
+
+  `articleBody` is deliberately absent. It duplicated the entire article
+  plaintext into every page (~432 B gzip each) for no verified SEO benefit.
+
+  `keywords` is deliberately absent too. Search engines do not use it, and the
+  matching <meta name="keywords"> was dropped in layouts/_partials/head/head.html
+  for the same reason. Existing keywords front matter is retained but unused.
+*/ -}}
+
+{{- /* Posts only (#131): static pages (about, contact, privacy, search) are not
+     Articles, so they get no Article object. */ -}}
+{{- if and .IsPage (eq .Section "post") -}}
+  {{- $image := dict
+      "@type" "ImageObject"
+      "url" (absURL "/og-default.png")
+      "width" 1200
+      "height" 630
+  -}}
+  {{- with .Params.image -}}
+    {{- $image = dict "@type" "ImageObject" "url" (. | absURL) -}}
+  {{- end -}}
+
+  {{- $author := dict
+      "@type" "Person"
+      "name" (.Params.author | default site.Params.author.name | default "Citizix")
+  -}}
+  {{- with site.Params.author.url -}}
+    {{- $author = merge $author (dict "url" .) -}}
+  {{- end -}}
+
+  {{- $description := .Description -}}
+  {{- if not $description -}}
+    {{- $description = .Summary | plainify | truncate 160 -}}
+  {{- end -}}
+
+  {{- $schema := dict
+      "@context" "https://schema.org"
+      "@type" "Article"
+      "headline" .Title
+      "description" $description
+      "image" $image
+      "author" $author
+      "publisher" (dict
+        "@type" "Organization"
+        "name" site.Title
+        "logo" (dict
+          "@type" "ImageObject"
+          "url" (absURL "/android-chrome-512x512.png")
+          "width" 512
+          "height" 512
+        )
+      )
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  -}}
+
+  {{- with .Section -}}
+    {{- $schema = merge $schema (dict "articleSection" (title .)) -}}
+  {{- else -}}
+    {{- $schema = merge $schema (dict "articleSection" "Technology") -}}
+  {{- end -}}
+  {{- with .WordCount -}}
+    {{- $schema = merge $schema (dict "wordCount" .) -}}
+  {{- end -}}
+  {{- with .Params.categories -}}
+    {{- $schema = merge $schema (dict "genre" (index . 0)) -}}
+  {{- end -}}
+
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+
+{{- else if .IsHome -}}
+  {{- $publisher := dict
+      "@type" "Organization"
+      "name" site.Title
+      "logo" (dict
+        "@type" "ImageObject"
+        "url" (absURL "/android-chrome-512x512.png")
+        "width" 512
+        "height" 512
+      )
+  -}}
+  {{- $website := dict
+      "@context" "https://schema.org"
+      "@type" "WebSite"
+      "name" site.Title
+      "url" site.BaseURL
+      "description" (site.Params.description | default site.Params.languages.en.params.description)
+      "publisher" $publisher
+      "potentialAction" (dict
+        "@type" "SearchAction"
+        "target" (dict
+          "@type" "EntryPoint"
+          "urlTemplate" (printf "%ssearch?keyword={search_term_string}" site.BaseURL)
+        )
+        "query-input" "required name=search_term_string"
+      )
+  -}}
+  {{- $organization := dict
+      "@context" "https://schema.org"
+      "@type" "Organization"
+      "name" site.Title
+      "url" site.BaseURL
+      "logo" (absURL "/android-chrome-512x512.png")
+      "sameAs" (slice
+        "https://twitter.com/citizixdotcom"
+        "https://github.com/citizix"
+      )
+  -}}
+
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ $organization | jsonify | safeJS }}</script>
+{{- end -}}

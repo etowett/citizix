@@ -1,0 +1,71 @@
+# Cloudflare redirects (first match wins). Sources: GA4 404 report, 365 days to 2026-11-01.
+# Static rules first: Cloudflare matches them faster than rules that follow a splat or placeholder.
+
+# Mistyped or renamed post slugs
+/how-to-set-up-an-sftp-server-on-debian-ll-server/ /how-to-set-up-an-sftp-server-on-debian-11-server/ 301
+/how-to-add-a-host-to-zabbix-server-for-monitoring/ /how-to-add-host-in-zabbix-server-to-monitor/ 301
+/how-to-install-and-configure-zabbix-server-6-on-rocky-linux/ /how-to-install-and-configure-zabbix-server-6-on-rocky-linux-alma-linux-9/ 301
+/how-to-setup-and-initialize-mysql-server-on-ubuntu-22-04-using-ansible/ /how-to-setup-and-initialize-mysql-server-on-ubuntu-22.04-using-ansible/ 301
+/running-postgresql-14-with-docker-and-docker-compose/ /how-to-run-postgresql-with-docker-and-docker-compose/ 301
+/running-postgresql-14-with-docker-and-docker-compose /how-to-run-postgresql-with-docker-and-docker-compose/ 301
+/how-to-run-redis-6-with-docker-and-docker-compose/ /how-to-run-redis-with-docker-and-docker-compose/ 301
+/how-to-run-redis-6-with-docker-and-docker-compose /how-to-run-redis-with-docker-and-docker-compose/ 301
+
+# Post published with a ".md" url (served as text/markdown); Bing still cites it (#160)
+/how-to-setup-and-run-aws-lambda-as-crons-with-eventsbridge.md /how-to-setup-and-run-aws-lambda-as-crons-with-eventsbridge/ 301
+
+# Consolidated duplicates (#137)
+/how-to-install-and-enable-epel-repository-on-rocky-linux-centos-8/ /how-to-install-and-enable-epel-repo-on-rocky-alma-linux-9/ 301
+/how-to-install-and-enable-epel-repository-on-rocky-linux-centos-8 /how-to-install-and-enable-epel-repo-on-rocky-alma-linux-9/ 301
+/how-to-install-and-enable-remi-repository-in-alma-rocky-linux-8-9/ /how-to-install-and-enable-remi-repository-in-centos-6-7-8/ 301
+/how-to-install-and-enable-remi-repository-in-alma-rocky-linux-8-9 /how-to-install-and-enable-remi-repository-in-centos-6-7-8/ 301
+/how-to-install-and-configure-postgres-13-on-centos-8/ /how-to-install-and-configure-postgres-17-on-rocky-alma-linux-9/ 301
+/how-to-install-and-configure-postgres-14-on-centos-8/ /how-to-install-and-configure-postgres-17-on-rocky-alma-linux-9/ 301
+/how-to-install-and-configure-postgres-14-on-alma-linux-9/ /how-to-install-and-configure-postgres-17-on-rocky-alma-linux-9/ 301
+/how-to-install-and-configure-postgres-14-on-fedora-34/ /how-to-install-and-configure-postgres-17-on-rocky-alma-linux-9/ 301
+/how-to-install-and-configure-postgres-15-on-rocky-alma-linux-9/ /how-to-install-and-configure-postgres-17-on-rocky-alma-linux-9/ 301
+/how-to-install-and-configure-postgres-13-ubuntu-20-04/ /how-to-install-and-configure-postgres-14-ubuntu-22-04/ 301
+/how-to-install-and-configure-docker-on-debian-11/ /how-to-install-and-use-docker-on-ubuntu-26-04/ 301
+/how-to-install-and-use-docker-on-ubuntu-20-04/ /how-to-install-and-use-docker-on-ubuntu-26-04/ 301
+
+# Consolidated duplicates, batch 2 (#137)
+/how-to-install-and-set-up-jenkins-in-centos-8/ /how-to-install-and-set-up-jenkins-in-rocky-linux-alma-linux-9/ 301
+/how-to-install-and-set-up-jenkins-in-debian-11/ /how-to-install-and-configure-jenkins-in-ubuntu-22-04/ 301
+/how-to-install-and-set-up-jenkins-in-freebsd-13/ /how-to-install-and-configure-jenkins-in-ubuntu-22-04/ 301
+/installing-and-setting-up-jenkins-on-ubuntu-20-04/ /how-to-install-and-configure-jenkins-in-ubuntu-22-04/ 301
+/how-to-install-and-configure-mongodb-5-on-debian-11/ /how-to-install-and-configure-mongodb-6-on-ubuntu-22-04/ 301
+/how-to-install-and-configure-mongodb-5-on-ubuntu-20-04/ /how-to-install-and-configure-mongodb-6-on-ubuntu-22-04/ 301
+/how-to-install-mongodb-5-on-fedora-34-35/ /how-to-install-and-configure-mongodb-6-on-rocky-linux-alma-linux-9/ 301
+/installing-and-setting-up-php-and-nginx-on-ubuntu-20-04/ /how-to-install-and-set-up-php-and-nginx-lemp-on-ubuntu-22-04/ 301
+/how-to-install-and-set-up-php-and-nginx-lemp-on-ubuntu-20-04/ /how-to-install-and-set-up-php-and-nginx-lemp-on-ubuntu-22-04/ 301
+/installing-and-configuring-mysql-8-on-centos-8/ /how-to-install-and-configure-mysql-8-on-rocky-linux-alma-linux-9/ 301
+/how-to-install-and-set-up-mysql-8-on-ubuntu-20-04/ /how-to-install-and-set-up-mysql-8-on-ubuntu-22-04/ 301
+
+# Consolidated duplicates, batch 3: Search Console "crawled - currently not indexed" version series
+/how-to-install-and-configure-nextcloud-on-debian-11-and-lemp/ /how-to-install-and-configure-nextcloud-on-ubuntu-20-04-and-lemp/ 301
+/how-to-install-and-configure-nextcloud-on-opensuse-leap-15-3-and-lemp/ /how-to-install-and-configure-nextcloud-on-ubuntu-20-04-and-lemp/ 301
+/how-to-install-and-configure-nextcloud-on-ubuntu-22-04-and-lemp/ /how-to-install-and-configure-nextcloud-on-ubuntu-20-04-and-lemp/ 301
+/how-to-install-freeipa-client-on-fedora-35/ /how-to-install-and-configure-freeipa-client-on-ubuntu-20-04/ 301
+/how-to-install-freeipa-client-on-rocky-linux-alma-linux-centos-8/ /how-to-install-and-configure-freeipa-client-on-ubuntu-20-04/ 301
+/how-to-install-and-configure-haproxy-load-balancer-on-debian-11/ /how-to-install-and-configure-haproxy-load-balancer-on-rocky-linux-alma-linux-8/ 301
+/how-to-install-and-configure-haproxy-load-balancer-on-ubuntu-20-04/ /how-to-install-and-configure-haproxy-load-balancer-on-rocky-linux-alma-linux-8/ 301
+/how-to-install-pgadmin-4-on-ubuntu-20-04/ /how-to-install-pgadmin-4-on-rocky-linux-alma-linux-8/ 301
+/how-to-install-pgadmin-4-on-ubuntu-22-04/ /how-to-install-pgadmin-4-on-rocky-linux-alma-linux-8/ 301
+
+# Retired: duplicates and end-of-life software (#137). Each points at the closest live guide.
+/how-to-build-aws-ami-images-with-packer/ /how-to-build-an-aws-ec2-machine-images-ami-with-packer/ 301
+/kubernetes-nginx-ingress-in-aws-with-certbot-letsencrypt/ /how-to-configure-ingress-tls-ssl-certificates-in-kubernetes/ 301
+/how-to-run-jenkins-using-docker-and-docker-compose/ /running-jenkins-in-docker-with-docker-compose/ 301
+/how-to-dockerize-and-run-python-script-connecting-to-mysql-in-apache/ /how-to-run-a-python-script-connecting-to-mysql-in-debian-12-using-apache-cgi/ 301
+/how-to-convert-from-centos-linux-8-to-centos-stream-8/ /how-to-migrate-from-centos-8-to-rocky-linux-8/ 301
+/how-to-install-collectd-and-send-metrics-to-graphite-statsd/ /how-install-graphite-and-graphite-web-on-linux-with-docker-and-systemd/ 301
+/step-by-step-guide-install-brave-browser-on-fedora-34/ /how-to-install-brave-browser-on-ubuntu-22-04/ 301
+/how-to-install-python-2-and-python3-on-centos8/ /how-to-install-python-2-and-python-3-on-fedora-35/ 301
+/how-to-install-atom-text-editor-on-fedora-35/ /how-to-install-visual-studio-code-on-fedora-35-workstation/ 301
+
+# Old WordPress archive URLs -> Hugo taxonomies
+/category/uncategorized/* /categories/ 301
+/category/web/* /categories/web-servers/ 301
+/category/:name/* /categories/:name/ 301
+/tag/:name/* /tags/:name/ 301
+/author/* / 301
