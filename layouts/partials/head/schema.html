@@ -7,7 +7,7 @@
   html/template treats the body as a JS context and re-escapes jsonify's
   already-quoted output, producing double-encoded values such as
   "headline":"\"How to …\"" and a "datePublished" that is not a valid ISO 8601
-  date. That affected all 493 article pages — see issue #61.
+  date. That affected all 493 article pages — see issue #7.
 
   `articleBody` is deliberately absent. It duplicated the entire article
   plaintext into every page (~432 B gzip each) for no verified SEO benefit.
@@ -17,7 +17,7 @@
   for the same reason. Existing keywords front matter is retained but unused.
 */ -}}
 
-{{- /* Posts only (#131): static pages (about, contact, privacy, search) are not
+{{- /* Posts only (#50): static pages (about, contact, privacy, search) are not
      Articles, so they get no Article object. */ -}}
 {{- if and .IsPage (eq .Section "post") -}}
   {{- $image := dict

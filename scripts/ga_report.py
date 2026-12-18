@@ -7,9 +7,9 @@
 Auth: impersonates the read-only ga-reader service account via gcloud, so no key file.
 Setup, troubleshooting and the monthly routine: docs/analytics.md. Bing rows need a Bing
 Webmaster API key in the macOS keychain (`bing-webmaster-api`) or BING_API_KEY. Override the human
-account with GA_REPORT_ACCOUNT. Paste the output as a comment on the roadmap issue (#140).
+account with GA_REPORT_ACCOUNT. Paste the output as a comment on the roadmap issue (#59).
 
-"Human" here means Organic Search sessions: ~75% of all sessions are bots (#130), and
+"Human" here means Organic Search sessions: ~75% of all sessions are bots (#49), and
 bots rarely arrive with a search referrer. AdSense has no API access set up, so its
 page RPM is filled in by hand from the AdSense Reports page.
 

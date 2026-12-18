@@ -260,7 +260,7 @@ params:
 
       ## The three below are inert while their `_index.md` survives, because a
       ## front-matter title outranks this map. They are kept anyway: those files
-      ## exist only to carry `aliases:` from the #72/#76 term consolidations, and
+      ## exist only to carry `aliases:` from the term consolidations (PRs 72/76 in the deleted repo), and
       ## if a later cleanup ever strips the now-redundant-looking `title:` off
       ## them, these are the only three of the 22 whose titles would silently
       ## regress (to "Ci Cd", "How To", "Saltstack").
@@ -319,7 +319,7 @@ markup:
     ## ```sh {linenos=true}. With them on site-wide, `lineNumbersInTable: true`
     ## put the gutter in real table cells, so selecting a block copied the line
     ## numbers along with the code — and 45% of blocks in this archive are a
-    ## single line, which got a gutter containing just "1". See issue #61.
+    ## single line, which got a gutter containing just "1". See issue #7.
     lineNos: false
     lineNumbersInTable: false
     tabWidth: 4

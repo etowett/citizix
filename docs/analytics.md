@@ -130,7 +130,7 @@ Run it after a merge to `main` has deployed. It builds locally first, so run it 
 ## AdSense
 
 There is no API access. In AdSense → Reports, choose a date range, then copy page RPM, page views, impressions
-and earnings by hand. The baseline (Aug–Nov 2026, page RPM €0.10) is recorded on issue #139.
+and earnings by hand. The baseline (Aug–Nov 2026, page RPM €0.10) is recorded on issue #58.
 
 ## Monthly routine
 
@@ -139,7 +139,7 @@ After the 3rd of each month (Search Console lags 2-3 days):
 1. `make ga-report INDEX=1` (about 5 min). It prints a markdown table covering GA4, Search Console, Bing,
    the top landing pages, 404s, and index coverage for every post URL in the sitemap.
 2. Add the AdSense page RPM by hand.
-3. Paste the result as a comment on the roadmap issue (#140) and note what changed.
+3. Paste the result as a comment on the roadmap issue (#59) and note what changed.
 
 "Human" traffic in the report means Organic Search sessions. About 75% of all sessions are bots
 (Cloudflare Bot Fight Mode is on since Nov 2026), and bots rarely arrive with a search referrer.
