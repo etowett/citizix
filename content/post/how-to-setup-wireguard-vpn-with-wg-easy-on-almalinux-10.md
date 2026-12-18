@@ -46,7 +46,7 @@ Before we begin, ensure you have:
 
 - A server running AlmaLinux 10.1 or later
 - Root access to the server
-- A public IP address (e.g., <wireguard-ip>)
+- A public IP address (e.g., `<wireguard-ip>`)
 - Basic knowledge of Linux command line
 - Firewall port 51820/UDP accessible from the internet
 
@@ -706,7 +706,7 @@ ip addr show wg0    # Linux
 ifconfig utun3      # macOS
 ```
 
-**For full tunnel:** `curl ifconfig.me` should return your VPN server's IP (<wireguard-ip>)
+**For full tunnel:** `curl ifconfig.me` should return your VPN server's IP (`<wireguard-ip>`)
 
 **For split tunnel:** `curl ifconfig.me` returns your original IP, but you can access VPN network (10.99.0.0/24)
 
