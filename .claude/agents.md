@@ -103,7 +103,8 @@ draft: false
 Do **not** add `toc: true`. The hugo-theme-stack sidebar Table of Contents is
 enabled site-wide in `config.yaml` (`params.widgets.page: - type: toc`) and renders
 automatically on any post with enough headings, so a per-post `toc: true` is a
-redundant no-op. The theme only reads `toc: false` (to opt one page *out*).
+redundant no-op. `toc: false` is a no-op too: the theme's `default` treats `false`
+as empty, so the site-wide setting wins and there is no per-page opt-out.
 
 ### Optional Fields
 

@@ -111,8 +111,9 @@ draft: false
 
 Do **not** add `toc: true`. The theme renders the sidebar Table of Contents
 site-wide (enabled once in `config.yaml` under `params.widgets.page: - type: toc`),
-so a per-post `toc: true` is a redundant no-op — the theme only reads `toc: false`,
-which opts a single page *out*. Leave `toc` out of front matter.
+so a per-post `toc: true` is a redundant no-op, and `toc: false` does not opt a
+page out either (the theme's `default` treats `false` as empty). Leave `toc` out
+of front matter.
 
 Optional fields the user may add: `lastmod` (an ISO 8601 timestamp of the last
 edit) and `image` (a header/social image path). Only include them if relevant.

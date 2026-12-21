@@ -97,9 +97,11 @@ Optional fields: `lastmod` (update on substantive edits), `image` (featured/OG i
 **Do not add `toc: true`.** The theme (hugo-theme-stack) renders the sidebar Table
 of Contents site-wide — it is enabled once in `config.yaml` under
 `params.widgets.page` (`- type: toc`) and shows automatically on any post with
-enough headings. A per-post `toc: true` is a redundant no-op; the only value the
-theme reads is `toc: false`, which opts a single page *out*. So leave `toc` out of
-front matter entirely unless you deliberately want to suppress the TOC on one post.
+enough headings. A per-post `toc` does nothing either way: `toc: true` is redundant,
+and `toc: false` does **not** opt a page out — the theme computes
+`default .Site.Params.article.toc .Params.toc`, and Hugo's `default` treats `false`
+as empty, so the site-wide `true` wins. Leave `toc` out of front matter entirely;
+suppressing the TOC on one page would need a layout override.
 
 ## 5a. Refreshing an existing post
 

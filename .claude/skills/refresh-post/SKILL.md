@@ -153,9 +153,9 @@ gather first, then apply in step 4.
 - **Do not add `toc: true`** — and remove it if a post already has it. The theme
   (hugo-theme-stack) renders the sidebar Table of Contents site-wide, enabled once
   in `config.yaml` under `params.widgets.page` (`- type: toc`), so a per-post
-  `toc: true` is a redundant no-op. The theme only reads `toc: false`, which opts a
-  single page *out*; leave `toc` out of front matter unless you deliberately want
-  to suppress the TOC. `draft` untouched (leave as-is unless asked).
+  `toc: true` is a redundant no-op, and so is `toc: false` (the theme's `default`
+  treats `false` as empty, so the site-wide setting wins). Leave `toc` out of
+  front matter. `draft` untouched (leave as-is unless asked).
 
 **e. Readability & formatting**
 - Every code fence declares a language (```bash, ```yaml, ```python, ```json…) —
