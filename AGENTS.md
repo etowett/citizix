@@ -12,7 +12,7 @@ Citizix is a technical blog covering Linux, DevOps, databases, containers, Kuber
 
 ## 2. Tech stack
 
-- **Hugo** (extended, ~v0.169.0) — static site generator, with **Dart Sass** for the theme stylesheet (`brew install sass/sass/sass` locally; `build.sh` fetches it on Linux).
+- **Hugo** (extended, ~v0.172.4) — static site generator, with **Dart Sass** for the theme stylesheet (`brew install sass/sass/sass` locally; `build.sh` fetches it on Linux).
 - **Theme:** [`hugo-theme-stack`](themes/hugo-theme-stack), pulled in as a **git submodule**.
 - **Config:** `config.yaml` (YAML), base URL `https://citizix.com`.
 - **Deploy:** Cloudflare (Workers/Pages free plan), git-connected. **Every push to `main` deploys to production.** Cloudflare's build command is `./build.sh` (output `public`); `make hugo` and CI run the same script. No Docker, nginx, or deploy workflow in this repo.

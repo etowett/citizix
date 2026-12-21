@@ -1,7 +1,6 @@
 ---
 title: About Us
 aliases:
-  - about-us
   - about
   - about-citizix
 description: "Learn about Citizix - a tech blog delivering practical DevOps, Linux, Kubernetes, and infrastructure tutorials for engineers and ops teams."
