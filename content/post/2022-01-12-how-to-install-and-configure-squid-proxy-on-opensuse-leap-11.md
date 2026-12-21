@@ -1,5 +1,5 @@
 ---
-title: How to install and configure Squid Proxy on OpenSUSE Leap 11
+title: "Install and Configure Squid Proxy on openSUSE Leap 15.3"
 description: "Squid Proxy on OpenSUSE Leap 15.3: install the caching proxy server, start the service, configure access control lists, and cache web pages to save bandwidth."
 author: Eutychus Towett
 type: post
@@ -10,7 +10,9 @@ categories:
   - Caching
   - Linux
   - Open Source
-
+tags:
+  - squid
+  - opensuse
 ---
 In this guide we will learn how to install and configure Squid Proxy server on a OpenSUSE Leap server.
 

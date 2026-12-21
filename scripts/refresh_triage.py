@@ -273,6 +273,7 @@ def score_post(path, today):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Triage Hugo posts that need a refresh.")
+    ap.add_argument("--analytics", action="store_true", help="include GA4 and Search Console traffic")
     ap.add_argument("--include-drafts", action="store_true")
     ap.add_argument("--dir", default="content/post", help="directory of .md posts")
     ap.add_argument("--top", type=int, default=40, help="show top N (0 = all)")
@@ -295,6 +296,14 @@ def main(argv=None):
     records = [score_post(p, today) for p in files]
     if not args.include_drafts:
         records = [r for r in records if not r["draft"]]
+    if args.analytics:
+        import refresh_metrics
+        import subprocess
+        try:
+            print(refresh_metrics.enrich(records, today), file=sys.stderr)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            print(f"Analytics unavailable: {exc}. See docs/analytics.md or omit --analytics.", file=sys.stderr)
+            return 1
     # rank by raw score, then oldest first (age None sorts last)
     records.sort(key=lambda r: (-r["raw"], -(r["age"] or 0), r["file"]))
     records = [r for r in records if r["raw"] >= args.min_score]

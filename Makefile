@@ -36,6 +36,7 @@ link-check:
 	}
 	@test -d public || { echo "public/ not found — run 'make hugo' first (or use 'make check')"; exit 1; }
 	@echo "Checking internal links in public/"
+	@uv run --locked --project scripts scripts/check_archive_redirects.py
 	@lychee --no-progress --include-fragments=anchor-only --index-files index.html --remap '^https?://(www\.)?citizix\.com/(.*) file://$(CURDIR)/public/$$2' --exclude "(?i)^https?://" --root-dir public 'public/**/*.html'
 
 # Outbound links. Deliberately NOT part of `make check`: it takes ~80s, hits the
@@ -80,7 +81,7 @@ cf-logs:
 
 # Rank existing posts by how badly they need a refresh (pairs with refresh-post skill).
 refresh-triage:
-	@uv run --project scripts scripts/refresh_triage.py
+	@uv run --project scripts scripts/refresh_triage.py $(if $(filter 1,$(ANALYTICS)),--analytics)
 
 # Regenerate the branded Open Graph share image (requires Pillow, provided by uv).
 og-image:

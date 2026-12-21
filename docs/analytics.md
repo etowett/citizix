@@ -143,3 +143,18 @@ After the 3rd of each month (Search Console lags 2-3 days):
 
 "Human" traffic in the report means Organic Search sessions. About 75% of all sessions are bots
 (Cloudflare Bot Fight Mode is on since Nov 2026), and bots rarely arrive with a search referrer.
+
+## Prioritize refreshes with traffic data
+
+Run `make refresh-triage ANALYTICS=1` after configuring the read-only Google
+access above. Plain `make refresh-triage` stays offline. For JSON use
+`uv run --project scripts scripts/refresh_triage.py --analytics --json`.
+
+The comparison uses consecutive 28-day periods ending four days before the
+report date. It joins Hugo's published paths to GA4 organic landing sessions
+and Search Console page results. Each ten lost sessions and each ten lost
+clicks add one point, capped at ten per source. Pages below 2% click-through
+rate gain one point per 500 impressions, capped at ten. These are editorial
+heuristics. Both sources can reflect the same traffic loss. Missing observations
+never count as zero. An unmatched post keeps its offline score. The command
+reports coverage on stderr and fails if no posts match or a request fails.

@@ -1,6 +1,11 @@
 # Cloudflare redirects (first match wins). Sources: GA4 404 report, 365 days to 2026-11-01.
 # Static rules first: Cloudflare matches them faster than rules that follow a splat or placeholder.
 
+# Search Console #71. Remove pagination rules if these archives grow back.
+/tags/infrastructure/ /categories/infrastructure/ 301
+/tags/ubuntu/page/6/ /tags/ubuntu/ 301
+/categories/page/5/ /categories/ 301
+
 # Mistyped or renamed post slugs
 /how-to-set-up-an-sftp-server-on-debian-ll-server/ /how-to-set-up-an-sftp-server-on-debian-11-server/ 301
 /how-to-add-a-host-to-zabbix-server-for-monitoring/ /how-to-add-host-in-zabbix-server-to-monitor/ 301

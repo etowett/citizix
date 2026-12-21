@@ -5,7 +5,7 @@ keywords: ["github actions", "hugo", "static site", "deploy", "rsync", "ci/cd"]
 author: Eutychus Towett
 type: post
 date: 2021-08-25T07:30:53+00:00
-lastmod: 2025-01-30
+lastmod: 2025-01-30T00:00:00+00:00
 url: /github-actions-workflow-to-build-and-publish-static-website/
 categories:
   - CICD

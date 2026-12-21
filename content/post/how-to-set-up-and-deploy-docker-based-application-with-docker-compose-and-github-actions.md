@@ -1,9 +1,16 @@
 ---
-title: "How to Set Up and Deploy Docker Based Application With Docker Compose and Github Actions"
+title: "Deploy a Docker Compose Application With GitHub Actions"
 description: "Deploy a Docker-based application with Docker Compose and GitHub Actions: build and push images, tag by commit, and automate the CD pipeline to your server."
 date: 2024-05-08T12:26:37+03:00
 url: /how-to-set-up-and-deploy-docker-based-application-with-docker-compose-and-github-actions/
 draft: true
+categories:
+  - Containers
+  - CICD
+tags:
+  - docker
+  - docker-compose
+  - github-actions
 ---
 
 This is the github actions
