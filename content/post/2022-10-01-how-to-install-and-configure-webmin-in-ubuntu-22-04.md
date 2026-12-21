@@ -12,6 +12,7 @@ categories:
 tags:
   - webmin
 ---
+
 In this guide we will install and set up Webmin on an Ubuntu 22.04 server.
 
 Webmin is a web-based system configuration tool for Unix-like systems, although recent versions can also be installed and run on Microsoft Windows. It s a free and open-source control panel for administering Unix/Linux servers.
@@ -151,9 +152,7 @@ For extra security, you may want to configure your firewall to only allow access
 
 Navigate to `https://your_domain:10000` in your web browser, replacing `your_domain` with the domain name pointing to your server's IP address.
 
->  
 > **Note:** When logging in for the first time, you will see an "Invalid SSL" warning. This warning may say something different depending on your browser, but the reason for it is that the server has generated a self-signed certificate. Allow the exception and proceed to your domain.
->  
 
 You'll be presented with a login screen. Sign in with a non-root user with sudo privileges present in the system. You can create a dedicated user for this.
 

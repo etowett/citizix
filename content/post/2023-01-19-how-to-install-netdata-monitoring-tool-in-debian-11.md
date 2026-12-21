@@ -11,8 +11,8 @@ categories:
   - Open Source
 tags:
   - netdata
-
 ---
+
 Netdata is a free and open-source distributed, real-time monitoring application that runs across various computing devices; physical servers, cloud servers, containers, and even IoT devices. It collects a great deal of data and visualizes it on sleek and interactive dashboards.
 
 Netdata is a monitoring agent designed to run on all your systems: physical and virtual servers, containers, even IoT/edge devices. Netdata runs on Linux, FreeBSD, macOS, Kubernetes, Docker, and all their derivatives. Getting real-time statistics on various system metrics is a top priority for system administrators, developers, and operation teams in general. Netdata helps in monitoring systems in realtime and quickly picking up faults or errors and resolving them to ensure things get back on track.
@@ -21,14 +21,14 @@ In this guide we will learn how to set up Netdata in Debian 11.
 
 Related content:
 
-  * [How To Monitor Linux Servers Using Prometheus Node Exporter](/how-to-monitor-linux-servers-using-prometheus-node-exporter/ "How To Monitor Linux Servers Using Prometheus Node Exporter")
-  * [How to run Prometheus with docker and docker-compose](/how-to-run-prometheus-with-docker-and-docker-compose/)
-  * [How to Setup Promtail, Grafana and Loki for free Log Management in Debian 11](/how-to-setup-promtail-grafana-and-loki-for-free-log-management-in-debian-11/)
-  * [How to Ship Logs to Loki With Grafana Alloy on Debian 12/13](/how-to-ship-logs-to-loki-with-grafana-alloy-on-debian/)
+- [How To Monitor Linux Servers Using Prometheus Node Exporter](/how-to-monitor-linux-servers-using-prometheus-node-exporter/ "How To Monitor Linux Servers Using Prometheus Node Exporter")
+- [How to run Prometheus with docker and docker-compose](/how-to-run-prometheus-with-docker-and-docker-compose/)
+- [How to Setup Promtail, Grafana and Loki for free Log Management in Debian 11](/how-to-setup-promtail-grafana-and-loki-for-free-log-management-in-debian-11/)
+- [How to Ship Logs to Loki With Grafana Alloy on Debian 12/13](/how-to-ship-logs-to-loki-with-grafana-alloy-on-debian/)
 
 ## Installation
 
-The Netdata team recommends installing Netdata using the automatic one liner script that they provide. This script works with all major Linux distributions. 
+The Netdata team recommends installing Netdata using the automatic one liner script that they provide. This script works with all major Linux distributions.
 
 To install Netdata, including all dependencies required to connect to Netdata Cloud, and get&#xA0;_automatic nightly updates_, run the following as your normal user:
 

@@ -13,8 +13,8 @@ tags:
   - rocky-linux
   - sftp
   - ssh
-
 ---
+
 In this guide we are going to set up an sftp server on RHEL 9 server like Rocky Linux or Alma 9. We will also set up a form of chroot where users can only access sftp with the shared credentials.
 
 The File Transfer Protocol is a standard communication protocol used for the transfer of computer files from a server to a client on a computer network.
@@ -25,24 +25,24 @@ SFTP Secure File Transfer Protocol is a file transfer protocol that provide secu
 
 #### Related Content
 
-  * [How to set up an SFTP server on Rocky/Alma Linux 8 Server](/how-to-set-up-an-sftp-server-on-centos-8-rhel-8-server/ "How to set up an SFTP server on Rocky/Alma Linux 8 Server")
-  * [How to install and set up sftp server in Ubuntu 20.04](/how-to-install-and-set-up-sftp-server-in-ubuntu-20-04/)
-  * [How to set up an SFTP server on OpenSUSE Leap 15.3 Server](/how-to-set-up-an-sftp-server-on-opensuse-leap-15-3-server/)
-  * [SSH – Generating and Working with ssh keys](/generating-and-working-with-ssh-keys/)
+- [How to set up an SFTP server on Rocky/Alma Linux 8 Server](/how-to-set-up-an-sftp-server-on-centos-8-rhel-8-server/ "How to set up an SFTP server on Rocky/Alma Linux 8 Server")
+- [How to install and set up sftp server in Ubuntu 20.04](/how-to-install-and-set-up-sftp-server-in-ubuntu-20-04/)
+- [How to set up an SFTP server on OpenSUSE Leap 15.3 Server](/how-to-set-up-an-sftp-server-on-opensuse-leap-15-3-server/)
+- [SSH – Generating and Working with ssh keys](/generating-and-working-with-ssh-keys/)
 
 ## Prerequisites
 
 To follow along this guide ensure you have the following:
 
-  1. RHEL 9 based system like Rocky Linux/ Alma linux 9
-  2. Root access to the server Or a user with root access
+1. RHEL 9 based system like Rocky Linux/ Alma linux 9
+2. Root access to the server Or a user with root access
 
 ## Table of Content
 
-  1. Installing ssh on the service if not present
-  2. Creating users and groups and adding the necessary directories
-  3. Configuring the ssh service
-  4. Verifying that the set up is working as expected
+1. Installing ssh on the service if not present
+2. Creating users and groups and adding the necessary directories
+3. Configuring the ssh service
+4. Verifying that the set up is working as expected
 
 ## 1. Installing ssh on the service if not present
 
@@ -92,10 +92,10 @@ sudo useradd -G sftpusers -d /srv/sftp/citizix -s /sbin/nologin citizix
 
 The above options do the following:
 
-  * `-G sftpusers`: Create user, append to `sftpusers` group
-  * `-d /srv/sftp/citizix`: Set home dir as `/srv/sftp/citizix`
-  * `-s /sbin/nologin`: We do not want the user to login, so no ssh login shell
-  * Finally, username as `citizix`
+- `-G sftpusers`: Create user, append to `sftpusers` group
+- `-d /srv/sftp/citizix`: Set home dir as `/srv/sftp/citizix`
+- `-s /sbin/nologin`: We do not want the user to login, so no ssh login shell
+- Finally, username as `citizix`
 
 Then add password to the created user using this command:
 
@@ -132,9 +132,9 @@ sudo vim /etc/ssh/sshd_config
 Add this content at the bottom of the file:
 
 ```text
-Match Group sftpusers  
-    X11Forwarding no  
-    AllowTcpForwarding no  
+Match Group sftpusers
+    X11Forwarding no
+    AllowTcpForwarding no
     ChrootDirectory /srv/sftp
     ForceCommand internal-sftp
 ```

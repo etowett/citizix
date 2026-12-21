@@ -13,17 +13,17 @@ tags:
   - docker
   - loki
   - grafana
-
 ---
-Grafana Loki officially supports a Docker plugin that will read logs from Docker containers and ship them to Loki. 
+
+Grafana Loki officially supports a Docker plugin that will read logs from Docker containers and ship them to Loki.
 
 This guide assumes that you have grafana loki up and running. If not, checkout these guides:
 
-  * [How to run Grafana Loki with docker and docker-compose](/how-to-run-grafana-loki-with-docker-and-docker-compose/)
-  * [How to run Grafana Loki with Helm and kustomize in kubernetes](/how-to-run-grafana-loki-with-helm-and-kustomize-in-kubernetes/)
-  * [How to Setup Promtail, Grafana and Loki for free Log Management in Debian 11](/how-to-setup-promtail-grafana-and-loki-for-free-log-management-in-debian-11/)
-  * [How to Ship Logs to Loki With Grafana Alloy on Debian 12/13](/how-to-ship-logs-to-loki-with-grafana-alloy-on-debian/)
-  * [How to export Kubernetes logs to Grafana Loki](/how-to-export-kubernetes-logs-to-grafana-loki/)
+- [How to run Grafana Loki with docker and docker-compose](/how-to-run-grafana-loki-with-docker-and-docker-compose/)
+- [How to run Grafana Loki with Helm and kustomize in kubernetes](/how-to-run-grafana-loki-with-helm-and-kustomize-in-kubernetes/)
+- [How to Setup Promtail, Grafana and Loki for free Log Management in Debian 11](/how-to-setup-promtail-grafana-and-loki-for-free-log-management-in-debian-11/)
+- [How to Ship Logs to Loki With Grafana Alloy on Debian 12/13](/how-to-ship-logs-to-loki-with-grafana-alloy-on-debian/)
+- [How to export Kubernetes logs to Grafana Loki](/how-to-export-kubernetes-logs-to-grafana-loki/)
 
 ## Installing the Docker Driver[][1] {#installing}
 
@@ -62,7 +62,7 @@ docker run --log-driver=loki \
 The same can be achieved in docker-compose using the following:
 
 ```yaml
-version: '3.9'
+version: "3.9"
 
 services:
   app:
@@ -91,12 +91,12 @@ Options for the logging driver can also be configured with `log-opts` in the `da
 
 ```json
 {
-    "debug" : true,
-    "log-driver": "loki",
-    "log-opts": {
-        "loki-url": "http://localhost:3100/loki/api/v1/push",
-        "loki-batch-size": "400"
-    }
+  "debug": true,
+  "log-driver": "loki",
+  "log-opts": {
+    "loki-url": "http://localhost:3100/loki/api/v1/push",
+    "loki-batch-size": "400"
+  }
 }
 ```
 
@@ -143,9 +143,9 @@ docker plugin disable loki --force
 docker plugin rm loki
 ```
 
- [1]: https://grafana.com/docs/loki/latest/clients/docker-driver/#installing
- [2]: https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/#configuring-the-docker-driver
- [3]: https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/#change-the-default-logging-driver
- [4]: https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/#configure-the-logging-driver-for-a-swarm-service-or-compose
- [5]: https://grafana.com/docs/loki/latest/clients/docker-driver/#upgrading
- [6]: https://grafana.com/docs/loki/latest/clients/docker-driver/#uninstalling
+[1]: https://grafana.com/docs/loki/latest/clients/docker-driver/#installing
+[2]: https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/#configuring-the-docker-driver
+[3]: https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/#change-the-default-logging-driver
+[4]: https://grafana.com/docs/loki/latest/clients/docker-driver/configuration/#configure-the-logging-driver-for-a-swarm-service-or-compose
+[5]: https://grafana.com/docs/loki/latest/clients/docker-driver/#upgrading
+[6]: https://grafana.com/docs/loki/latest/clients/docker-driver/#uninstalling

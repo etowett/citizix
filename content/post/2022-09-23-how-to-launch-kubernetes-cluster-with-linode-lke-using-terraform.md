@@ -15,12 +15,11 @@ tags:
   - terraform
   - linode
 ---
+
 setting up the provider
 
 ```sh
 terraform {
-  #   backend "pg" {  #     conn_str = "postgres://postgres:tfbackend123@localhost/terraform_backend?sslmode=disable"  #   }
-
   required_version = "=v1.3.0"
 
   required_providers {

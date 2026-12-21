@@ -12,8 +12,8 @@ tags:
   - ansible
   - rocky-linux
   - alma-linux
-
 ---
+
 To install Ansible on Rocky Linux 10, Rocky Linux 9, AlmaLinux 10 or AlmaLinux 9, run one command. No extra repository is needed, because `ansible-core` ships in the AppStream repository:
 
 ```bash
@@ -30,28 +30,28 @@ In this guide, we are going to learn how to install and configure Ansible on Roc
 
 **Related content:**
 
-  * [How to Enable EPEL on Rocky, AlmaLinux and RHEL 8, 9 and 10](/how-to-install-and-enable-epel-repo-on-rocky-alma-linux-9/)
-  * [SSH – Generating and Working with ssh keys](/generating-and-working-with-ssh-keys/)
-  * [How to Install and Configure Ansible on Fedora 35](/how-to-install-and-configure-ansible-on-fedora-35/)
-  * [How to provision Vagrantboxes with Ansible](/how-to-provision-vagrantboxes-with-ansible/)
+- [How to Enable EPEL on Rocky, AlmaLinux and RHEL 8, 9 and 10](/how-to-install-and-enable-epel-repo-on-rocky-alma-linux-9/)
+- [SSH – Generating and Working with ssh keys](/generating-and-working-with-ssh-keys/)
+- [How to Install and Configure Ansible on Fedora 35](/how-to-install-and-configure-ansible-on-fedora-35/)
+- [How to provision Vagrantboxes with Ansible](/how-to-provision-vagrantboxes-with-ansible/)
 
 ## Prerequisites
 
 To follow along, ensure you have:
 
-  * An up to date Rocky Linux or AlmaLinux 10 or 9 server (this is your **control node**, where you run Ansible)
-  * A user with `sudo` access
-  * Access to the internet
-  * A remote Linux host reachable over SSH to manage (optional, but you need one for section 4)
-  * Knowledge of Linux terminal
+- An up to date Rocky Linux or AlmaLinux 10 or 9 server (this is your **control node**, where you run Ansible)
+- A user with `sudo` access
+- Access to the internet
+- A remote Linux host reachable over SSH to manage (optional, but you need one for section 4)
+- Knowledge of Linux terminal
 
 ## Table of Content
 
-  1. Ensure that the OS packages are up to date
-  2. Choose an install method
-  3. Installing Ansible
-  4. Testing Ansible installation
-  5. Writing your first playbook
+1. Ensure that the OS packages are up to date
+2. Choose an install method
+3. Installing Ansible
+4. Testing Ansible installation
+5. Writing your first playbook
 
 ## 1. Ensure that the OS packages are up to date
 
@@ -69,17 +69,17 @@ Ansible is written in Python, so it needs a Python runtime. You do not have to i
 
 There are three ways to install Ansible. This is what each one gave on fresh systems:
 
-| Method | Rocky Linux / AlmaLinux 10.3 | Rocky Linux 9.9 | Collections included |
-|---|---|---|---|
-| `dnf install ansible-core` (AppStream) | ansible-core 2.16.19 | ansible-core 2.14.18 | `ansible.builtin` only |
-| `dnf install ansible` (EPEL) | **not available** | ansible 7.7.0 (core 2.14.18) | Yes, the community bundle |
-| `pipx install --include-deps ansible` | ansible 14.7.0 (core 2.21.7) | ansible 14.7.0 (core 2.21.7), with Python 3.12 | Yes, the community bundle |
+| Method                                 | Rocky Linux / AlmaLinux 10.3 | Rocky Linux 9.9                                | Collections included      |
+| -------------------------------------- | ---------------------------- | ---------------------------------------------- | ------------------------- |
+| `dnf install ansible-core` (AppStream) | ansible-core 2.16.19         | ansible-core 2.14.18                           | `ansible.builtin` only    |
+| `dnf install ansible` (EPEL)           | **not available**            | ansible 7.7.0 (core 2.14.18)                   | Yes, the community bundle |
+| `pipx install --include-deps ansible`  | ansible 14.7.0 (core 2.21.7) | ansible 14.7.0 (core 2.21.7), with Python 3.12 | Yes, the community bundle |
 
 Which one to choose:
 
-  * **`ansible-core` from AppStream** is the default choice. It is one command, needs no third-party repository, and the distro patches it for you with `dnf update`. Add only the collections you use (see the end of section 3).
-  * **EPEL `ansible`** is the easy way to get the batteries-included package on **9**. It is older (7.7.0) but still a distro package. On 10 it does not exist; EPEL 10 only packages individual collections such as `ansible-collection-community-general`.
-  * **pipx** gives you the newest Ansible and all its collections in an isolated virtual environment, on 10 or 9. Use it when you need a feature or module the distro version does not have. You update it yourself with `pipx upgrade`, not with `dnf`.
+- **`ansible-core` from AppStream** is the default choice. It is one command, needs no third-party repository, and the distro patches it for you with `dnf update`. Add only the collections you use (see the end of section 3).
+- **EPEL `ansible`** is the easy way to get the batteries-included package on **9**. It is older (7.7.0) but still a distro package. On 10 it does not exist; EPEL 10 only packages individual collections such as `ansible-collection-community-general`.
+- **pipx** gives you the newest Ansible and all its collections in an isolated virtual environment, on 10 or 9. Use it when you need a feature or module the distro version does not have. You update it yourself with `pipx upgrade`, not with `dnf`.
 
 ## 3. Installing Ansible
 

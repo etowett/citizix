@@ -15,6 +15,7 @@ tags:
   - ubuntu
   - ssh
 ---
+
 Learn how to host your own open source Teleport deployment on a standalone Linux server.
 
 Teleport is a certificate authority and access plane for your infrastructure. With Teleport you can:

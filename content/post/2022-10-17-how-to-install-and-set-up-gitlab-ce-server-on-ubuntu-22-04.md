@@ -12,6 +12,7 @@ categories:
 tags:
   - gitlab
 ---
+
 GitLab allows you to host an on-premise Git repository that can be accessed from either your local LAN or (if you have an available public IP address) from outside your company. GitLab is an open-source repository manager based on Rails developed by GitLab Inc. It is a web-based git repository manager that allows your team to collaborate on coding, testing, and deploying applications. GitLab provides several features, including wikis, issue tracking, code reviews, and activity feeds.
 
 In this guide, we will install the GitLab CE on the Ubuntu 22.04. We will install the GitLab CE using the 'omnibus' package provided by GitLab.

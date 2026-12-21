@@ -1,7 +1,8 @@
 ---
 title: "How to Set Up a WireGuard VPN Server on Ubuntu 24.04 LTS"
 description: "Set up a WireGuard VPN server on Ubuntu 24.04 or 22.04: IP forwarding, NAT with iptables, ufw or nftables, client configs with QR codes, split or full tunnel."
-keywords: ["wireguard", "wireguard vpn server", "ubuntu 22.04", "vpn", "wg-quick"]
+keywords:
+  ["wireguard", "wireguard vpn server", "ubuntu 22.04", "vpn", "wg-quick"]
 author: Eutychus Towett
 type: post
 date: 2023-03-11T12:42:37+00:00
@@ -105,7 +106,7 @@ sudo sh -c 'umask 077; wg genkey | tee /etc/wireguard/server_private.key | wg pu
 ```
 
 The keys are written by a single root shell (`sudo sh -c '…'`) on purpose. If you instead
-run `sudo wg genkey | … > server_public.key`, the final redirect is performed by *your*
+run `sudo wg genkey | … > server_public.key`, the final redirect is performed by _your_
 shell, not by `sudo`, and it fails with `Permission denied` because `/etc/wireguard` is
 owned by root. The `umask 077` inside that shell makes sure both key files are created
 readable only by root:

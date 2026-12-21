@@ -14,8 +14,8 @@ tags:
   - mariadb
   - nginx
   - php
-
 ---
+
 In this guide we are going to install and set up PHP and Nginx in Ubuntu 22.04. We will also set up a virtual host to serve a simple php info page.
 
 PHP is a general-purpose scripting language geared towards web development. It is one of the popular programming languages for the web. Popular tools such as WordPress are coded using php. Big companies like Facebook also uses php heavily.
@@ -24,20 +24,20 @@ Nginx is a web server that can also be used as a reverse proxy, load balancer, m
 
 #### Related Content
 
-  * [How to Install and set up PHP and Nginx (LEMP) on OpenSUSE Leap 15.3](/how-to-install-and-set-up-php-and-nginx-lemp-on-opensuse-leap-15-3/)
-  * [How to Install Apache PHP 7.4 (LAMP) stack on Rocky Linux/Centos 8](/install-apache-php-7-4-lamp-stack-on-centos-8/)
-  * [How to Install and set up PHP and Nginx (LEMP) on Debian 11](/how-to-install-and-set-up-php-and-nginx-lemp-on-debian-11/)
-  * [How to install and set up PHP and Apache(LAMP stack) on Debian 11](/how-to-install-and-set-up-php-and-apachelamp-stack-on-debian-11/)
+- [How to Install and set up PHP and Nginx (LEMP) on OpenSUSE Leap 15.3](/how-to-install-and-set-up-php-and-nginx-lemp-on-opensuse-leap-15-3/)
+- [How to Install Apache PHP 7.4 (LAMP) stack on Rocky Linux/Centos 8](/install-apache-php-7-4-lamp-stack-on-centos-8/)
+- [How to Install and set up PHP and Nginx (LEMP) on Debian 11](/how-to-install-and-set-up-php-and-nginx-lemp-on-debian-11/)
+- [How to install and set up PHP and Apache(LAMP stack) on Debian 11](/how-to-install-and-set-up-php-and-apachelamp-stack-on-debian-11/)
 
 ## Table of Content
 
-  1. Ensuring that the server is up to date
-  2. Installing Mariadb in Ubuntu 22.04
-  3. Installing PHP on Ubuntu 22.04
-  4. Installing Nginx on Ubuntu 22.04
-  5. Installing php-fpm in Ubuntu 22.04
-  6. Creating a simple site and configuring virtual host
-  7. Testing the configuration
+1. Ensuring that the server is up to date
+2. Installing Mariadb in Ubuntu 22.04
+3. Installing PHP on Ubuntu 22.04
+4. Installing Nginx on Ubuntu 22.04
+5. Installing php-fpm in Ubuntu 22.04
+6. Creating a simple site and configuring virtual host
+7. Testing the configuration
 
 ### 1. Ensuring that the server is up to date
 

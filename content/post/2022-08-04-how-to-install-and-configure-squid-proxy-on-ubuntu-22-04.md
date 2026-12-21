@@ -10,8 +10,8 @@ categories:
   - Linux
 tags:
   - squid
-
 ---
+
 In this guide we will learn how to install and configure Squid Proxy server on a Ubuntu 22.04 server.
 
 Squid is a caching proxy for the Web supporting HTTP, HTTPS, FTP, and more. It reduces bandwidth and improves response times by caching and reusing frequently-requested web pages. Squid has extensive access controls and makes a great server accelerator. It runs on most available operating systems.
@@ -24,26 +24,26 @@ When selecting a computer system for use as a dedicated Squid caching proxy serv
 
 Related content:
 
-  * [How to install and configure Squid Proxy on Ubuntu 20.04](/how-to-install-and-configure-squid-proxy-on-ubuntu-20-04/ "How to install and configure Squid Proxy on Ubuntu 20.04")
-  * [How to install and configure Squid Proxy on Debian 11](/how-to-install-and-configure-squid-proxy-on-debian-11/)
-  * [How to install and configure Squid Proxy on Rocky Linux/Alma Linux 8](/how-to-install-and-configure-squid-proxy-on-rocky-linux-alma-linux-8/ "How to install and configure Squid Proxy on Rocky Linux/Alma Linux 8")
-  * [][1]
+- [How to install and configure Squid Proxy on Ubuntu 20.04](/how-to-install-and-configure-squid-proxy-on-ubuntu-20-04/ "How to install and configure Squid Proxy on Ubuntu 20.04")
+- [How to install and configure Squid Proxy on Debian 11](/how-to-install-and-configure-squid-proxy-on-debian-11/)
+- [How to install and configure Squid Proxy on Rocky Linux/Alma Linux 8](/how-to-install-and-configure-squid-proxy-on-rocky-linux-alma-linux-8/ "How to install and configure Squid Proxy on Rocky Linux/Alma Linux 8")
+- [][1]
 
 #### Prerequisites
 
-  * An updated Ubuntu 22.04 server with at least 1GB of RAM
-  * Root access to the server or user with sudo access
-  * Access to the internet from the server
+- An updated Ubuntu 22.04 server with at least 1GB of RAM
+- Root access to the server or user with sudo access
+- Access to the internet from the server
 
 ## Table of Content
 
-  1. Ensuring that the server is up to date
-  2. Installing squid proxy server
-  3. Starting and enabling the squid service
-  4. Configuring your web browser
-  5. Configuring squid
-  6. Using squid proxy Access Control List (ACL)
-  7. Using Squid to cache web pages
+1. Ensuring that the server is up to date
+2. Installing squid proxy server
+3. Starting and enabling the squid service
+4. Configuring your web browser
+5. Configuring squid
+6. Using squid proxy Access Control List (ACL)
+7. Using Squid to cache web pages
 
 ### 1. Ensuring that the server is up to date
 
@@ -249,4 +249,4 @@ sudo systemctl start squid
 
 We have managed to install and configure squid proxy server in this guide. Squid proxy is a very good tool that can be used in organizations or by small internet service providers to control web traffic and internet access. It boosts web browsing speed and provides security mechanisms for web traffic.
 
- [1]: https://www.youtube.com/embed/PwcF2A6v9oI?rel=
+[1]: https://www.youtube.com/embed/PwcF2A6v9oI?rel=

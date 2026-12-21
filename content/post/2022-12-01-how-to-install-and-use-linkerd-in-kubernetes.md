@@ -10,8 +10,8 @@ categories:
   - Kubernetes
 tags:
   - kubernetes
-
 ---
+
 In this guide, we’ll walk you through how to install Linkerd into your Kubernetes cluster. Then we’ll deploy a sample application to show off what Linkerd can do.
 
 A service mesh is an infrastructure layer that allows you to manage communication between your application’s microservices.
@@ -22,8 +22,8 @@ Linkerd is an ultralight, security-first service mesh for Kubernetes. Linkerd ad
 
 At a high level, Linkerd consists of a&nbsp;**control plane**&nbsp;and a&nbsp;**data plane**.
 
-  * The&#xA0;**control plane**&#xA0;is a set of services that and provide control over Linkerd as a whole.
-  * The&#xA0;**data plane**&#xA0;consists of transparent&#xA0;_micro-proxies_&#xA0;that run “next” to each service instance, as sidecar containers in the pods. These proxies automatically handle all TCP traffic to and from the service, and communicate with the control plane for configuration.
+- The&#xA0;**control plane**&#xA0;is a set of services that and provide control over Linkerd as a whole.
+- The&#xA0;**data plane**&#xA0;consists of transparent&#xA0;_micro-proxies_&#xA0;that run “next” to each service instance, as sidecar containers in the pods. These proxies automatically handle all TCP traffic to and from the service, and communicate with the control plane for configuration.
 
 Linkerd also provides a&nbsp;**CLI**&nbsp;that can be used to interact with the control and data planes.[][1]
 
@@ -213,7 +213,7 @@ With the control plane and extensions installed and running, we’re now ready t
 linkerd viz dashboard &
 ```
 
-Click around, explore, and have fun! 
+Click around, explore, and have fun!
 
 ## Cleaning up
 
@@ -225,4 +225,4 @@ Deleting extensions
 linkerd viz uninstall | kubectl delete -f -
 ```
 
- [1]: javascript:void(0)
+[1]: javascript:void(0)

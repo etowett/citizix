@@ -15,7 +15,6 @@ tags:
   - python
   - jaeger
   - docker
-draft: false
 ---
 
 OpenTelemetry is the standard way to get telemetry out of an application, and it is now the default answer whenever someone asks "how do we see what our services are actually doing?". This guide teaches OpenTelemetry from zero: what it is, the vocabulary, and how traces, metrics and logs really work, with runnable Python examples and a local Docker stack you can point a real application at.
@@ -47,11 +46,11 @@ Before OpenTelemetry, adding tracing meant installing a vendor's agent and writi
 
 Three questions, three signals. Learn them as three different questions, because confusing them is the most expensive mistake in observability:
 
-| Signal | The question it answers | Unit of data | Cost profile |
-|---|---|---|---|
-| **Traces** | "What happened in *this one* request, and where did the time go?" | A **span**: one timed operation. Spans link into a tree called a **trace**. | One record per operation. High detail, higher volume. |
-| **Metrics** | "How many, how often, how fast, *in aggregate*?" | A **data point** in a time series, pre-aggregated in your process | Cheap and fixed-size. Ideal for dashboards and alerts. |
-| **Logs** | "What exactly did the code say at that moment?" | A **log record** with a body, severity and attributes | Depends entirely on how much you log |
+| Signal      | The question it answers                                           | Unit of data                                                                | Cost profile                                           |
+| ----------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **Traces**  | "What happened in _this one_ request, and where did the time go?" | A **span**: one timed operation. Spans link into a tree called a **trace**. | One record per operation. High detail, higher volume.  |
+| **Metrics** | "How many, how often, how fast, _in aggregate_?"                  | A **data point** in a time series, pre-aggregated in your process           | Cheap and fixed-size. Ideal for dashboards and alerts. |
+| **Logs**    | "What exactly did the code say at that moment?"                   | A **log record** with a body, severity and attributes                       | Depends entirely on how much you log                   |
 
 The real superpower is **correlation**. All three carry the same resource attributes, and log records carry the `trace_id` of the span that was active when they were written. A typical investigation runs: a **metric** alert tells you something is wrong, a **trace** shows you where, and the **logs** inside that trace tell you what. Without OTel those are three disconnected tools and three separate guesses.
 
@@ -59,22 +58,22 @@ The real superpower is **correlation**. All three carry the same resource attrib
 
 Read this once, skim it again after the examples. Everything below gets its own section later.
 
-| Term | Meaning |
-|---|---|
-| **Span** | One timed operation: a name, start/end time, attributes, status |
-| **Trace** | All spans sharing a trace ID, forming a tree |
-| **Attribute** | A key/value fact on a span, metric or log |
-| **Resource** | Attributes describing the *process* emitting the data (`service.name`, pod, version) |
-| **Context** | The invisible in-process bag holding the "current span" and baggage |
-| **Propagation** | Writing context into outgoing requests and reading it back on the other side |
-| **Baggage** | Key/values carried in the context across service boundaries |
-| **Sampler** | Decides whether a trace is recorded and exported |
-| **Processor** | A hook every span passes through on its way out |
-| **Exporter** | Serializes and sends telemetry somewhere |
-| **OTLP** | OpenTelemetry Protocol: protobuf over gRPC (port 4317) or HTTP (port 4318) |
-| **Collector** | An optional standalone service that receives, processes and forwards telemetry |
-| **Cardinality** | How many distinct values an attribute takes. Cheap on spans, expensive on metrics. |
-| **Instrumentation library** | A package that patches a third-party library so it emits telemetry for free |
+| Term                        | Meaning                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| **Span**                    | One timed operation: a name, start/end time, attributes, status                      |
+| **Trace**                   | All spans sharing a trace ID, forming a tree                                         |
+| **Attribute**               | A key/value fact on a span, metric or log                                            |
+| **Resource**                | Attributes describing the _process_ emitting the data (`service.name`, pod, version) |
+| **Context**                 | The invisible in-process bag holding the "current span" and baggage                  |
+| **Propagation**             | Writing context into outgoing requests and reading it back on the other side         |
+| **Baggage**                 | Key/values carried in the context across service boundaries                          |
+| **Sampler**                 | Decides whether a trace is recorded and exported                                     |
+| **Processor**               | A hook every span passes through on its way out                                      |
+| **Exporter**                | Serializes and sends telemetry somewhere                                             |
+| **OTLP**                    | OpenTelemetry Protocol: protobuf over gRPC (port 4317) or HTTP (port 4318)           |
+| **Collector**               | An optional standalone service that receives, processes and forwards telemetry       |
+| **Cardinality**             | How many distinct values an attribute takes. Cheap on spans, expensive on metrics.   |
+| **Instrumentation library** | A package that patches a third-party library so it emits telemetry for free          |
 
 ## Demo 1: your first trace in 60 seconds
 
@@ -154,7 +153,7 @@ Real output, trimmed to the interesting fields:
 Four things to notice, and they teach most of the model:
 
 1. **Both spans share one `trace_id`.** They are one trace.
-2. **`boil.water` has `parent_id` = `make.breakfast`'s `span_id`.** The `with` block nesting created the tree. You did not pass a parent anywhere — the SDK tracked it through the *context*.
+2. **`boil.water` has `parent_id` = `make.breakfast`'s `span_id`.** The `with` block nesting created the tree. You did not pass a parent anywhere — the SDK tracked it through the _context_.
 3. **`make.breakfast` has `parent_id: null`.** That makes it the **root span**.
 4. **The child printed first.** A span is only exported **after it ends**, and the child ended first. This surprises people debugging locally — export order is not tree order.
 
@@ -164,31 +163,31 @@ Also note `"status_code": "UNSET"`. That is what a **successful** span looks lik
 
 That JSON is the whole data model. Field by field:
 
-| Field | What it is | Notes |
-|---|---|---|
-| `name` | What the operation is | Keep it **low-cardinality**: `image_cache.download`, not `download page_4.mp3` |
-| `trace_id` | 16 bytes, 32 hex characters | Shared by **every span in the trace**, across every service |
-| `span_id` | 8 bytes, 16 hex characters | Unique to this span |
-| `parent_id` | The parent's `span_id` | `null` means this is a **root span** |
-| `start_time` / `end_time` | Nanosecond timestamps | Duration = end − start |
-| `kind` | The span's role: `INTERNAL`, `CLIENT`, `SERVER`, `PRODUCER`, `CONSUMER` | Backends use it to draw service maps |
-| `status` | `UNSET`, `OK` or `ERROR` | `UNSET` is the normal success state |
-| `attributes` | Key/value facts about **this operation** | What you filter and group by later |
-| `events` | Timestamped notes **inside** the span | Exceptions are events |
-| `links` | Pointers to **other** spans, possibly in other traces | For work that is related but not a child |
-| `resource` | Facts about **who emitted it**: service, version, pod | Identical on every span, metric and log from the process |
+| Field                     | What it is                                                              | Notes                                                                          |
+| ------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `name`                    | What the operation is                                                   | Keep it **low-cardinality**: `image_cache.download`, not `download page_4.mp3` |
+| `trace_id`                | 16 bytes, 32 hex characters                                             | Shared by **every span in the trace**, across every service                    |
+| `span_id`                 | 8 bytes, 16 hex characters                                              | Unique to this span                                                            |
+| `parent_id`               | The parent's `span_id`                                                  | `null` means this is a **root span**                                           |
+| `start_time` / `end_time` | Nanosecond timestamps                                                   | Duration = end − start                                                         |
+| `kind`                    | The span's role: `INTERNAL`, `CLIENT`, `SERVER`, `PRODUCER`, `CONSUMER` | Backends use it to draw service maps                                           |
+| `status`                  | `UNSET`, `OK` or `ERROR`                                                | `UNSET` is the normal success state                                            |
+| `attributes`              | Key/value facts about **this operation**                                | What you filter and group by later                                             |
+| `events`                  | Timestamped notes **inside** the span                                   | Exceptions are events                                                          |
+| `links`                   | Pointers to **other** spans, possibly in other traces                   | For work that is related but not a child                                       |
+| `resource`                | Facts about **who emitted it**: service, version, pod                   | Identical on every span, metric and log from the process                       |
 
 ### Span kind
 
 The kind states the span's role in a conversation between components.
 
-| Kind | Meaning | Example |
-|---|---|---|
-| `INTERNAL` (default) | Work inside one process | `image_cache.download` |
-| `CLIENT` | Outgoing synchronous call — "I am calling someone" | An HTTP request, a database query |
-| `SERVER` | Incoming synchronous call — "someone is calling me" | An HTTP handler, a gRPC method |
-| `PRODUCER` | Handing work to a queue | Publishing an SQS or Kafka message |
-| `CONSUMER` | Taking work off a queue | Processing that message later |
+| Kind                 | Meaning                                             | Example                            |
+| -------------------- | --------------------------------------------------- | ---------------------------------- |
+| `INTERNAL` (default) | Work inside one process                             | `image_cache.download`             |
+| `CLIENT`             | Outgoing synchronous call — "I am calling someone"  | An HTTP request, a database query  |
+| `SERVER`             | Incoming synchronous call — "someone is calling me" | An HTTP handler, a gRPC method     |
+| `PRODUCER`           | Handing work to a queue                             | Publishing an SQS or Kafka message |
+| `CONSUMER`           | Taking work off a queue                             | Processing that message later      |
 
 A `CLIENT` span in service A with a `SERVER` child in service B is the standard shape of one network hop.
 
@@ -208,7 +207,7 @@ POST /graphql              [=================================================] 8
 Two things to read off any waterfall:
 
 - **Critical path** — the chain that decides total duration. Here it is the CDN fetch. Optimising the prompt render would change nothing, and this is the single most common way tracing saves wasted engineering effort.
-- **Self time** — time a span spends *not* covered by its children. `resolve placeOrder` = 760 − (45 + 610 + 30) = **75 ms** of its own work. Large self time with no children usually means an uninstrumented call or real CPU work.
+- **Self time** — time a span spends _not_ covered by its children. `resolve placeOrder` = 760 − (45 + 610 + 30) = **75 ms** of its own work. Large self time with no children usually means an uninstrumented call or real CPU work.
 
 ## Instrumenting a function properly
 
@@ -249,7 +248,7 @@ Why this specific shape:
 
 - **One `outcome` attribute on every exit path.** "Count by `asset.download.outcome`" now gives you a success/error rate with no joins and no second metric.
 - **The success path records what the failure path records.** Without `bytes_written` on successes you cannot compare them against failures.
-- **The span opens *outside* the `try`**, so the failure is inside the span rather than beside it.
+- **The span opens _outside_ the `try`**, so the failure is inside the span rather than beside it.
 - **Whatever was known before the failure is kept.** A timeout span has no `http.response.status_code` at all, and that absence is itself information.
 
 ### The caught-exception trap
@@ -269,10 +268,10 @@ Always `record_exception()` and `set_status(ERROR)` yourself when you swallow an
 
 ### Attributes, events or child spans?
 
-| Use | When | Example |
-|---|---|---|
-| **Attribute** | A fact about the whole operation | `bytes_written=18432` |
-| **Event** | A point in time inside it, no duration worth measuring | "first byte received", "retry #2", an exception |
+| Use            | When                                                           | Example                                         |
+| -------------- | -------------------------------------------------------------- | ----------------------------------------------- |
+| **Attribute**  | A fact about the whole operation                               | `bytes_written=18432`                           |
+| **Event**      | A point in time inside it, no duration worth measuring         | "first byte received", "retry #2", an exception |
 | **Child span** | A sub-step with its **own duration** you want in the waterfall | "download", then "decode", then "write to disk" |
 
 Attributes accept `str`, `bool`, `int`, `float`, `bytes`, and homogeneous lists of those. Anything else — `None` included — is dropped with a warning. A span keeps at most **128 attributes**, **128 events** and **128 links** by default; extras vanish, leaving only a `dropped_attributes_count`.
@@ -291,9 +290,9 @@ services:
     environment:
       COLLECTOR_OTLP_ENABLED: "true"
     ports:
-      - "16686:16686"   # Jaeger UI
-      - "4317:4317"     # OTLP gRPC
-      - "4318:4318"     # OTLP HTTP
+      - "16686:16686" # Jaeger UI
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
 ```
 
 Start it:
@@ -427,15 +426,15 @@ Context is an immutable bag of values that follows your code while it runs, stor
 
 Context follows some execution hops and not others. This table is worth pinning up:
 
-| Hop | Parent span visible? | Why |
-|---|---|---|
-| `await coro()` | **Yes** | Same task, same context |
-| `asyncio.create_task(...)` / `gather(...)` | **Yes** (a copy) | Tasks copy context when created |
-| `asyncio.to_thread(fn)` | **Yes** | Implemented as `copy_context().run(fn)` |
-| `loop.run_in_executor(None, fn)` | **No** | Pool thread has its own, empty context |
-| `ThreadPoolExecutor.submit(fn)` | **No** | Same as above |
-| `threading.Thread(target=fn).start()` | **No** | New thread, fresh context |
-| `executor.submit(copy_context().run, fn)` | **Yes** | You carried a copy across yourself |
+| Hop                                        | Parent span visible? | Why                                     |
+| ------------------------------------------ | -------------------- | --------------------------------------- |
+| `await coro()`                             | **Yes**              | Same task, same context                 |
+| `asyncio.create_task(...)` / `gather(...)` | **Yes** (a copy)     | Tasks copy context when created         |
+| `asyncio.to_thread(fn)`                    | **Yes**              | Implemented as `copy_context().run(fn)` |
+| `loop.run_in_executor(None, fn)`           | **No**               | Pool thread has its own, empty context  |
+| `ThreadPoolExecutor.submit(fn)`            | **No**               | Same as above                           |
+| `threading.Thread(target=fn).start()`      | **No**               | New thread, fresh context               |
+| `executor.submit(copy_context().run, fn)`  | **Yes**              | You carried a copy across yourself      |
 
 When the parent is not visible, the new span has no parent, becomes the **root of a brand-new trace**, and silently loses all baggage. Here is that failure and its fix, proven side by side:
 
@@ -511,7 +510,7 @@ ctx = baggage.set_baggage("client_session_id", "cs-123")
 token = context.attach(ctx)
 ```
 
-Two things to know. First, **baggage is not telemetry by itself** — it rides in the context but never lands on a span unless a processor such as `BaggageSpanProcessor` copies it across at span start. Second, the `baggage` header is added to *every* instrumented outgoing call, including to third parties. Never put secrets or personal data in it.
+Two things to know. First, **baggage is not telemetry by itself** — it rides in the context but never lands on a span unless a processor such as `BaggageSpanProcessor` copies it across at span start. Second, the `baggage` header is added to _every_ instrumented outgoing call, including to third parties. Never put secrets or personal data in it.
 
 ## Metrics
 
@@ -519,12 +518,12 @@ Metrics answer aggregate questions cheaply. Where a trace is one row per operati
 
 ### Instruments
 
-| Instrument | Behaves like | Example |
-|---|---|---|
-| **Counter** | Only goes up | Requests served, errors, downloads |
-| **UpDownCounter** | Goes up and down | Items in a queue, open connections |
-| **Histogram** | A distribution | Latency, payload size |
-| **Gauge** | "The value right now" | Cache size, temperature |
+| Instrument                                    | Behaves like                       | Example                                 |
+| --------------------------------------------- | ---------------------------------- | --------------------------------------- |
+| **Counter**                                   | Only goes up                       | Requests served, errors, downloads      |
+| **UpDownCounter**                             | Goes up and down                   | Items in a queue, open connections      |
+| **Histogram**                                 | A distribution                     | Latency, payload size                   |
+| **Gauge**                                     | "The value right now"              | Cache size, temperature                 |
 | **ObservableCounter / UpDownCounter / Gauge** | Read via a callback at export time | CPU seconds, memory in use, queue depth |
 
 ```python
@@ -604,24 +603,24 @@ The session IDs are gone, and two time series remain instead of four.
 
 ### Temporality: cumulative or delta
 
-| Temporality | Each data point says | After a process restart |
-|---|---|---|
+| Temporality    | Each data point says                                 | After a process restart                        |
+| -------------- | ---------------------------------------------------- | ---------------------------------------------- |
 | **Cumulative** | "Total since the process started" (100, 130, 180, …) | Resets to 0; the backend must detect the reset |
-| **Delta** | "How much since the last export" (100, 30, 50, …) | Nothing special — each point stands alone |
+| **Delta**      | "How much since the last export" (100, 30, 50, …)    | Nothing special — each point stands alone      |
 
 OTLP defaults to cumulative; many hosted backends prefer delta because it is stateless for them. Set it with `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE=delta`.
 
-There is a real trap here. Counters and histograms benefit from delta, but **up-down counters should stay cumulative**, because they measure a *level*, not events. The delta of a level is a net change and is as often negative as positive — an `http.server.active_requests` exported as delta can read a minimum of **-2** over a week, which is meaningless, and no peak value is recoverable from it.
+There is a real trap here. Counters and histograms benefit from delta, but **up-down counters should stay cumulative**, because they measure a _level_, not events. The delta of a level is a net change and is as often negative as positive — an `http.server.active_requests` exported as delta can read a minimum of **-2** over a week, which is meaningless, and no peak value is recoverable from it.
 
 ### Metrics or spans?
 
-| Question | Use |
-|---|---|
+| Question                                           | Use                                         |
+| -------------------------------------------------- | ------------------------------------------- |
 | "Alert when the error rate is above 5% for 10 min" | **Metric** — cheap, complete, never sampled |
-| "p95 latency per endpoint on a dashboard" | **Metric** (histogram) |
-| "Why was *this* request slow?" | **Spans** |
-| "Which users hit this error?" | **Spans** or logs (high-cardinality filter) |
-| "How many downloads failed, per S3 key?" | **Spans**, then group by in the backend |
+| "p95 latency per endpoint on a dashboard"          | **Metric** (histogram)                      |
+| "Why was _this_ request slow?"                     | **Spans**                                   |
+| "Which users hit this error?"                      | **Spans** or logs (high-cardinality filter) |
+| "How many downloads failed, per S3 key?"           | **Spans**, then group by in the backend     |
 
 ## Logs and correlation
 
@@ -657,11 +656,11 @@ start span → Sampler → (drop | record) → processor.on_start() → your cod
 
 ### API versus SDK
 
-| | API (`opentelemetry-api`) | SDK (`opentelemetry-sdk`) |
-|---|---|---|
-| Who uses it | Your code and instrumentation libraries | Your application's startup, once |
-| Contains | `get_tracer`, `start_as_current_span`, `get_meter` | Providers, samplers, processors, exporters |
-| With nothing configured | Every call is a **silent no-op** | n/a |
+|                         | API (`opentelemetry-api`)                          | SDK (`opentelemetry-sdk`)                  |
+| ----------------------- | -------------------------------------------------- | ------------------------------------------ |
+| Who uses it             | Your code and instrumentation libraries            | Your application's startup, once           |
+| Contains                | `get_tracer`, `start_as_current_span`, `get_meter` | Providers, samplers, processors, exporters |
+| With nothing configured | Every call is a **silent no-op**                   | n/a                                        |
 
 This split is deliberate: libraries depend on the tiny API and can ship instrumentation without forcing an SDK on anyone. But it produces the single most common support question in observability.
 
@@ -684,11 +683,11 @@ Use `Resource.create()`, not `Resource()`. Only `create()` merges the SDK defaul
 
 ### Processors
 
-| Processor | Behavior | Use for |
-|---|---|---|
-| `SimpleSpanProcessor` | Exports **synchronously** in `on_end` — the caller waits on the network | Tests, local debugging, console output |
-| `BatchSpanProcessor` | Queues finished spans; a background thread exports in batches | **Production, always** |
-| `BaggageSpanProcessor` | Copies baggage onto spans at start | Getting baggage into your backend |
+| Processor              | Behavior                                                                | Use for                                |
+| ---------------------- | ----------------------------------------------------------------------- | -------------------------------------- |
+| `SimpleSpanProcessor`  | Exports **synchronously** in `on_end` — the caller waits on the network | Tests, local debugging, console output |
+| `BatchSpanProcessor`   | Queues finished spans; a background thread exports in batches           | **Production, always**                 |
+| `BaggageSpanProcessor` | Copies baggage onto spans at start                                      | Getting baggage into your backend      |
 
 `BatchSpanProcessor` defaults: export every **5 s** or **512** spans, queue capacity **2048**, export timeout 30 s. All tunable with `OTEL_BSP_*`.
 
@@ -708,9 +707,9 @@ class StampRegion(SpanProcessor):
 
 ### Exporters and OTLP
 
-| Transport | Default port | Python package |
-|---|---|---|
-| **gRPC** | 4317 | `opentelemetry-exporter-otlp-proto-grpc` |
+| Transport         | Default port                                   | Python package                           |
+| ----------------- | ---------------------------------------------- | ---------------------------------------- |
+| **gRPC**          | 4317                                           | `opentelemetry-exporter-otlp-proto-grpc` |
 | **HTTP/protobuf** | 4318 (`/v1/traces`, `/v1/metrics`, `/v1/logs`) | `opentelemetry-exporter-otlp-proto-http` |
 
 Hosted backends usually accept OTLP on **443** with TLS plus an auth header. Configure it all with environment variables:
@@ -770,13 +769,13 @@ Things worth knowing:
 
 - **Ratio decisions are consistent across services.** `TraceIdRatioBased` derives the decision from the trace ID, so every service using the same ratio makes the same call for the same trace.
 - **`ParentBased` is what keeps traces whole.** Without it, a downstream service on a lower ratio would drop parts of traces its caller kept.
-- **An explicit `sampler=` in code beats the env vars.** Code that builds its own sampler and reads only `OTEL_TRACES_SAMPLER_ARG` silently ignores the sampler *name*.
+- **An explicit `sampler=` in code beats the env vars.** Code that builds its own sampler and reads only `OTEL_TRACES_SAMPLER_ARG` silently ignores the sampler _name_.
 - **One sampler feeds every exporter.** The decision happens before the export fan-out, so you cannot sample 10% to one backend and 100% to another from the same provider.
 - **Metrics are never sampled.** This is a strong argument for putting alerts on metrics rather than on span counts.
 
 ### The head-sampling trap
 
-Ratio sampling is right for request traffic and wrong for low-volume operations. A webhook that fires thirty times a day, each delivery a fresh root taking its own independent roll at 10%, can produce **a whole day with zero traces**. The failure path is still visible through error logs and retries, so sampling turns the *success* path into the only unobservable half of the surface — and "healthy" becomes indistinguishable from "dead endpoint".
+Ratio sampling is right for request traffic and wrong for low-volume operations. A webhook that fires thirty times a day, each delivery a fresh root taking its own independent roll at 10%, can produce **a whole day with zero traces**. The failure path is still visible through error logs and retries, so sampling turns the _success_ path into the only unobservable half of the surface — and "healthy" becomes indistinguishable from "dead endpoint".
 
 The fix is a custom sampler that exempts named operations:
 
@@ -802,14 +801,14 @@ Samplers only see what exists at span start: name, kind, links, and attributes p
 
 The Collector (`otelcol`) is a standalone service that receives telemetry, processes it, and exports it onward. It is **optional** — everything above exported straight to a backend. It earns its place once you need central control.
 
-| Without a collector | With a collector |
-|---|---|
-| Every service holds the backend endpoint and credentials | Only the collector holds credentials |
-| Switching vendors means redeploying every service | Change one config file |
-| Redaction is coded per service | Central `attributes` / `filter` / `transform` processors |
-| Only head sampling is possible | **Tail sampling** after seeing the whole trace |
-| Kubernetes metadata added per service, if at all | `k8sattributes` adds pod, namespace and node to everything |
-| Infra metrics need separate agents | Receivers for Prometheus, kubelet, host metrics |
+| Without a collector                                      | With a collector                                           |
+| -------------------------------------------------------- | ---------------------------------------------------------- |
+| Every service holds the backend endpoint and credentials | Only the collector holds credentials                       |
+| Switching vendors means redeploying every service        | Change one config file                                     |
+| Redaction is coded per service                           | Central `attributes` / `filter` / `transform` processors   |
+| Only head sampling is possible                           | **Tail sampling** after seeing the whole trace             |
+| Kubernetes metadata added per service, if at all         | `k8sattributes` adds pod, namespace and node to everything |
+| Infra metrics need separate agents                       | Receivers for Prometheus, kubelet, host metrics            |
 
 A Collector is components wired into **pipelines**, one per signal:
 
@@ -821,23 +820,23 @@ receivers:
       http: { endpoint: 0.0.0.0:4318 }
 
 processors:
-  memory_limiter:            # FIRST: refuse data before the process runs out of memory
+  memory_limiter: # FIRST: refuse data before the process runs out of memory
     check_interval: 1s
     limit_percentage: 80
     spike_limit_percentage: 25
-  k8sattributes: {}          # add k8s.pod.name, k8s.namespace.name from the sender's IP
+  k8sattributes: {} # add k8s.pod.name, k8s.namespace.name from the sender's IP
   attributes/scrub:
     actions:
       - key: http.request.header.authorization
-        action: delete       # never let credentials reach storage
+        action: delete # never let credentials reach storage
       - key: url.query
-        action: delete       # pre-signed URLs carry signatures here
+        action: delete # pre-signed URLs carry signatures here
   filter/health:
     error_mode: ignore
     traces:
       span:
         - 'attributes["url.path"] == "/health"'
-  batch:                     # LAST before export: fewer, larger requests
+  batch: # LAST before export: fewer, larger requests
     send_batch_size: 1024
     timeout: 5s
 
@@ -851,7 +850,8 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, k8sattributes, attributes/scrub, filter/health, batch]
+      processors:
+        [memory_limiter, k8sattributes, attributes/scrub, filter/health, batch]
       exporters: [otlp/backend]
 ```
 
@@ -868,8 +868,8 @@ Two distributions exist: **core** (`otelcol`, minimal) and **contrib** (`otelcol
 ```yaml
 processors:
   tail_sampling:
-    decision_wait: 10s        # how long to wait for a trace's spans to arrive
-    num_traces: 50000         # traces held in memory while waiting
+    decision_wait: 10s # how long to wait for a trace's spans to arrive
+    num_traces: 50000 # traces held in memory while waiting
     policies:
       - name: keep-errors
         type: status_code
@@ -888,13 +888,13 @@ A trace is kept if **any** policy says keep — so you get every error and every
 
 OTel gives you a firehose of spans and no way to look at them. The backend is what you actually use day to day: storage, an indexed query engine, waterfall UI, dashboards and alerting.
 
-| Backend | Model | Hosting | Best at |
-|---|---|---|---|
-| **Jaeger** | Traces only | Open source, self-host | Learning, local dev, straightforward trace search |
-| **SigNoz** | All three signals on ClickHouse | **Open source**, self-host or cloud | One tool for traces, logs, metrics and infra; classic APM feel |
-| **Grafana + Tempo + Loki + Prometheus** | Four components, one UI | Open source, self-host or cloud | Teams already running Grafana; maximum flexibility |
-| **Honeycomb** | Wide events, very high cardinality | SaaS only | Debugging unknown-unknowns; BubbleUp ("what's different about the slow ones?") |
-| **Datadog / New Relic** | Full commercial APM | SaaS only | Breadth of integrations, if the budget is there |
+| Backend                                 | Model                              | Hosting                             | Best at                                                                        |
+| --------------------------------------- | ---------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------ |
+| **Jaeger**                              | Traces only                        | Open source, self-host              | Learning, local dev, straightforward trace search                              |
+| **SigNoz**                              | All three signals on ClickHouse    | **Open source**, self-host or cloud | One tool for traces, logs, metrics and infra; classic APM feel                 |
+| **Grafana + Tempo + Loki + Prometheus** | Four components, one UI            | Open source, self-host or cloud     | Teams already running Grafana; maximum flexibility                             |
+| **Honeycomb**                           | Wide events, very high cardinality | SaaS only                           | Debugging unknown-unknowns; BubbleUp ("what's different about the slow ones?") |
+| **Datadog / New Relic**                 | Full commercial APM                | SaaS only                           | Breadth of integrations, if the budget is there                                |
 
 ### Free tools worth knowing
 
@@ -924,36 +924,36 @@ Telemetry is an **interface**. Dashboards, alerts and saved queries are written 
 
 Semantic conventions ("semconv") are OTel's shared dictionary of attribute names. Use them where one exists so that backends can recognise an HTTP call or a database query and render it properly.
 
-| Namespace | Covers | Examples |
-|---|---|---|
-| `service.*`, `deployment.*` | Who is emitting | `service.name`, `service.version` |
-| `http.*`, `url.*`, `server.*` | HTTP | `http.request.method`, `http.response.status_code`, `url.path` |
-| `db.*` | Databases | `db.system`, `db.operation.name` |
-| `messaging.*` | Queues and streams | `messaging.system`, `messaging.destination.name` |
-| `exception.*` | Exceptions (events) | `exception.type`, `exception.message` |
-| `k8s.*`, `cloud.*`, `host.*` | Infrastructure (resource) | `k8s.pod.name`, `cloud.region` |
-| `gen_ai.*` | LLM calls | `gen_ai.request.model`, `gen_ai.usage.input_tokens` |
+| Namespace                     | Covers                    | Examples                                                       |
+| ----------------------------- | ------------------------- | -------------------------------------------------------------- |
+| `service.*`, `deployment.*`   | Who is emitting           | `service.name`, `service.version`                              |
+| `http.*`, `url.*`, `server.*` | HTTP                      | `http.request.method`, `http.response.status_code`, `url.path` |
+| `db.*`                        | Databases                 | `db.system`, `db.operation.name`                               |
+| `messaging.*`                 | Queues and streams        | `messaging.system`, `messaging.destination.name`               |
+| `exception.*`                 | Exceptions (events)       | `exception.type`, `exception.message`                          |
+| `k8s.*`, `cloud.*`, `host.*`  | Infrastructure (resource) | `k8s.pod.name`, `cloud.region`                                 |
+| `gen_ai.*`                    | LLM calls                 | `gen_ai.request.model`, `gen_ai.usage.input_tokens`            |
 
 Be aware that several names changed as semconv stabilised, and libraries of different ages emit different names for the same thing:
 
-| Older name | Current stable name |
-|---|---|
-| `http.method` | `http.request.method` |
-| `http.status_code` | `http.response.status_code` |
-| `http.url` | `url.full` |
+| Older name                        | Current stable name              |
+| --------------------------------- | -------------------------------- |
+| `http.method`                     | `http.request.method`            |
+| `http.status_code`                | `http.response.status_code`      |
+| `http.url`                        | `url.full`                       |
 | `net.peer.name` / `net.peer.port` | `server.address` / `server.port` |
-| `db.statement` | `db.query.text` |
+| `db.statement`                    | `db.query.text`                  |
 
 A dashboard filtering `http.response.status_code = 404` silently misses every span that recorded `http.status_code`. When a query "returns nothing", check which spelling the data actually uses before concluding nothing happened.
 
 ### Name spans for the operation, not the instance
 
-| Bad | Good | Why |
-|---|---|---|
-| `GET /users/12345` | `GET /users/{id}` | IDs in names create one "operation" per user |
-| `download page_4.mp3` | `image_cache.download` + an attribute | Put the file name in an attribute |
-| `process` | `orders_ingest.process_message` | Too vague to find |
-| `handleClick_v2_new` | `session.start` | Describes code history, not the operation |
+| Bad                   | Good                                  | Why                                          |
+| --------------------- | ------------------------------------- | -------------------------------------------- |
+| `GET /users/12345`    | `GET /users/{id}`                     | IDs in names create one "operation" per user |
+| `download page_4.mp3` | `image_cache.download` + an attribute | Put the file name in an attribute            |
+| `process`             | `orders_ingest.process_message`       | Too vague to find                            |
+| `handleClick_v2_new`  | `session.start`                       | Describes code history, not the operation    |
 
 Define span and attribute names as **constants** in one telemetry module and import them. A typo in a hard-coded string creates a new, empty operation that no dashboard is watching.
 
@@ -961,13 +961,13 @@ Define span and attribute names as **constants** in one telemetry module and imp
 
 Telemetry is copied to vendors, kept for weeks, and readable by many people. Treat everything you record as semi-public.
 
-| Risk | Example | Do instead |
-|---|---|---|
-| Credentials in URLs | Pre-signed S3 or CDN URLs carry signatures in the query string | Record `url.domain` and `url.path` only |
-| Auth headers | `Authorization`, cookies, API keys | Never record headers wholesale |
-| Personal data | Names, emails, free-text input | Record IDs, not content |
-| Baggage leaking | The `baggage` header goes to every instrumented outgoing call | First-party hosts only; no secrets, ever |
-| Exception messages | They can embed user input or connection strings | Review what that code path can raise |
+| Risk                | Example                                                        | Do instead                               |
+| ------------------- | -------------------------------------------------------------- | ---------------------------------------- |
+| Credentials in URLs | Pre-signed S3 or CDN URLs carry signatures in the query string | Record `url.domain` and `url.path` only  |
+| Auth headers        | `Authorization`, cookies, API keys                             | Never record headers wholesale           |
+| Personal data       | Names, emails, free-text input                                 | Record IDs, not content                  |
+| Baggage leaking     | The `baggage` header goes to every instrumented outgoing call  | First-party hosts only; no secrets, ever |
+| Exception messages  | They can embed user input or connection strings                | Review what that code path can raise     |
 
 Redact at the source. A Collector filter is a safety net, not the plan.
 
@@ -991,19 +991,19 @@ On that last performance point: a span costs a few microseconds to create plus m
 
 ## Troubleshooting
 
-| Symptom | Most likely cause | Fix |
-|---|---|---|
-| **No telemetry at all** | SDK never initialized in *this* process | `print(type(trace.get_tracer_provider()))` — `ProxyTracerProvider` means no SDK |
-| **No telemetry at all** | Wrong endpoint, port 4317 vs 4318, or an HTTP path problem | Check the endpoint path rules above |
-| **Spans each in their own trace** | A thread hop dropped the context | `copy_context().run`, `asyncio.to_thread`, or the threading instrumentor |
-| **Service B not under service A** | Missing instrumentation on one side, or a proxy stripping `traceparent` | `propagate.inject(carrier); print(carrier)` on the sender |
-| **Attribute missing** | Set after `span.end()`, or value was `None` | Set it inside the `with` block; skip `None` |
-| **Attribute missing** | The query uses the other semconv spelling | Check which name the data carries |
-| **Some spans missing** | Sampling, or batch queue overflow under load | Check the sample ratio; raise `OTEL_BSP_MAX_QUEUE_SIZE` |
-| **Last spans before a restart missing** | `atexit` did not run (SIGKILL, grace period) | `force_flush()` + `shutdown()` |
-| **Counts look too low** | Sampling — 1 span at 10% stands for ~10 operations | Use metrics for counts; they are never sampled |
-| **Percentiles look wrong** | Histogram buckets do not fit the value range | Record ms, or set explicit bucket bounds |
-| **Metric cost spike** | An unbounded ID reached a metric attribute | Drop it with a View |
+| Symptom                                 | Most likely cause                                                       | Fix                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **No telemetry at all**                 | SDK never initialized in _this_ process                                 | `print(type(trace.get_tracer_provider()))` — `ProxyTracerProvider` means no SDK |
+| **No telemetry at all**                 | Wrong endpoint, port 4317 vs 4318, or an HTTP path problem              | Check the endpoint path rules above                                             |
+| **Spans each in their own trace**       | A thread hop dropped the context                                        | `copy_context().run`, `asyncio.to_thread`, or the threading instrumentor        |
+| **Service B not under service A**       | Missing instrumentation on one side, or a proxy stripping `traceparent` | `propagate.inject(carrier); print(carrier)` on the sender                       |
+| **Attribute missing**                   | Set after `span.end()`, or value was `None`                             | Set it inside the `with` block; skip `None`                                     |
+| **Attribute missing**                   | The query uses the other semconv spelling                               | Check which name the data carries                                               |
+| **Some spans missing**                  | Sampling, or batch queue overflow under load                            | Check the sample ratio; raise `OTEL_BSP_MAX_QUEUE_SIZE`                         |
+| **Last spans before a restart missing** | `atexit` did not run (SIGKILL, grace period)                            | `force_flush()` + `shutdown()`                                                  |
+| **Counts look too low**                 | Sampling — 1 span at 10% stands for ~10 operations                      | Use metrics for counts; they are never sampled                                  |
+| **Percentiles look wrong**              | Histogram buckets do not fit the value range                            | Record ms, or set explicit bucket bounds                                        |
+| **Metric cost spike**                   | An unbounded ID reached a metric attribute                              | Drop it with a View                                                             |
 
 Two debugging tools worth keeping in your pocket:
 

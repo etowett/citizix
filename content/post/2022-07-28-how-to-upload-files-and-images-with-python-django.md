@@ -11,8 +11,8 @@ categories:
 tags:
   - django
   - python
-
 ---
+
 Django is a free and open-source, Python-based web framework that follows the model–template–views architectural pattern. Django advertises itself as “the web framework for perfectionists with deadlines” and “Django makes it easier to build better Web apps more quickly and with less code”. Django is known for the speed at which you can develop apps without compromising on robustness.
 
 Django makes it easy for us to perform file uploads because it provides built-in library and methods that help to upload a file to the server.
@@ -21,8 +21,8 @@ In this guide we will learn the concepts behind Django file upload and how to ha
 
 Related content:
 
-  * [Getting started with Django – A Simple CRUD application](/getting-started-with-django-a-simple-crud-application/ "Getting started with Django – A Simple CRUD application")
-  * [How to run Django and Postgres in docker-compose](/how-to-run-django-and-postgres-in-docker-compose/)
+- [Getting started with Django – A Simple CRUD application](/getting-started-with-django-a-simple-crud-application/ "Getting started with Django – A Simple CRUD application")
+- [How to run Django and Postgres in docker-compose](/how-to-run-django-and-postgres-in-docker-compose/)
 
 ## Setting up Django project
 
@@ -303,17 +303,17 @@ Add this to **uploads/templates/index.html**
 <!doctype html>
 <html lang="en">
   <head>
-    
-    
-    
-    
-    
+
+
+
+
+
     <title>Citizix - Django file upload example</title>
 
     <link rel="canonical" href="https://citizix.com/">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
 
-    
+
 
     <style>
       .main-content {
@@ -440,4 +440,4 @@ In this guide we learnt how to work with django to create a CRUD system.
 
 Checkout this related content:
 
-  * [How to Install Python 2 and Python 3 on Fedora 35](/how-to-install-python-2-and-python-3-on-fedora-35/)
+- [How to Install Python 2 and Python 3 on Fedora 35](/how-to-install-python-2-and-python-3-on-fedora-35/)

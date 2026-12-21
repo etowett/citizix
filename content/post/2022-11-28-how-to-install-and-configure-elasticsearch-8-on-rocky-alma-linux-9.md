@@ -13,36 +13,36 @@ categories:
 tags:
   - elasticsearch
   - elk
-
 ---
+
 Elasticsearch is a distributed search and analytics engine built on Apache Lucene. It provides a distributed, multitenant-capable full-text search engine with an HTTP web interface and schema-free JSON documents. Elasticsearch has quickly become the most popular search engine and is commonly used for log analytics, full-text search, security intelligence, business analytics, and operational intelligence use cases.
 
 In this guide, we will learn how to install and configure Elasticsearch on Rocky Linux 9. This guide will also work on other RHEL 9 based distrributions like Alma Linux 9 and Oracle Linux 9.
 
 Related Content
 
-  * [How to Install and Configure Elasticsearch on Rocky Linux 8](/how-to-install-and-configure-elasticsearch-on-rocky-linux-8/)
-  * [How to Install and Configure Elasticsearch 8 on Ubuntu 22.04](/how-to-install-and-configure-elasticsearch-8-on-ubuntu-22-04/)
-  * [How to Install and Configure Elasticsearch on Debian 11](/how-to-install-and-configure-elasticsearch-on-debian-11/)
-  * [Using Ansible to install and configure Elasticsearch on Ubuntu 20.04](/using-ansible-to-install-and-configure-elasticsearch-on-ubuntu-20-04/)
+- [How to Install and Configure Elasticsearch on Rocky Linux 8](/how-to-install-and-configure-elasticsearch-on-rocky-linux-8/)
+- [How to Install and Configure Elasticsearch 8 on Ubuntu 22.04](/how-to-install-and-configure-elasticsearch-8-on-ubuntu-22-04/)
+- [How to Install and Configure Elasticsearch on Debian 11](/how-to-install-and-configure-elasticsearch-on-debian-11/)
+- [Using Ansible to install and configure Elasticsearch on Ubuntu 20.04](/using-ansible-to-install-and-configure-elasticsearch-on-ubuntu-20-04/)
 
 ## Prerequisites
 
 To follow along, ensure that you have:
 
-  * An updated Rock Linux 9 server with at least 2 GB of RAM and 2 cores
-  * Root access to the server or user with sudo access
-  * Access to the internet from the server
+- An updated Rock Linux 9 server with at least 2 GB of RAM and 2 cores
+- Root access to the server or user with sudo access
+- Access to the internet from the server
 
 ## Table of Content
 
-  1. Ensure the server is up to date
-  2. Installing Java on the server
-  3. Import the elasticsearch gpg key
-  4. Install Elasticsearch from the RPM Repo
-  5. Start and enable the Elasticsearch service
-  6. Verify Elasticsearch installation
-  7. Performing simple operations with Elasticsearch
+1. Ensure the server is up to date
+2. Installing Java on the server
+3. Import the elasticsearch gpg key
+4. Install Elasticsearch from the RPM Repo
+5. Start and enable the Elasticsearch service
+6. Verify Elasticsearch installation
+7. Performing simple operations with Elasticsearch
 
 ### 1. Ensuring that the server is up to date
 
@@ -264,7 +264,16 @@ curl -H 'Content-Type: application/json' -X POST 'http://localhost:9200/todo/tas
 You should see the following output:
 
 ```json
-{"_index":"todo","_type":"task","_id":"1","_version":1,"result":"created","_shards":{"total":2,"successful":1,"failed":0},"_seq_no":0,"_primary_term":1}
+{
+  "_index": "todo",
+  "_type": "task",
+  "_id": "1",
+  "_version": 1,
+  "result": "created",
+  "_shards": { "total": 2, "successful": 1, "failed": 0 },
+  "_seq_no": 0,
+  "_primary_term": 1
+}
 ```
 
 You can now retrieve your data using the GET request:
@@ -276,7 +285,16 @@ curl -X GET 'http://localhost:9200/todo/task/1'
 You should see the following output:
 
 ```json
-{"_index":"todo","_type":"task","_id":"1","_version":1,"_seq_no":0,"_primary_term":1,"found":true,"_source":{ "name": "Go to the mall." }}
+{
+  "_index": "todo",
+  "_type": "task",
+  "_id": "1",
+  "_version": 1,
+  "_seq_no": 0,
+  "_primary_term": 1,
+  "found": true,
+  "_source": { "name": "Go to the mall." }
+}
 ```
 
 To retrieve the data in human-readable format, run the following command:
@@ -289,15 +307,15 @@ You should get the following output:
 
 ```json
 {
-  "_index" : "todo",
-  "_type" : "task",
-  "_id" : "1",
-  "_version" : 1,
-  "_seq_no" : 0,
-  "_primary_term" : 1,
-  "found" : true,
-  "_source" : {
-    "name" : "Go to the mall."
+  "_index": "todo",
+  "_type": "task",
+  "_id": "1",
+  "_version": 1,
+  "_seq_no": 0,
+  "_primary_term": 1,
+  "found": true,
+  "_source": {
+    "name": "Go to the mall."
   }
 }
 ```
@@ -306,4 +324,4 @@ You should get the following output:
 
 That’s it. In this guide, you we learned how to install and use ElasticSearch on Rocky Linux 8 server. You can now easily add, read, delete, and update data in Elasticsearch.
 
- [1]: https://www.elastic.co/guide/en/elasticsearch/reference/7.16/rpm.html#rpm-repo
+[1]: https://www.elastic.co/guide/en/elasticsearch/reference/7.16/rpm.html#rpm-repo

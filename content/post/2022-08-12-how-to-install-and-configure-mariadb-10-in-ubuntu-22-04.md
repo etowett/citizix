@@ -10,8 +10,8 @@ categories:
   - Database
 tags:
   - mariadb
-
 ---
+
 MariaDB is an open-source one of the most popular relational database management system (RDBMS) that is a highly compatible drop-in replacement of MySQL. It is built upon the values of performance, stability, and openness, and MariaDB Foundation ensures contributions will be accepted on technical merit.
 
 MariaDB was developed as a software fork of MySQL in 2009 in response to Oracle’s acquisition of MySQL. MariaDB intends to remain free and open-source software under the GNU General Public License. It is part of most cloud offerings and the default in most Linux distributions.
@@ -20,26 +20,26 @@ In this guide we will learn how to install and configure MariaDB in Ubuntu 22.04
 
 #### Related Posts
 
-  * [How to install and configure Mysql 8 on Rocky Linux/Alma Linux 9](/how-to-install-and-configure-mysql-8-on-rocky-linux-alma-linux-9/)
-  * [How to Install and Set Up mysql 8 on Ubuntu 22.04](/how-to-install-and-set-up-mysql-8-on-ubuntu-22-04/)
-  * [How to install and Configure Mariadb 10 in Debian 11](/how-to-install-and-configure-mariadb-10-in-debian-11/)
-  * [Install and Configure MariaDB 10 on Rocky/AlmaLinux 9](/how-to-install-and-configure-mariadb-10-in-alma-linux-9/)
+- [How to install and configure Mysql 8 on Rocky Linux/Alma Linux 9](/how-to-install-and-configure-mysql-8-on-rocky-linux-alma-linux-9/)
+- [How to Install and Set Up mysql 8 on Ubuntu 22.04](/how-to-install-and-set-up-mysql-8-on-ubuntu-22-04/)
+- [How to install and Configure Mariadb 10 in Debian 11](/how-to-install-and-configure-mariadb-10-in-debian-11/)
+- [Install and Configure MariaDB 10 on Rocky/AlmaLinux 9](/how-to-install-and-configure-mariadb-10-in-alma-linux-9/)
 
 ## Prerequisites
 
 To follow along, ensure you have:
 
-  * An up to date Ubuntu 22.04 server
-  * Root access to the server or user with Sudo access
-  * Access to the internet from the server
+- An up to date Ubuntu 22.04 server
+- Root access to the server or user with Sudo access
+- Access to the internet from the server
 
 ## Table of content
 
-  1. Update system
-  2. Installing Mariadb
-  3. Configuring Mariadb
-  4. Optional: Adjusting User Authentication and Privileges
-  5. Testing MariaDB
+1. Update system
+2. Installing Mariadb
+3. Configuring Mariadb
+4. Optional: Adjusting User Authentication and Privileges
+5. Testing MariaDB
 
 ### 1. Update the system
 
@@ -230,4 +230,4 @@ Threads: 6  Questions: 488  Slow queries: 0  Opens: 175  Flush tables: 1  Open t
 
 ## Conclusion
 
-In this guide you installed MariaDB to act as an SQL server. During the installation process you also secured the server. 
+In this guide you installed MariaDB to act as an SQL server. During the installation process you also secured the server.

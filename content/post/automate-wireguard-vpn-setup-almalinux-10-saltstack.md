@@ -630,7 +630,7 @@ wireguard-service:
 
 > **Use `salt['pillar.get']`, not `pillar.get`.** This is the single most expensive
 > typo in Salt, and earlier versions of this guide had it. Inside a template, `pillar`
-> is *just a Python dictionary* — so `pillar.get('wireguard:server:port', 51820)`
+> is _just a Python dictionary_ — so `pillar.get('wireguard:server:port', 51820)`
 > calls plain `dict.get()`, looks for a literal key named `wireguard:server:port`,
 > never finds one, and cheerfully returns the default. Colon-delimited traversal into
 > nested pillar data is a feature of the **execution module**, which you reach as
@@ -761,7 +761,7 @@ wireguard_firewall_reload:
 > firewalld 1.0**, and the states above are the supported replacement.
 >
 > The trap when converting is reaching for `--add-forward` instead. That option
-> enables **intra-zone** forwarding — between interfaces *within one zone*. A
+> enables **intra-zone** forwarding — between interfaces _within one zone_. A
 > full-tunnel VPN is the opposite case: packets arrive on `wg0` (the `wireguard`
 > zone) and leave via your NIC (the `public` zone), which is **inter-zone**. A zone
 > whose target is `default` will not forward across zones, so putting `wg0` in
@@ -1106,7 +1106,7 @@ minion will break the deployment, and it is worth being explicit about why.
 
 The `wireguard` state runs WireGuard natively on the host: `wg-quick@wg0` owns the
 `wg0` interface and binds UDP 51820. The `wireguard.wg-easy` state runs WireGuard
-*inside a container*, which creates its own `wg0` in the container's network
+_inside a container_, which creates its own `wg0` in the container's network
 namespace and publishes UDP 51820 on the host. Both want the same host port, so
 whichever starts second fails to bind. They also disagree about who owns peer
 state: the `wireguard` state manages peers through `/etc/wireguard/wg0.conf` and the

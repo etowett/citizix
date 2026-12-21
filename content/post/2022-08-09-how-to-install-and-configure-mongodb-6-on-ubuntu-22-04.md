@@ -11,8 +11,8 @@ categories:
 tags:
   - mongodb
   - ubuntu
-
 ---
+
 In this guide we are going to learn how to install MongoDB 6.0 Community Edition on an Ubuntu 22.04 server.
 
 MongoDB is a cross-platform document-oriented NoSQL database program that uses JSON-like documents with optional schemas. MongoDB is developed by MongoDB Inc. and licensed under the Server Side Public License.
@@ -37,29 +37,29 @@ Here’s a simple JSON document describing a historical figure.
 
 #### Related Content
 
-  * [How to install and configure MongoDB 5 on FreeBSD 13](/how-to-install-and-configure-mongodb-5-on-freebsd-13/)
-  * [How to install Mongodb 5 in Opensuse Leap 15.3](/how-to-install-mongodb-5-in-opensuse-leap-15-3/)
-  * [How to run Mongodb with Docker and Docker-Compose](/how-to-run-mongodb-with-docker-and-docker-compose/)
-  * [How to Set up Authentication in Mongodb](/how-to-set-up-authentication-in-mongodb/)
-  * [How to install Mongodb 5 in Rocky Linux/Centos 8](/how-to-install-mongodb-5-in-rocky-linux-centos-8/)
-  * [How to install and configure MongoDB 6 on Rocky Linux/Alma Linux 9](/how-to-install-and-configure-mongodb-6-on-rocky-linux-alma-linux-9/)
+- [How to install and configure MongoDB 5 on FreeBSD 13](/how-to-install-and-configure-mongodb-5-on-freebsd-13/)
+- [How to install Mongodb 5 in Opensuse Leap 15.3](/how-to-install-mongodb-5-in-opensuse-leap-15-3/)
+- [How to run Mongodb with Docker and Docker-Compose](/how-to-run-mongodb-with-docker-and-docker-compose/)
+- [How to Set up Authentication in Mongodb](/how-to-set-up-authentication-in-mongodb/)
+- [How to install Mongodb 5 in Rocky Linux/Centos 8](/how-to-install-mongodb-5-in-rocky-linux-centos-8/)
+- [How to install and configure MongoDB 6 on Rocky Linux/Alma Linux 9](/how-to-install-and-configure-mongodb-6-on-rocky-linux-alma-linux-9/)
 
 ## Prerequisites
 
 To follow along, ensure you have the following:
 
-  * An up to date Ubuntu 22.04 or latest server
-  * Knowledge of Linux Terminal
-  * Access to the internet
-  * Root access to the server or User with Sudo access
+- An up to date Ubuntu 22.04 or latest server
+- Knowledge of Linux Terminal
+- Access to the internet
+- Root access to the server or User with Sudo access
 
 ## Table of Content
 
-  1. Ensuring the server is up to date
-  2. Instaling MongoDB
-  3. Starting and enabling MongoDB service
-  4. Connecting to Mongodb and Executing some test commands
-  5. Uninstall MongoDB Community Edition
+1. Ensuring the server is up to date
+2. Instaling MongoDB
+3. Starting and enabling MongoDB service
+4. Connecting to Mongodb and Executing some test commands
+5. Uninstall MongoDB Community Edition
 
 ### 1. Ensuring the server is up to date
 
@@ -125,7 +125,7 @@ The following packages have unmet dependencies:
 E: Unable to correct problems, you have held broken packages.
 ```
 
-You can install the package from http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/. 
+You can install the package from http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/.
 
 ```sh
 curl -LO http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
@@ -275,7 +275,7 @@ sudo rm -r /var/log/mongodbsudo rm -r /var/lib/mongo
 
 In this guide, we managed to Install and do some basic operations with MongoDB on our Ubuntu Server.
 
- [1]: https://docs.mongodb.com/manual/tutorial/install-mongodb-on-suse/#stop-mongodb-2
- [2]: https://docs.mongodb.com/manual/reference/program/mongod/#mongodb-binary-bin.mongod
- [3]: https://docs.mongodb.com/manual/tutorial/install-mongodb-on-suse/#remove-packages
- [4]: https://docs.mongodb.com/manual/tutorial/install-mongodb-on-suse/#remove-data-directories
+[1]: https://docs.mongodb.com/manual/tutorial/install-mongodb-on-suse/#stop-mongodb-2
+[2]: https://docs.mongodb.com/manual/reference/program/mongod/#mongodb-binary-bin.mongod
+[3]: https://docs.mongodb.com/manual/tutorial/install-mongodb-on-suse/#remove-packages
+[4]: https://docs.mongodb.com/manual/tutorial/install-mongodb-on-suse/#remove-data-directories

@@ -21,6 +21,7 @@ tags:
   - secrets-management
 draft: false
 ---
+
 This guide deploys HashiCorp Vault on Kubernetes the way you would run it in production: a three-node Raft cluster installed with the official Helm chart, TLS on every listener, auto-unseal through a cloud KMS, Kubernetes authentication for workloads, and scheduled Raft snapshots you can actually restore.
 
 It assumes you already know what Vault is and how its CLI works. If not, start with [How to install and set up HashiCorp Vault in Linux](/how-to-install-and-set-up-hashicorp-vault-in-linux/), which covers the basics (secrets engines, policies, tokens) on a single server.
@@ -431,14 +432,14 @@ WARNING! The following warnings were returned from Vault:
 
 There are two common ways to deliver Vault secrets to an application. Pick one per cluster.
 
-| | Vault Agent Injector | External Secrets Operator (ESO) |
-|---|---|---|
-| How | A webhook adds a Vault Agent sidecar that writes secrets to a file in the pod | A controller copies Vault secrets into ordinary Kubernetes Secrets |
-| Secret stored in etcd | No, only in the pod's in-memory volume | Yes, as a Kubernetes Secret |
-| App changes | App reads a file (`/vault/secrets/...`) | None: `envFrom` / `secretKeyRef` as usual |
-| Dynamic secrets with leases | Yes, the agent renews them | Fetched and refreshed on an interval |
-| Overhead | One sidecar per pod | One controller per cluster |
-| Other backends | Vault only | AWS, GCP, Azure, Vault and many more |
+|                             | Vault Agent Injector                                                          | External Secrets Operator (ESO)                                    |
+| --------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| How                         | A webhook adds a Vault Agent sidecar that writes secrets to a file in the pod | A controller copies Vault secrets into ordinary Kubernetes Secrets |
+| Secret stored in etcd       | No, only in the pod's in-memory volume                                        | Yes, as a Kubernetes Secret                                        |
+| App changes                 | App reads a file (`/vault/secrets/...`)                                       | None: `envFrom` / `secretKeyRef` as usual                          |
+| Dynamic secrets with leases | Yes, the agent renews them                                                    | Fetched and refreshed on an interval                               |
+| Overhead                    | One sidecar per pod                                                           | One controller per cluster                                         |
+| Other backends              | Vault only                                                                    | AWS, GCP, Azure, Vault and many more                               |
 
 Use the **injector** when secrets must not land in etcd, or when the app uses dynamic credentials (database, cloud) with leases. Use **ESO** when apps expect ordinary Kubernetes Secrets, or when you also pull secrets from a cloud provider, as in [External Secrets with AWS Secrets Manager](/how-to-use-external-secrets-with-aws-secrets-manager/).
 
@@ -712,7 +713,7 @@ kubectl -n vault cp ./vault-20261110T083920Z.snap vault-0:/tmp/restore.snap
 kubectl -n vault exec -it vault-0 -- vault operator raft snapshot restore /tmp/restore.snap
 ```
 
-The restore replaces the data on every node while the cluster keeps running. In the test cluster, a secret written after the snapshot was taken was gone after the restore, and all three peers stayed in the cluster. Use `snapshot restore -force` only when restoring into a *different* cluster.
+The restore replaces the data on every node while the cluster keeps running. In the test cluster, a secret written after the snapshot was taken was gone after the restore, and all three peers stayed in the cluster. Use `snapshot restore -force` only when restoring into a _different_ cluster.
 
 With auto-unseal, a snapshot can only be restored into a Vault that has access to the **same seal key**. Restore into a scratch cluster regularly: a backup you have never restored is a hope, not a backup.
 

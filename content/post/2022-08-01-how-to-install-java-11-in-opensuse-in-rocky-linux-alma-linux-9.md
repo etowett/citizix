@@ -10,34 +10,34 @@ categories:
   - Linux
 tags:
   - java
-
 ---
+
 In this guide we are going to explore how to install Java Runtime Environment (JRE) and the Java Developer Kit (JDK) in Rocky Linux 9. This guide also works for RHEL 9/Alma Linux 9.
 
 Java and the JVM (Java’s virtual machine) are required for many kinds of software, including [Tomcat][1], [Jetty][2], [Glassfish][3], [Cassandra][4] and [Jenkins][5].
 
-Java is a high-level, class-based, object-oriented programming language that is designed to have as few implementation dependencies as possible. Java was developed by&nbsp;_Sun Microsystems_&nbsp;(which is now the subsidiary of Oracle) in the year 1995.&nbsp;_James Gosling_&nbsp;is known as the father of Java. 
+Java is a high-level, class-based, object-oriented programming language that is designed to have as few implementation dependencies as possible. Java was developed by&nbsp;_Sun Microsystems_&nbsp;(which is now the subsidiary of Oracle) in the year 1995.&nbsp;_James Gosling_&nbsp;is known as the father of Java.
 
 Also Check:
 
-  * [How to install Java 17 On Rocky Linux 8/Centos 8](/how-to-install-java-17-on-rocky-linux-8-centos-8/ "How to install Java 17 On Rocky Linux 8/Centos 8")
-  * [How to install Java 17 in Debian 11](/how-to-install-java-17-in-debian-11/)
-  * [How to install Java 17 in Fedora 35](/how-to-install-java-17-in-fedora-35/)
-  * [How to install Java 17 in Ubuntu 20.04](/how-to-install-java-17-in-ubuntu-20-04/)
+- [How to install Java 17 On Rocky Linux 8/Centos 8](/how-to-install-java-17-on-rocky-linux-8-centos-8/ "How to install Java 17 On Rocky Linux 8/Centos 8")
+- [How to install Java 17 in Debian 11](/how-to-install-java-17-in-debian-11/)
+- [How to install Java 17 in Fedora 35](/how-to-install-java-17-in-fedora-35/)
+- [How to install Java 17 in Ubuntu 20.04](/how-to-install-java-17-in-ubuntu-20-04/)
 
 ## Prerequisites
 
-  * Up to date Rocky Linux 9/ Rhel 9/Alma Linux 9 system
-  * Root access to the server or user with sudo access
-  * Internet access from the server
+- Up to date Rocky Linux 9/ Rhel 9/Alma Linux 9 system
+- Root access to the server or user with sudo access
+- Internet access from the server
 
 ## Table of content
 
-  1. Ensuring that the server is up to date
-  2. Installing java
-  3. Testing the installation
-  4. Toggling multiple Java versions
-  5. Configuring the Environmental Variable
+1. Ensuring that the server is up to date
+2. Installing java
+3. Testing the installation
+4. Toggling multiple Java versions
+5. Configuring the Environmental Variable
 
 ## Ensuring that the server is up to date
 
@@ -189,8 +189,8 @@ Enter to keep the current selection[+], or type selection number:
 
 In this tutorial, you have learned how to install Java 11 on a Rocky Linux 9 system. If you need further information about the Java language, please refer to its official [documentation](https://docs.oracle.com/en/).
 
- [1]: https://tomcat.apache.org/
- [2]: https://www.eclipse.org/jetty/
- [3]: https://javaee.github.io/glassfish/
- [4]: https://cassandra.apache.org/
- [5]: https://jenkins.io/
+[1]: https://tomcat.apache.org/
+[2]: https://www.eclipse.org/jetty/
+[3]: https://javaee.github.io/glassfish/
+[4]: https://cassandra.apache.org/
+[5]: https://jenkins.io/

@@ -11,8 +11,8 @@ categories:
 tags:
   - sftp
   - ubuntu
-
 ---
+
 The SSH File Transfer Protocol (also Secure File Transfer Protocol, or SFTP) is a network protocol that provides file access, file transfer, and file management over any reliable data stream. It is a file transfer protocol that leverages a set of utilities that provide secure access to a remote computer to deliver secure communications. It leverages SSH (Secure Socket Shell or Secure Shell) and is frequently also referred to as Secure Shell File Transfer Protocol.
 
 #### FTP
@@ -29,22 +29,22 @@ As an added feature, Secure FTP also compresses all data during the transmission
 
 #### Related Content
 
-  * [How to install and set up sftp server in Ubuntu 20.04](/how-to-install-and-set-up-sftp-server-in-ubuntu-20-04/ "How to install and set up sftp server in Ubuntu 20.04")
-  * [How to work with SFTP client in Linux – 10 sftp commands](/how-to-work-with-sftp-client-in-linux-10-sftp-commands/)
-  * [How to set up an SFTP server on Debian 11 Server](/how-to-set-up-an-sftp-server-on-debian-11-server/)
-  * [Download Files from SFTP server Using a python script](/download-files-from-sftp-server-using-a-python-script/)
-  * [List, Upload and Download files from an SFTP Server using golang](/list-upload-and-download-files-from-an-sftp-server-using-golang/)
-  * [How to set up an SFTP server on OpenSUSE Leap 15.3 Server](/how-to-set-up-an-sftp-server-on-opensuse-leap-15-3-server/)
-  * [How to set up an SFTP server on CentOS 8 /RHEL 8 Server](/how-to-set-up-an-sftp-server-on-centos-8-rhel-8-server/)
+- [How to install and set up sftp server in Ubuntu 20.04](/how-to-install-and-set-up-sftp-server-in-ubuntu-20-04/ "How to install and set up sftp server in Ubuntu 20.04")
+- [How to work with SFTP client in Linux – 10 sftp commands](/how-to-work-with-sftp-client-in-linux-10-sftp-commands/)
+- [How to set up an SFTP server on Debian 11 Server](/how-to-set-up-an-sftp-server-on-debian-11-server/)
+- [Download Files from SFTP server Using a python script](/download-files-from-sftp-server-using-a-python-script/)
+- [List, Upload and Download files from an SFTP Server using golang](/list-upload-and-download-files-from-an-sftp-server-using-golang/)
+- [How to set up an SFTP server on OpenSUSE Leap 15.3 Server](/how-to-set-up-an-sftp-server-on-opensuse-leap-15-3-server/)
+- [How to set up an SFTP server on CentOS 8 /RHEL 8 Server](/how-to-set-up-an-sftp-server-on-centos-8-rhel-8-server/)
 
 ## Getting up and running with SFTP server in Ubuntu 22.04
 
 This guide will take you through the process of installing and setting up SFTP server in Ubuntu 20.04. We will go through these steps:
 
-  1. Installing the `sftp` and `ssh` Software in Ubuntu
-  2. Creating SFTP user and group
-  3. Configuring the SSH service
-  4. Connecting to the server using the terminal – Linux command line
+1. Installing the `sftp` and `ssh` Software in Ubuntu
+2. Creating SFTP user and group
+3. Configuring the SSH service
+4. Connecting to the server using the terminal – Linux command line
 
 ### 1. Installing the ssh Software in Ubuntu
 
@@ -92,7 +92,7 @@ Setting up ssh (1:8.2p1-4ubuntu0.2) ...
 
 We need to create a user and a group that will login to the SFTP server.
 
-  * Create a group with the name you want. I will use `sftpgroup1``sudo addgroup sftpgroup1`
+- Create a group with the name you want. I will use `sftpgroup1``sudo addgroup sftpgroup1`
 
 Output:
 
@@ -102,8 +102,8 @@ Adding group 'sftpgroup1' (GID 1002) ...
 Done.
 ```
 
-  * Create a user with the name you want adding it to the group we created. I will use `sftpuser1` for the user.`sudo useradd -m sftpuser1 -g sftpgroup1`
-  * Add a password to the new SFTP user`sudo passwd sftpuser1`
+- Create a user with the name you want adding it to the group we created. I will use `sftpuser1` for the user.`sudo useradd -m sftpuser1 -g sftpgroup1`
+- Add a password to the new SFTP user`sudo passwd sftpuser1`
 
 Output:
 
@@ -114,7 +114,7 @@ Retype new password:
 passwd: password updated successfully
 ```
 
-  * Grant the new SFTP user complete access to their new home directory using this command:`sudo chmod 700 /home/sftpuser1/`
+- Grant the new SFTP user complete access to their new home directory using this command:`sudo chmod 700 /home/sftpuser1/`
 
 #### Configuring the SSH service
 

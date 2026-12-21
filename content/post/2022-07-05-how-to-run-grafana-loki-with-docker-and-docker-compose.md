@@ -71,7 +71,13 @@ services:
       - /var/log:/var/log:ro
       - alloy_data:/var/lib/alloy/data
     healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/12345 && printf 'GET /-/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
+      test:
+        [
+          "CMD",
+          "bash",
+          "-c",
+          "exec 3<>/dev/tcp/127.0.0.1/12345 && printf 'GET /-/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3",
+        ]
       interval: 10s
       timeout: 5s
       retries: 6
@@ -343,26 +349,21 @@ The response contains the stream and the line (trimmed):
 
 ```json
 {
-    "status": "success",
-    "data": {
-        "resultType": "streams",
-        "result": [
-            {
-                "stream": {
-                    "container": "log-test",
-                    "detected_level": "unknown",
-                    "job": "docker",
-                    "service_name": "log-test"
-                },
-                "values": [
-                    [
-                        "1797867788726588510",
-                        "hello-loki"
-                    ]
-                ]
-            }
-        ]
-    }
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "container": "log-test",
+          "detected_level": "unknown",
+          "job": "docker",
+          "service_name": "log-test"
+        },
+        "values": [["1797867788726588510", "hello-loki"]]
+      }
+    ]
+  }
 }
 ```
 
@@ -374,7 +375,7 @@ curl -s -u admin:change-me-to-a-long-random-password \
 ```
 
 ```json
-{"message":"Data source successfully connected.","status":"OK"}
+{ "message": "Data source successfully connected.", "status": "OK" }
 ```
 
 ## Step 7: Query logs in Grafana

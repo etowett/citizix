@@ -11,24 +11,24 @@ categories:
 tags:
   - django
   - python
-
 ---
+
 Django is a free and open-source, Python-based web framework that follows the model–template–views architectural pattern. Django advertises itself as “the web framework for perfectionists with deadlines” and “Django makes it easier to build better Web apps more quickly and with less code”. Django is known for the speed at which you can develop apps without compromising on robustness.
 
 When learning a new language or framework, a new way to go about it is to connect to the database and to architect a simple client to perform insert, read, update and delete records to it, i.e. CRUD.
 
 The application server of any system is a layer on top of a database which provides the ability for the client application to do the following:
 
-  * Create a new entry in a database table
-  * Read entry (single record) or entries (list of records) from the database table
-  * Update an existing entry in the database either by changing certain details or by replacing it entirely with a new one.
-  * Delete a database table entry either by removing it from the database or by simply marking it as deleted and deactivating it.
+- Create a new entry in a database table
+- Read entry (single record) or entries (list of records) from the database table
+- Update an existing entry in the database either by changing certain details or by replacing it entirely with a new one.
+- Delete a database table entry either by removing it from the database or by simply marking it as deleted and deactivating it.
 
 Django provides a way to perform all those operations and that is what we will learn in this guide.
 
 Related content:
 
-  * [How to run Django and Postgres in docker-compose](/how-to-run-django-and-postgres-in-docker-compose/ "How to run Django and Postgres in docker-compose")
+- [How to run Django and Postgres in docker-compose](/how-to-run-django-and-postgres-in-docker-compose/ "How to run Django and Postgres in docker-compose")
 
 ## Setting up
 
@@ -58,7 +58,7 @@ To ‘activate’ the virtual environment (any Python version):
 source /<path to venv>/bin/activate
 ```
 
-This changes your prompt to indicate the virtual environment is active. `(<env-folder>) $`. 
+This changes your prompt to indicate the virtual environment is active. `(<env-folder>) $`.
 
 From now on, everything installed using `pip` will be installed to your virtual env folder, not system-wide.
 
@@ -159,16 +159,16 @@ python3 -m pip install psycopg2-binary
 Next update the settings file with Postgres connection properties:
 
 ```conf
-DATABASES = {  
-    'default': {  
-        'ENGINE': 'django.db.backends.postgresql',  
-        'NAME': 'djposts',  
-        'USER':'djpsts',  
-        'PASSWORD':'Python@123',  
-        'HOST':'localhost',  
-        'PORT':'5432'  
-    }  
-}  
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'djposts',
+        'USER':'djpsts',
+        'PASSWORD':'Python@123',
+        'HOST':'localhost',
+        'PORT':'5432'
+    }
+}
 ```
 
 ## Django Model
@@ -202,9 +202,9 @@ Django’s form functionality can simplify and automate vast portions of this wo
 
 Django handles three distinct parts of the work involved in forms:
 
-  * preparing and restructuring data to make it ready for rendering
-  * creating HTML forms for the data
-  * receiving and processing submitted forms and data from the client
+- preparing and restructuring data to make it ready for rendering
+- creating HTML forms for the data
+- receiving and processing submitted forms and data from the client
 
 It is&nbsp;_possible_&nbsp;to write code that does all of this manually, but Django can take care of it all for you.
 
@@ -283,7 +283,7 @@ def delete(request, id):
 
 ## Urls
 
-A clean, elegant URL scheme is an important detail in a high-quality web application. Django lets you design URLs however you want, with no framework limitations. 
+A clean, elegant URL scheme is an important detail in a high-quality web application. Django lets you design URLs however you want, with no framework limitations.
 
 To design URLs for an app, you create a Python module informally called a&nbsp;**URLconf**&nbsp;(URL configuration). This module is pure Python code and is a mapping between URL path expressions to Python functions (your views).
 
@@ -311,7 +311,7 @@ urlpatterns = [
 
 ## Django Templates
 
-Being a web framework, Django needs a convenient way to generate HTML dynamically. The most common approach relies on templates. A template contains the static parts of the desired HTML output as well as some special syntax describing how dynamic content will be inserted. 
+Being a web framework, Django needs a convenient way to generate HTML dynamically. The most common approach relies on templates. A template contains the static parts of the desired HTML output as well as some special syntax describing how dynamic content will be inserted.
 
 Create base template, save it in `templates/base.html`:
 
@@ -319,17 +319,17 @@ Create base template, save it in `templates/base.html`:
 <!doctype html>
 <html lang="en">
   <head>
-    
-    
-    
-    
-    
+
+
+
+
+
     <title> {% block 'title' %}DJ Posts{% endblock %}</title>
 
     <link rel="canonical" href="https://citizix.com/">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
 
-    
+
 
     <style>
       .main-content {
@@ -544,4 +544,4 @@ In this guide we learnt how to work with django to create a CRUD system.
 
 Checkout this related content:
 
-  * [How to Install Python 2 and Python 3 on Fedora 35](/how-to-install-python-2-and-python-3-on-fedora-35/ "How to Install Python 2 and Python 3 on Fedora 35")
+- [How to Install Python 2 and Python 3 on Fedora 35](/how-to-install-python-2-and-python-3-on-fedora-35/ "How to Install Python 2 and Python 3 on Fedora 35")

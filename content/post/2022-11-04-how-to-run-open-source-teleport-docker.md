@@ -13,8 +13,8 @@ tags:
   - docker
   - docker-compose
   - teleport
-
 ---
+
 Teleport is an open-source tool for providing zero trust access to servers and cloud applications using SSH, Kubernetes and HTTPS. It can eliminate the need for VPNs by providing a single gateway to access computing infrastructure via SSH, Kubernetes clusters, and cloud applications via a built-in proxy.
 
 Teleport provides an open source alternative. Open source Teleport was designed to provide access to the infrastructure you need without slowing you down. With a single tool, engineers get unified access to Linux and Windows servers, Kubernetes clusters, databases and DevOps applications like AWS Management Console, CI/CD, version control, and monitoring dashboards across all environments.
@@ -47,11 +47,11 @@ These images are hosted on Amazon ECR Public. All tags under `public.ecr.aws/gra
 
 Checkout these content on how to set up docker:
 
-  * [How to Install and Use Docker Engine on Ubuntu 26.04 LTS](/how-to-install-and-use-docker-on-ubuntu-26-04/)
-  * [Using Ansible to install and configure docker In Rocky Linux 8/Alma Linux 8](/using-ansible-to-install-and-configure-docker-in-rocky-linux-8-alma-linux-8/)
-  * [How to install and configure docker in Rocky Linux/Alma Linux 9](/how-to-install-and-configure-docker-in-alma-linux-9/)
-  * [How to install and configure docker In Rocky Linux/Centos 8](/how-to-install-and-configure-docker-in-centos-8/)
-  * [How to install and configure docker In Fedora 34/35](/how-to-install-and-configure-docker-in-fedora-34-35/)
+- [How to Install and Use Docker Engine on Ubuntu 26.04 LTS](/how-to-install-and-use-docker-on-ubuntu-26-04/)
+- [Using Ansible to install and configure docker In Rocky Linux 8/Alma Linux 8](/using-ansible-to-install-and-configure-docker-in-rocky-linux-8-alma-linux-8/)
+- [How to install and configure docker in Rocky Linux/Alma Linux 9](/how-to-install-and-configure-docker-in-alma-linux-9/)
+- [How to install and configure docker In Rocky Linux/Centos 8](/how-to-install-and-configure-docker-in-centos-8/)
+- [How to install and configure docker In Fedora 34/35](/how-to-install-and-configure-docker-in-fedora-34-35/)
 
 The first thing we will need to do is create Teleport configs and start the process with `docker run` commands.
 
@@ -91,9 +91,9 @@ auth_service:
 ssh_service:
   enabled: "yes"
   commands:
-  - name: hostname
-    command: [hostname]
-    period: 1m0s
+    - name: hostname
+      command: [hostname]
+      period: 1m0s
 proxy_service:
   enabled: "yes"
   https_keypairs: []
@@ -116,7 +116,7 @@ This command should start teleport with the configurations we generated earlier.
 For running this as code, we can create the following `docker-compose.yaml` file:
 
 ```yaml
-version: '3.9'
+version: "3.9"
 
 services:
   teleport:
@@ -170,13 +170,9 @@ NOTE: Make sure tele.citizix.io:3080 points at a Teleport proxy which users can 
 
 The Web UI will be available at the displayed URL.
 
-  
-    
 > If you encounter an “Insecure Certificate Error” (or equivalent warning) that prevents the Teleport Web UI from opening, you can perform one of the following actions depending on your browser:
 >
 > In Safari’s “This Connection Is Not Private” page, click “Show Details,” then click “visit this website.” In Firefox, click “Advanced” from the warning page, then click “Accept the Risk and Continue.” In Chrome’s warning page, click “Advanced” then “Proceed to URL“. If a server previously accessible from this URL set an HTTP Strict Transport Security (HSTS) header, the “Proceed to” link will not display. Type thisisunsafe to ignore the HSTS header and proceed.
-
-  
 
 ## tsh into your Teleport container
 
@@ -244,7 +240,7 @@ First login to the teleport
 tsh login --proxy=tele.citizix.io --auth=local --insecure --user=citizix
 ```
 
-Generate a token with a specified time limit, here we are limiting time for 1hour. 
+Generate a token with a specified time limit, here we are limiting time for 1hour.
 
 ```text
 tctl tokens add --type=node --ttl=1h --insecure
@@ -296,7 +292,7 @@ As in our case, the hostname is&nbsp;**ubuntusrv1**&nbsp;so we can verify it by 
 
 ## Accessing the added server
 
-Now, the new node has been added successfully so it is easily accessible with the WEB UI or terminal by simply clicking on connect and accessing it with the preferred user option on the list. 
+Now, the new node has been added successfully so it is easily accessible with the WEB UI or terminal by simply clicking on connect and accessing it with the preferred user option on the list.
 
 In our case, we selected root as a user then the next tab will be open where the new node server can be accessed. You can execute the commands on the new node
 

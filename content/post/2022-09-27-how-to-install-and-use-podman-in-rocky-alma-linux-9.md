@@ -46,12 +46,12 @@ This guide covers **Rocky Linux 9** and **AlmaLinux 9** (and largely applies to 
 
 ## Why Podman instead of Docker (short)
 
-| Topic | Podman (typical) | Docker Engine (typical) |
-|--------|------------------|-------------------------|
-| Daemon | No central daemon required | `dockerd` runs continuously |
-| CLI | `podman …` (often mirroring `docker …`) | `docker …` |
+| Topic    | Podman (typical)                                   | Docker Engine (typical)                   |
+| -------- | -------------------------------------------------- | ----------------------------------------- |
+| Daemon   | No central daemon required                         | `dockerd` runs continuously               |
+| CLI      | `podman …` (often mirroring `docker …`)            | `docker …`                                |
 | Rootless | First-class: unprivileged users can run containers | Possible but not the default mental model |
-| Pods | Native **`podman pod`** | Swarm / orchestrators |
+| Pods     | Native **`podman pod`**                            | Swarm / orchestrators                     |
 
 Podman works alongside **Buildah** (image builds) and **Skopeo** (copy/inspect/sign images). For scripts and tutorials that still say `docker`, you can install **`podman-docker`** so `/usr/bin/docker` invokes Podman (see below).
 
@@ -253,13 +253,13 @@ journalctl -u container-postgres-podman.service -f
 
 ## Troubleshooting
 
-| Issue | What to check |
-|--------|----------------|
-| **Permission denied** on volume | SELinux: add **`:Z`** or **`:z`** appropriately; confirm host directory ownership. |
-| **Cannot pull image** | Proxy/firewall; registry mirrors; **`podman login`** for private registries. |
-| **Port already in use** | Another Postgres or container on **5432**; change **`-p`** mapping. |
-| **systemd fails immediately** | **`journalctl -xeu container-postgres-podman.service`**; ensure **`--name`** matches the generated unit; run **`podman ps -a`**. |
-| **`docker: command not found`** | Install **`podman-docker`** or call **`podman`** explicitly. |
+| Issue                           | What to check                                                                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Permission denied** on volume | SELinux: add **`:Z`** or **`:z`** appropriately; confirm host directory ownership.                                               |
+| **Cannot pull image**           | Proxy/firewall; registry mirrors; **`podman login`** for private registries.                                                     |
+| **Port already in use**         | Another Postgres or container on **5432**; change **`-p`** mapping.                                                              |
+| **systemd fails immediately**   | **`journalctl -xeu container-postgres-podman.service`**; ensure **`--name`** matches the generated unit; run **`podman ps -a`**. |
+| **`docker: command not found`** | Install **`podman-docker`** or call **`podman`** explicitly.                                                                     |
 
 ## Conclusion
 

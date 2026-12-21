@@ -12,8 +12,8 @@ categories:
 tags:
   - ansible
   - docker
-
 ---
+
 Docker is an open source containerization platform. It enables developers to package applications into containers—standardized executable components combining application source code with the operating system (OS) libraries and dependencies required to run that code in any environment.
 
 Ansible can be used to provision the underlying infrastructure of your environment, virtualized hosts and hypervisors, network devices, and bare metal servers. It can also install services, add compute hosts, and provision resources, services, and applications inside of your cloud.
@@ -22,22 +22,22 @@ In this guide we will learn how to install docker using ansible on a Debian 11 i
 
 Related content:
 
-  * [How to Install and Use Docker Engine on Ubuntu 26.04 LTS](/how-to-install-and-use-docker-on-ubuntu-26-04/)
-  * [Using Ansible to install and configure docker In Rocky Linux 8/Alma Linux 8](/using-ansible-to-install-and-configure-docker-in-rocky-linux-8-alma-linux-8/ "Using Ansible to install and configure docker In Rocky Linux 8/Alma Linux 8")
-  * [How to install and configure docker in Rocky Linux/Alma Linux 9](/how-to-install-and-configure-docker-in-alma-linux-9/)
-  * [How to install and configure docker In Rocky Linux/Centos 8](/how-to-install-and-configure-docker-in-centos-8/)
-  * [How to install and configure docker In Fedora 34/35](/how-to-install-and-configure-docker-in-fedora-34-35/)
+- [How to Install and Use Docker Engine on Ubuntu 26.04 LTS](/how-to-install-and-use-docker-on-ubuntu-26-04/)
+- [Using Ansible to install and configure docker In Rocky Linux 8/Alma Linux 8](/using-ansible-to-install-and-configure-docker-in-rocky-linux-8-alma-linux-8/ "Using Ansible to install and configure docker In Rocky Linux 8/Alma Linux 8")
+- [How to install and configure docker in Rocky Linux/Alma Linux 9](/how-to-install-and-configure-docker-in-alma-linux-9/)
+- [How to install and configure docker In Rocky Linux/Centos 8](/how-to-install-and-configure-docker-in-centos-8/)
+- [How to install and configure docker In Fedora 34/35](/how-to-install-and-configure-docker-in-fedora-34-35/)
 
 ## Table of Content
 
-  1. Ensuring that the server is updated
-  2. Uninstall old docker versions
-  3. Set up docker repository
-  4. Install the latest version of docker and containerd
-  5. Add the current user to the docker group
-  6. Set up handlers
-  7. Full playbook
-  8. Run the playbook
+1. Ensuring that the server is updated
+2. Uninstall old docker versions
+3. Set up docker repository
+4. Install the latest version of docker and containerd
+5. Add the current user to the docker group
+6. Set up handlers
+7. Full playbook
+8. Run the playbook
 
 ### 1. Ensure that the server packages are updated
 
@@ -103,11 +103,11 @@ Next, add docker’s official pgp key
 Finally set up the repository
 
 ```yaml
-    - name: Set up the repository
-      shell: |
-        echo \
-          "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian \
-          $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+- name: Set up the repository
+  shell: |
+    echo \
+      "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian \
+      $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
 ### 4. Install the latest version of Docker Engine and containerd

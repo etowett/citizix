@@ -12,37 +12,37 @@ categories:
 tags:
   - kubeadm
   - kubernetes
-
 ---
+
 Kubeadm is a tool built to provide best-practice “fast paths” for creating Kubernetes clusters. It performs the actions necessary to get a minimum viable, secure cluster up and running in a user friendly way. Kubeadm’s scope is limited to the local node filesystem and the Kubernetes API, and it is intended to be a composable building block of higher level tools.
 
 In this guide we will learn how to set up kubernetes in Rocky Linux 8 server.
 
 Also checkout:
 
-  * [How to set up Kubernetes Cluster on Ubuntu 20.04 with kubeadm and CRI-O](/how-to-set-up-kubernetes-cluster-on-ubuntu-20-04-with-kubeadm-and-cri-o/)
-  * [How to set up Kubernetes Cluster on Debian 11 with kubeadm and CRI-O](/how-to-set-up-kubernetes-cluster-on-debian-11-with-kubeadm-and-cri-o/)
-  * [How to Setup a Kubernetes Cluster with K3S in Rocky Linux 8](/how-to-setup-a-kubernetes-cluster-with-k3s-in-rocky-linux-8/)
-  * [How to use Kustomize to manage kubernetes configurations](/how-to-use-kustomize-to-manage-kubernetes-configurations/)
-  * [How to Create a Kubernetes Cluster in AWS Using Kops](/how-to-create-a-kubernetes-cluster-in-aws-using-kops/)
+- [How to set up Kubernetes Cluster on Ubuntu 20.04 with kubeadm and CRI-O](/how-to-set-up-kubernetes-cluster-on-ubuntu-20-04-with-kubeadm-and-cri-o/)
+- [How to set up Kubernetes Cluster on Debian 11 with kubeadm and CRI-O](/how-to-set-up-kubernetes-cluster-on-debian-11-with-kubeadm-and-cri-o/)
+- [How to Setup a Kubernetes Cluster with K3S in Rocky Linux 8](/how-to-setup-a-kubernetes-cluster-with-k3s-in-rocky-linux-8/)
+- [How to use Kustomize to manage kubernetes configurations](/how-to-use-kustomize-to-manage-kubernetes-configurations/)
+- [How to Create a Kubernetes Cluster in AWS Using Kops](/how-to-create-a-kubernetes-cluster-in-aws-using-kops/)
 
 ## Common Kubeadm cmdlets
 
-  1. **kubeadm init**&nbsp;to bootstrap the initial Kubernetes control-plane node.
-  2. **kubeadm join**&nbsp;to bootstrap a Kubernetes worker node or an additional control plane node, and join it to the cluster.
-  3. **kubeadm upgrade**&nbsp;to upgrade a Kubernetes cluster to a newer version.
-  4. **kubeadm reset**&nbsp;to revert any changes made to this host by kubeadm init or kubeadm join.
+1. **kubeadm init**&nbsp;to bootstrap the initial Kubernetes control-plane node.
+2. **kubeadm join**&nbsp;to bootstrap a Kubernetes worker node or an additional control plane node, and join it to the cluster.
+3. **kubeadm upgrade**&nbsp;to upgrade a Kubernetes cluster to a newer version.
+4. **kubeadm reset**&nbsp;to revert any changes made to this host by kubeadm init or kubeadm join.
 
 ## Prerequisites[][1]
 
 To follow along, ensure you have:
 
-  * An updated Rocky Linux 8 server or RHEL 8 based server
-  * 2 GB or more of RAM per machine
-  * 2 CPUs or more.
-  * Full network connectivity between all machines in the cluster
-  * Unique hostname, MAC address, and product_uuid for every node.
-  * Swap disabled. You&nbsp;**MUST**&nbsp;disable swap in order for the kubelet to work properly.
+- An updated Rocky Linux 8 server or RHEL 8 based server
+- 2 GB or more of RAM per machine
+- 2 CPUs or more.
+- Full network connectivity between all machines in the cluster
+- Unique hostname, MAC address, and product_uuid for every node.
+- Swap disabled. You&nbsp;**MUST**&nbsp;disable swap in order for the kubelet to work properly.
 
 ## Step 1 – Ensuring that the server is up to date
 
@@ -404,8 +404,8 @@ nginx-7c658794b9-t2fkc   1/1     Running   0          4m39s
 
 In this guide we managed to set up a kubernetes server on an Rocky Linux 8 server. You can now deploy apps in it.
 
- [1]: https://github.com/kubernetes/kubeadm#common-kubeadm-cmdlets
- [2]: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/#letting-iptables-see-bridged-traffic
- [3]: https://kubernetes.io/docs/setup/production-environment/container-runtimes/#containerd-systemd
- [4]: https://kubernetes.io/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver
- [5]: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#control-plane-node-isolation
+[1]: https://github.com/kubernetes/kubeadm#common-kubeadm-cmdlets
+[2]: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/#letting-iptables-see-bridged-traffic
+[3]: https://kubernetes.io/docs/setup/production-environment/container-runtimes/#containerd-systemd
+[4]: https://kubernetes.io/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver
+[5]: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/#control-plane-node-isolation

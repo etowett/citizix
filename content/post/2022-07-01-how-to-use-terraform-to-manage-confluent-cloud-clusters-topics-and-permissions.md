@@ -12,26 +12,26 @@ categories:
 tags:
   - kafka
   - terraform
-
 ---
+
 In this guide, we will learn how to use terraform to launch Confluent Cloud resources such as environments, clusters, topics and ACLs.
 
 Confluent Cloud is a fully managed, cloud-native service Kafka service provider for connecting and processing all of your data, everywhere it’s needed.
 
 Checkout:
 
-  * [How to run Apache Kafka in Docker and Docker Compose](/how-to-run-apache-kafka-in-docker/ "How to run Apache Kafka in Docker and Docker Compose")
-  * [How to install and configure docker in Rocky Linux/Alma Linux 9](/how-to-install-and-configure-docker-in-alma-linux-9/)
-  * [How to Install and Use Docker Engine on Ubuntu 26.04 LTS](/how-to-install-and-use-docker-on-ubuntu-26-04/)
-  * [How to create and manage Secrets in GCP Secret Manager using Terraform](/how-to-create-and-manage-secrets-in-gcp-secret-manager-using-terraform/ "How to create and manage Secrets in GCP Secret Manager using Terraform")
-  * [How to install Apache Kafka on Rocky Linux or AlmaLinux8](/how-to-install-apache-kafka-on-rocky-linux-or-almalinux8/)
+- [How to run Apache Kafka in Docker and Docker Compose](/how-to-run-apache-kafka-in-docker/ "How to run Apache Kafka in Docker and Docker Compose")
+- [How to install and configure docker in Rocky Linux/Alma Linux 9](/how-to-install-and-configure-docker-in-alma-linux-9/)
+- [How to Install and Use Docker Engine on Ubuntu 26.04 LTS](/how-to-install-and-use-docker-on-ubuntu-26-04/)
+- [How to create and manage Secrets in GCP Secret Manager using Terraform](/how-to-create-and-manage-secrets-in-gcp-secret-manager-using-terraform/ "How to create and manage Secrets in GCP Secret Manager using Terraform")
+- [How to install Apache Kafka on Rocky Linux or AlmaLinux8](/how-to-install-apache-kafka-on-rocky-linux-or-almalinux8/)
 
 ## Prerequisites
 
 Ensure that you have met the following conditions before proceeding:
 
-  * Have latest version of terraform installed
-  * Have a GCP Account and secret manager enabled for managing secrets
+- Have latest version of terraform installed
+- Have a GCP Account and secret manager enabled for managing secrets
 
 ## Setting up Provider settings
 
@@ -54,8 +54,8 @@ In the above settings, we are defining providers for confluent. You can optional
 
 ```tf
 provider "confluent" {
-  cloud_api_key    = local.confluent_cloud_api_key  
-  cloud_api_secret = local.confluent_cloud_api_secret 
+  cloud_api_key    = local.confluent_cloud_api_key
+  cloud_api_secret = local.confluent_cloud_api_secret
 }
 ```
 
@@ -153,7 +153,7 @@ resource "confluent_api_key" "admin-api-key" {
 
 Kafka topics are the categories used to organize messages. Each topic has a name that is unique across the entire Kafka cluster. Messages are sent to and read from specific topics. In other words, producers write data to topics, and consumers read data from topics.
 
-It is possible to have many topics within a confluent cluster. Topics can have properties like name, partitions and configurations. To ease creation of many topics, we will define a yaml file with these properties that we can loop and create the respective topics with the properties. 
+It is possible to have many topics within a confluent cluster. Topics can have properties like name, partitions and configurations. To ease creation of many topics, we will define a yaml file with these properties that we can loop and create the respective topics with the properties.
 
 Define the properties in a file called `topics.yaml`.
 
@@ -194,7 +194,7 @@ resource "confluent_kafka_topic" "services" {
 
 ## Create a Service account for each topic
 
-Kafka also supports refined permissions, i.e. you can create a service account and permissions for each service. We can define this in a yaml file defining each service with a list of read and write permissions. 
+Kafka also supports refined permissions, i.e. you can create a service account and permissions for each service. We can define this in a yaml file defining each service with a list of read and write permissions.
 
 Define a `permissions.yaml` that we can use for the defined services above:
 
@@ -202,15 +202,15 @@ Define a `permissions.yaml` that we can use for the defined services above:
 ---
 - users:
     read_topics:
-    - Citizix.payments.topup
+      - Citizix.payments.topup
     write_topics:
-    - Citizix.user.signups
-    - Citizix.user.login
+      - Citizix.user.signups
+      - Citizix.user.login
 - payments:
     read_topics:
-    - Citizix.user.login
+      - Citizix.user.login
     write_topics:
-    - Citizix.payments.topup
+      - Citizix.payments.topup
 ```
 
 We can then define the terraform code to create the defined service account and permissions for each:
@@ -252,7 +252,7 @@ resource "confluent_api_key" "service-api-key" {
 }
 ```
 
-If you have many services, the resulting service accounts and keys will be hard to manage. You can opt to use a secrets manager to manage them. 
+If you have many services, the resulting service accounts and keys will be hard to manage. You can opt to use a secrets manager to manage them.
 
 Here is an example of adding the generated service account details to google secret manager:
 

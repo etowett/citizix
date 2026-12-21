@@ -13,8 +13,8 @@ categories:
 tags:
   - digital-ocean
   - terraform
-
 ---
+
 Terraform is an open-source, infrastructure as code, software tool created by HashiCorp. Users define and provide data center infrastructure using a declarative configuration language known as HashiCorp Configuration Language, or optionally JSON.
 
 Terraform codifies cloud APIs into declarative configuration files. It allows you to compose infrastructure as code in a Terraform file using HCL to provision resources from any infrastructure provider.
@@ -25,10 +25,10 @@ In this guide, we will learn how to create a managed database in Digital ocean u
 
 Related content:
 
-  * [Using Terraform to Launch a VPS Instance in Digital Ocean](/using-terraform-to-launch-a-cheap-vps-instance-in-digital-ocean/ "Using Terraform to Launch a VPS Instance in Digital Ocean")
-  * [How to use Terraform to create a vpc network and a Cloud SQL in GCP](/how-to-use-terraform-to-create-a-vpc-network-and-a-cloud-sql-in-gcp/ "How to use Terraform to create a vpc network and a Cloud SQL in GCP")
-  * [Create an RDS instance in terraform with a Mariadb Example](/create-an-rds-instance-in-terraform-with-a-mariadb-example/ "Create an RDS instance in terraform with a Mariadb Example")
-  * [Using terraform to launch Digitaocean kubernetes cluster](/using-terraform-to-launch-digitaocean-kubernetes-cluster-part-1/ "Using terraform to launch Digitaocean kubernetes cluster")
+- [Using Terraform to Launch a VPS Instance in Digital Ocean](/using-terraform-to-launch-a-cheap-vps-instance-in-digital-ocean/ "Using Terraform to Launch a VPS Instance in Digital Ocean")
+- [How to use Terraform to create a vpc network and a Cloud SQL in GCP](/how-to-use-terraform-to-create-a-vpc-network-and-a-cloud-sql-in-gcp/ "How to use Terraform to create a vpc network and a Cloud SQL in GCP")
+- [Create an RDS instance in terraform with a Mariadb Example](/create-an-rds-instance-in-terraform-with-a-mariadb-example/ "Create an RDS instance in terraform with a Mariadb Example")
+- [Using terraform to launch Digitaocean kubernetes cluster](/using-terraform-to-launch-digitaocean-kubernetes-cluster-part-1/ "Using terraform to launch Digitaocean kubernetes cluster")
 
 ## Installing terraform
 
@@ -51,7 +51,7 @@ on darwin_arm64
 
 ## Configure Terraform for DigitalOcean
 
-To use the DigitalOcean provider with Terraform, you have to configure the plugin using a provider file. This file tells Terraform which provider you’re using (DigitalOcean) and where to find the necessary credentials (your DigitalOcean API token). 
+To use the DigitalOcean provider with Terraform, you have to configure the plugin using a provider file. This file tells Terraform which provider you’re using (DigitalOcean) and where to find the necessary credentials (your DigitalOcean API token).
 
 Create and move into a directory from which you will configure and deploy your infrastructure. This is also where you create the provider file.
 

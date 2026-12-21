@@ -15,6 +15,7 @@ tags:
   - minio
   - s3
 ---
+
 Object storage is a computer data storage that manages data as objects, as opposed to other storage architectures like file systems which manages data as a file hierarchy, and block storage which manages data as blocks within sectors and tracks.
 
 Object storage is used for housing videos and photos, music, and files for online collaboration. In object storage, data is sectioned off into units (aka "objects") where it is stored in a flat environment. Each object includes:

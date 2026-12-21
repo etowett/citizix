@@ -11,6 +11,7 @@ categories:
 tags:
   - mssql
 ---
+
 In this guide, we are going to install Ms SQL Server 2019 on Ubuntu 22.04. As a bonus we are going to see how to use**sqlcmd**to connect to the server, create a database and run queries.
 
 Microsoft SQL Server is a relational database management system developed by Microsoft. It is aimed to be used to store and retrieve data by applications. It can be run either on the same computer or on another across a network.
@@ -231,9 +232,7 @@ CitizixDB
 (5 rows affected)
 ```
 
->  
 > Note: **You must type `GO` on a new line to execute the previous commands
->  
 
 ### Insert data
 

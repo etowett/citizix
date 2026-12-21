@@ -1,7 +1,8 @@
 ---
 title: How to Run YugabyteDB in Docker and Docker Compose
 description: "YugabyteDB in Docker: run a single-node, PostgreSQL-compatible cluster locally with docker run or Docker Compose, persist data on volumes, and connect via YSQL."
-keywords: ["yugabytedb", "docker", "docker compose", "ysql", "ycql", "postgresql"]
+keywords:
+  ["yugabytedb", "docker", "docker compose", "ysql", "ycql", "postgresql"]
 author: Eutychus Towett
 type: post
 date: 2023-06-15T15:03:46+00:00
@@ -16,6 +17,7 @@ tags:
   - postgres
   - yugabytedb
 ---
+
 YugabyteDB is a PostgreSQL-compatible open-source distributed SQL database. It adds horizontal scalability to applications built for PostgreSQL while keeping familiar relational database properties (SQL, strong consistency, and ACID transactions) along with distributed-system features (auto-sharding and fault tolerance).
 
 Because YugabyteDB is PostgreSQL-compatible (YSQL), many tools that work with PostgreSQL work with YugabyteDB as well (for example `psql` or pgAdmin).
@@ -78,9 +80,7 @@ docker run -d --name yugabyte \
     yugabytedb/yugabyte:2.18.0.1-b4 bin/yugabyted start --daemon=false
 ```
 
->  
 > If you are running macOS (AirPlay Receiver enabled), port `7000` may already be in use. In that case, replace `-p 7000:7000` with `-p 7001:7000` and access the master UI at `http://localhost:7001`.
->  
 
 Below is a breakdown of the options:
 
@@ -90,9 +90,7 @@ Below is a breakdown of the options:
 - `yugabytedb/yugabyte:2.18.0.1-b4`: This is the container image and version (tag) to run.
 - `bin/yugabyted start --daemon=false`: This command starts yugabyted, the parent process for YugabyteDB and passes additional options to set the base directory for the YugabyteDB data folder and directs the process to not run in the background (the default behavior which would cause the container to stop).
 
->  
 > It is important to note that YugabyteDB is a distributed SQL database and that the image used is only a single node deployment (i.e. a replication factor of 1). This is not typical for a production environment which would usually be RF=3 or even RF=5. Running a multi-node environment locally is possible but beyond the scope of this guide.
->  
 
 Run the following command to check the cluster status:
 
@@ -177,7 +175,13 @@ services:
   yugabyte:
     image: yugabytedb/yugabyte:2.18.0.1-b4
     restart: always
-    command: ["bin/yugabyted", "start", "--base_dir=/home/yugabyte/yb_data", "--daemon=false"]
+    command:
+      [
+        "bin/yugabyted",
+        "start",
+        "--base_dir=/home/yugabyte/yb_data",
+        "--daemon=false",
+      ]
     ports:
       - "7000:7000"
       - "9000:9000"

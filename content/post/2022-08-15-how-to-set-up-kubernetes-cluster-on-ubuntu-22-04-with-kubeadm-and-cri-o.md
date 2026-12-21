@@ -12,9 +12,9 @@ categories:
 tags:
   - kubeadm
   - kubernetes
-
 ---
-Kubernetes is an open-source container orchestration system for automating software deployment, scaling, and management. Google originally designed Kubernetes, but the Cloud Native Computing Foundation now maintains the project. It groups containers that make up an application into logical units for easy management and discovery. 
+
+Kubernetes is an open-source container orchestration system for automating software deployment, scaling, and management. Google originally designed Kubernetes, but the Cloud Native Computing Foundation now maintains the project. It groups containers that make up an application into logical units for easy management and discovery.
 
 Kubeadm is a tool used to build Kubernetes (K8s) clusters. Kubeadm performs the actions necessary to get a minimum viable cluster up and running quickly.
 
@@ -22,13 +22,13 @@ In this guide we will learn how to use kubeadm to set up a kubernetes cluster in
 
 Also checkout:
 
-  * [How to set up Kubernetes Cluster on Ubuntu 20.04 with kubeadm and CRI-O](/how-to-install-cri-o-container-runtime-on-ubuntu-20-04/ "How to set up Kubernetes Cluster on Ubuntu 20.04 with kubeadm and CRI-O")
-  * [How to Setup Kubernetes Cluster on Rocky Linux 8 using kubeadm](/how-to-setup-kubernetes-cluster-on-rocky-linux-8-using-kubeadm/)
-  * [How to set up Kubernetes Cluster on Debian 11 with kubeadm and CRI-O](/how-to-set-up-kubernetes-cluster-on-debian-11-with-kubeadm-and-cri-o/)
-  * [How to Setup a Kubernetes Cluster with K3S in Rocky Linux 8](/how-to-setup-a-kubernetes-cluster-with-k3s-in-rocky-linux-8/)
-  * [How to use Kustomize to manage kubernetes configurations](/how-to-use-kustomize-to-manage-kubernetes-configurations/)
-  * [Getting started with Kubernetes – Kubernetes Components](/getting-started-with-kubernetes-kubernetes-components/)
-  * [Set Up Kubernetes on Ubuntu 20.04 With kubeadm and CRI-O](/how-to-set-up-kubernetes-cluster-on-ubuntu-20-04-with-kubeadm-and-cri-o/)
+- [How to set up Kubernetes Cluster on Ubuntu 20.04 with kubeadm and CRI-O](/how-to-install-cri-o-container-runtime-on-ubuntu-20-04/ "How to set up Kubernetes Cluster on Ubuntu 20.04 with kubeadm and CRI-O")
+- [How to Setup Kubernetes Cluster on Rocky Linux 8 using kubeadm](/how-to-setup-kubernetes-cluster-on-rocky-linux-8-using-kubeadm/)
+- [How to set up Kubernetes Cluster on Debian 11 with kubeadm and CRI-O](/how-to-set-up-kubernetes-cluster-on-debian-11-with-kubeadm-and-cri-o/)
+- [How to Setup a Kubernetes Cluster with K3S in Rocky Linux 8](/how-to-setup-a-kubernetes-cluster-with-k3s-in-rocky-linux-8/)
+- [How to use Kustomize to manage kubernetes configurations](/how-to-use-kustomize-to-manage-kubernetes-configurations/)
+- [Getting started with Kubernetes – Kubernetes Components](/getting-started-with-kubernetes-kubernetes-components/)
+- [Set Up Kubernetes on Ubuntu 20.04 With kubeadm and CRI-O](/how-to-set-up-kubernetes-cluster-on-ubuntu-20-04-with-kubeadm-and-cri-o/)
 
 ### 1. Ensure that the server is up to date {#1-ensure-that-the-server-is-up-to-date}
 
@@ -124,9 +124,9 @@ A container runtime is the software that is responsible for running the containe
 
 Supported container runtimes are:
 
-  * Docker
-  * CRI-O
-  * Containerd
+- Docker
+- CRI-O
+- Containerd
 
 You have to choose one runtime at a time. In this guide we will use CRI-O.
 
@@ -397,8 +397,8 @@ This will remove the&nbsp;_node-role.kubernetes.io/master_&nbsp;taint from any n
 
 Network plugins in Kubernetes come in a few flavors:
 
-  * CNI plugins: adhere to the Container Network Interface (CNI) specification, designed for interoperability.
-  * Kubenet plugin: implements basic `cbr0` using the `bridge` and `host-local` CNI plugins
+- CNI plugins: adhere to the Container Network Interface (CNI) specification, designed for interoperability.
+- Kubenet plugin: implements basic `cbr0` using the `bridge` and `host-local` CNI plugins
 
 In this guide we will configure Calico.
 
@@ -410,7 +410,7 @@ Install the Tigera Calico operator and custom resource definitions.
 kubectl create -f https://projectcalico.docs.tigera.io/manifests/tigera-operator.yaml
 ```
 
-Install Calico by creating the necessary custom resource. 
+Install Calico by creating the necessary custom resource.
 
 ```sh
 kubectl create -f https://projectcalico.docs.tigera.io/manifests/custom-resources.yaml

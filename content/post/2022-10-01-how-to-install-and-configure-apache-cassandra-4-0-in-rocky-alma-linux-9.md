@@ -10,8 +10,8 @@ categories:
   - Database
 tags:
   - cassandra
-
 ---
+
 In this guide we will go through the process of Installing and setting up Apache Cassandra Version 4 in a Rocky Linux 9 and RHEL 9 Linux distributions.
 
 Apache Cassandra is a free and open source NoSQL database management system designed to handle large amounts of data across many commodity servers, providing high availability with no single point of failure. Apache Cassandra was initially developed by Facebook and later on acquired by Apache Foundation.
@@ -20,34 +20,34 @@ Apache Cassandra is suited for massive, exponentially-growing amounts of constan
 
 Related content:
 
-  * [How to run Cassandra 4 with Docker and Docker-Compose](/how-to-run-cassandra-4-with-docker-and-docker-compose/ "How to run Cassandra 4 with Docker and Docker-Compose")
-  * [Install and Configure Apache Cassandra 4.0 in Rocky/Alma Linux 8](/install-and-configure-apache-cassandra-4-0-in-centos-8/ "Install and Configure Apache Cassandra 4.0 in Rocky/Alma Linux 8")
+- [How to run Cassandra 4 with Docker and Docker-Compose](/how-to-run-cassandra-4-with-docker-and-docker-compose/ "How to run Cassandra 4 with Docker and Docker-Compose")
+- [Install and Configure Apache Cassandra 4.0 in Rocky/Alma Linux 8](/install-and-configure-apache-cassandra-4-0-in-centos-8/ "Install and Configure Apache Cassandra 4.0 in Rocky/Alma Linux 8")
 
 ## Cassandra Compared to RDBMS
 
 Cassandra have close analogies to concepts in relational databases:
 
-  * `Keyspace` – Similar to a Database/schema in a RDBMS
-  * `Table` – Similar to table in RDBMS
-  * `Row` – Similar to Row in RDBMS
-  * `Column `– Similar to Column in RDBMS
-  * `Primary key `– Similar to Primary key in RDBMS
+- `Keyspace` – Similar to a Database/schema in a RDBMS
+- `Table` – Similar to table in RDBMS
+- `Row` – Similar to Row in RDBMS
+- `Column `– Similar to Column in RDBMS
+- `Primary key `– Similar to Primary key in RDBMS
 
 ## Preprequisites
 
 To follow along with this guide, you need:
 
-  * A RHEL 9 based server like rocky Linux
-  * Root access to the server or user with sudo access
-  * Internet access to download the packages
+- A RHEL 9 based server like rocky Linux
+- Root access to the server or user with sudo access
+- Internet access to download the packages
 
 The following are the steps we will follow to install Cassandra
 
-  1. Ensure our system is up to date
-  2. Install Java in the system
-  3. Install Apache Cassandra in the system
-  4. Install and configure Apache Cassandra Client (cqlsh)
-  5. Configure Apache Cassandra
+1. Ensure our system is up to date
+2. Install Java in the system
+3. Install Apache Cassandra in the system
+4. Install and configure Apache Cassandra Client (cqlsh)
+5. Configure Apache Cassandra
 
 ## Step 1 Ensure our system is up to date
 
@@ -257,17 +257,17 @@ Lets configure Apache Cassandra. The main configuration file is located here `/e
 
 Notable configs to change:
 
-  * `cluster_name` – the name of your cluster
-  * `seeds` contains the list of IP addresses of your cluster seed, comma separated
-  * `listen_address` contains the IP address of your node, this is what allows other nodes to communicate with this node
+- `cluster_name` – the name of your cluster
+- `seeds` contains the list of IP addresses of your cluster seed, comma separated
+- `listen_address` contains the IP address of your node, this is what allows other nodes to communicate with this node
 
 On top of that, you can also add the env variabble `JVM_OPTS` adding any additional JVM command line arguments. This will be passed to the cassandra service when starting.
 
 By default, Cassandra’s cluster name is ‘Test Cluster’. You can change this to your preferred cluster name by logging in using `cqlsh` and running the command below.
 
 ```sql
-UPDATE system.local 
-SET cluster_name = 'Citizix Cluster' 
+UPDATE system.local
+SET cluster_name = 'Citizix Cluster'
 WHERE KEY = 'local';
 ```
 
@@ -280,7 +280,7 @@ sudo vim /etc/cassandra/default.conf/cassandra.yaml
 Then update this line:
 
 ```yaml
-cluster_name: 'Citizix Cluster'
+cluster_name: "Citizix Cluster"
 ```
 
 Save and exit.
@@ -303,10 +303,10 @@ Log in again to confirm the cluster name as shown.
 
 We managed to install and configure cassanda in the above guide. Please note the following:
 
-  * Cassandra stores its log in this directory `/var/log/cassandra/` with the main log file located in `/var/log/cassandra/system.log`
-  * Since we created a systemd service, you can also check `stdout` and `stderr` logs using this command:`sudo journalctl -fu cassandra`
-  * This `/var/lib/cassandra` is set as the default data directory. You can update that in the config file
-  * Cassandra configuration files are stored in this directory `/etc/cassandra/` including the default config file `/etc/cassandra/default.conf/cassandra.yaml`
-  * To manage the cassandra service that we created:`# Start the service sudo systemctl start cassandra # Check the service status sudo systemctl status cassandra # Stop the service sudo systemctl stop cassandra # Enable the service sudo systemctl enable cassandra # Restart the service sudo systemctl restart cassandra`
+- Cassandra stores its log in this directory `/var/log/cassandra/` with the main log file located in `/var/log/cassandra/system.log`
+- Since we created a systemd service, you can also check `stdout` and `stderr` logs using this command:`sudo journalctl -fu cassandra`
+- This `/var/lib/cassandra` is set as the default data directory. You can update that in the config file
+- Cassandra configuration files are stored in this directory `/etc/cassandra/` including the default config file `/etc/cassandra/default.conf/cassandra.yaml`
+- To manage the cassandra service that we created:`# Start the service sudo systemctl start cassandra # Check the service status sudo systemctl status cassandra # Stop the service sudo systemctl stop cassandra # Enable the service sudo systemctl enable cassandra # Restart the service sudo systemctl restart cassandra`
 
 Please also check the Cassandra Documentation page [here](https://cassandra.apache.org/doc/latest/cassandra/getting-started/index.html) for more info.
