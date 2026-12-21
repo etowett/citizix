@@ -518,6 +518,8 @@ externalsecret.external-secrets.io/myapp-config   SecretStore   vault   1h      
 
 The `myapp-config` Secret now exists in the `myapp` namespace with a `DB_PASSWORD` key. Current ESO releases serve the `external-secrets.io/v1` API; older examples written for `v1beta1` need their `apiVersion` updated.
 
+For a `ClusterSecretStore`, refreshing and templating, and the errors you will hit along the way, see [How to Set Up External Secrets Operator With HashiCorp Vault](/how-to-set-up-external-secrets-with-hashicorp-vault/).
+
 ### Vault Agent Injector
 
 To use the injector instead, set `injector.enabled: true` in `values.yaml` and run `helm upgrade`. Copy the CA into the app namespace as a Secret and annotate the pod template:
@@ -774,6 +776,7 @@ If you need an open-source license, [OpenBao](https://openbao.org/) is the Linux
 ## Related content
 
 - [How to install and set up HashiCorp Vault in Linux](/how-to-install-and-set-up-hashicorp-vault-in-linux/)
+- [How to Set Up External Secrets Operator With HashiCorp Vault](/how-to-set-up-external-secrets-with-hashicorp-vault/)
 - [How to use External Secrets with AWS Secrets Manager](/how-to-use-external-secrets-with-aws-secrets-manager/)
 - [Configure Ingress TLS/SSL Certificates in Kubernetes](/how-to-configure-ingress-tls-ssl-certificates-in-kubernetes/)
 - [Self-Hosting Vaultwarden on Kubernetes: Production Guide](/self-hosting-vaultwarden-on-kubernetes-production-guide/)

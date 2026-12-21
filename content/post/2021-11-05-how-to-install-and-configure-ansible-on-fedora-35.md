@@ -22,7 +22,7 @@ In this guide, we are going to learn how to Install and Configure Ansible on Fed
 #### Related content
 
   * [How to Install Python 2 and Python 3 on Fedora 35](/how-to-install-python-2-and-python-3-on-fedora-35/ "Install Python Fedora 35")
-  * [How to Install and Configure Ansible on Rocky Linux/CentOS 8](/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/ "Install Ansible Rocky Linux/Centos 8")
+  * [How to Install Ansible on Rocky Linux 10 and 9 (AlmaLinux)](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/)
   * [How to provision Vagrantboxes with Ansible](/how-to-provision-vagrantboxes-with-ansible/)
 
 ## Prerequisites

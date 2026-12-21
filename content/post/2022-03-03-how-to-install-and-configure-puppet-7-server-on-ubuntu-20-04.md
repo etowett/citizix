@@ -19,7 +19,7 @@ Puppet is distributed in several packages. These include `puppetserver`, `puppet
 
 #### Related Content
 
-- [How to Install and Configure Ansible on Rocky Linux/CentOS 8](/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/)
+- [How to Install Ansible on Rocky Linux 10 and 9 (AlmaLinux)](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/)
 - [How to Install Puppet 7 Server on Rocky Linux/Centos 8](/how-to-install-puppet-7-server-on-rocky-linux-centos-8/ "How to Install Puppet 7 Server on Rocky Linux/Centos 8")
 
 ## Prerequisites

@@ -184,7 +184,7 @@ The last page will allow you to set up some initial configuation for the user wh
 You can use the following playbook to accomplish the same task. Save it to a file like `install-jenkins.yaml`.  
 To run the playbook:
 
-  * Ensure ansible is installed. Checkout guide on [how to install here](/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/).
+  * Ensure ansible is installed. Checkout guide on [how to install here](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/).
   * Create a hosts file with connection information
   * Run the command `ansible-playbook -i <hosts-file-path> install-jenkins.yaml -vvv`
 

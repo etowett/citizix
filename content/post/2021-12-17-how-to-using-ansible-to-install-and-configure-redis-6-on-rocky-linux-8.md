@@ -36,7 +36,7 @@ Related Content:
 - [Using Ansible to install and configure Redis 6 on Debian 11](/using-ansible-to-install-and-configure-redis-6-on-debian-11/)
 - [How to install & configure Redis 6 on Rocky Linux/Centos 8](/how-to-install-configure-redis-6-on-rocky-linux-centos-8/)
 - [How to using Ansible to install and configure Redis 6 on Ubuntu 20.04](/how-to-using-ansible-to-install-and-configure-redis-6-on-ubuntu-20-04/)
-- [How to install and configure Ansible on Rocky Linux/Centos 8](/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/)
+- [How to Install Ansible on Rocky Linux 10 and 9 (AlmaLinux)](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/)
 
 ## Prerequisites
 
