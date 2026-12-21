@@ -13,8 +13,8 @@ tags:
   - kubernetes
   - node-exporter
   - prometheus
-
 ---
+
 In this guide we’ll learn how to set up and configure Node Exporter to collect Linux system metrics like CPU load and disk I/O and expose them as Prometheus-style metrics in kubernetes.
 
 To get all the kubernetes node-level system metrics, you need to have a node-exporter running in all the kubernetes nodes. It collects all the Linux system metrics and exposes them via `/metrics` endpoint on port `9100`
@@ -23,12 +23,12 @@ Similarly, you need to install Kube state metrics to get all the metrics related
 
 Related content
 
-  * [How to Setup Prometheus Monitoring On Kubernetes Cluster](/how-to-setup-prometheus-monitoring-on-kubernetes-cluster/)
-  * [How To Monitor Linux Servers Using Prometheus Node Exporter](/how-to-monitor-linux-servers-using-prometheus-node-exporter/)
-  * [How to install and configure Prometheus AlertManager in Linux](/how-to-install-and-configure-prometheus-alertmanager-in-linux/)
-  * [How to install and run Gatus for health check monitoring in Kubernetes](/how-to-install-and-run-gatus-for-health-check-monitoring-in-kubernetes/)
-  * [How to run Grafana Loki with docker and docker-compose](/how-to-run-grafana-loki-with-docker-and-docker-compose/)
-  * [How To Install and Configure Prometheus On a Linux Server](/how-to-install-and-configure-prometheus-on-a-linux-server/)
+- [How to Setup Prometheus Monitoring On Kubernetes Cluster](/how-to-setup-prometheus-monitoring-on-kubernetes-cluster/)
+- [How To Monitor Linux Servers Using Prometheus Node Exporter](/how-to-monitor-linux-servers-using-prometheus-node-exporter/)
+- [How to install and configure Prometheus AlertManager in Linux](/how-to-install-and-configure-prometheus-alertmanager-in-linux/)
+- [How to install and run Gatus for health check monitoring in Kubernetes](/how-to-install-and-run-gatus-for-health-check-monitoring-in-kubernetes/)
+- [How to run Grafana Loki with docker and docker-compose](/how-to-run-grafana-loki-with-docker-and-docker-compose/)
+- [How To Install and Configure Prometheus On a Linux Server](/how-to-install-and-configure-prometheus-on-a-linux-server/)
 
 ## Kubernetes Manifests
 
@@ -86,48 +86,48 @@ spec:
         app.kubernetes.io/name: node-exporter
     spec:
       containers:
-      - args:
-        - --path.sysfs=/host/sys
-        - --path.rootfs=/host/root
-        - --no-collector.wifi
-        - --no-collector.hwmon
-        - --collector.filesystem.ignored-mount-points=^/(dev|proc|sys|var/lib/docker/.+|var/lib/kubelet/pods/.+)($|/)
-        - --collector.netclass.ignored-devices=^(veth.*)$
-        image: prom/node-exporter:v1.5.0
-        name: node-exporter
-        ports:
-        - containerPort: 9100
-          name: http
-          protocol: TCP
-        resources:
-          limits:
-            cpu: 250m
-            memory: 180Mi
-          requests:
-            cpu: 100m
-            memory: 180Mi
-        volumeMounts:
-        - mountPath: /host/sys
-          mountPropagation: HostToContainer
-          name: sys
-          readOnly: true
-        - mountPath: /host/root
-          mountPropagation: HostToContainer
-          name: root
-          readOnly: true
+        - args:
+            - --path.sysfs=/host/sys
+            - --path.rootfs=/host/root
+            - --no-collector.wifi
+            - --no-collector.hwmon
+            - --collector.filesystem.ignored-mount-points=^/(dev|proc|sys|var/lib/docker/.+|var/lib/kubelet/pods/.+)($|/)
+            - --collector.netclass.ignored-devices=^(veth.*)$
+          image: prom/node-exporter:v1.5.0
+          name: node-exporter
+          ports:
+            - containerPort: 9100
+              name: http
+              protocol: TCP
+          resources:
+            limits:
+              cpu: 250m
+              memory: 180Mi
+            requests:
+              cpu: 100m
+              memory: 180Mi
+          volumeMounts:
+            - mountPath: /host/sys
+              mountPropagation: HostToContainer
+              name: sys
+              readOnly: true
+            - mountPath: /host/root
+              mountPropagation: HostToContainer
+              name: root
+              readOnly: true
       volumes:
-      - hostPath:
-          path: /sys
-        name: sys
-      - hostPath:
-          path: /
-        name: root
+        - hostPath:
+            path: /sys
+          name: sys
+        - hostPath:
+            path: /
+          name: root
 ```
 
 Create a deployment on node-exporter namespace using the above file.
 
 ```sh
-kubectl create -f deployment.yaml 
+kubectl create -f deployment.yaml
 ```
 
 You can check the created daemonset using the following command.
@@ -141,9 +141,9 @@ kubectl get pods --namespace=node-exporter
 
 Once set up is done and node-exporter is exporting the metrics, Prometheus needs to access the `/metrics` endpoint so it can scrape. In our kubernetes set up, we can achieve this in one of these options:
 
-  1. Accessing using the service endpoint if prometheus and node-exporter is running in same cluster
-  2. Exposing the node-exporter deployment as a service with NodePort or a Load Balancer.
-  3. Adding an Ingress object if you have an Ingress controller deployed.
+1. Accessing using the service endpoint if prometheus and node-exporter is running in same cluster
+2. Exposing the node-exporter deployment as a service with NodePort or a Load Balancer.
+3. Adding an Ingress object if you have an Ingress controller deployed.
 
 #### Using the service endpoint {#using-kubectl-port-forwarding}
 
@@ -179,10 +179,10 @@ metadata:
   namespace: node-exporter
 spec:
   ports:
-  - name: node-exporter
-    port: 9100
-    protocol: TCP
-    targetPort: http
+    - name: node-exporter
+      port: 9100
+      protocol: TCP
+      targetPort: http
   selector:
     app: node-exporter
     app.kubernetes.io/component: node-exporter
@@ -231,9 +231,9 @@ spec:
                 port:
                   number: 9100
   tls:
-  - hosts:
-    - node-exporter.citizix.cloud
-    secretName: node-exporter-tls-ingress
+    - hosts:
+        - node-exporter.citizix.cloud
+      secretName: node-exporter-tls-ingress
 ```
 
 ## Using Kustomize

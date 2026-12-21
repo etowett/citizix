@@ -12,8 +12,8 @@ categories:
   - Security
 tags:
   - teleport
-
 ---
+
 Teleport is an open-source tool for providing zero trust access to servers and cloud applications using SSH, Kubernetes and HTTPS. It can eliminate the need for VPNs by providing a single gateway to access computing infrastructure via SSH, Kubernetes clusters, and cloud applications via a built-in proxy.
 
 Teleport provides an open source alternative. Open source Teleport was designed to provide access to the infrastructure you need without slowing you down. With a single tool, engineers get unified access to Linux and Windows servers, Kubernetes clusters, databases and DevOps applications like AWS Management Console, CI/CD, version control, and monitoring dashboards across all environments.
@@ -22,26 +22,26 @@ In this guide, we will learn how to run the open source version of Teleport on R
 
 We will run the following Teleport services:
 
-  * **Teleport Auth Service:**&nbsp;The certificate authority for your cluster. It issues certificates and conducts authentication challenges. The Auth Service is typically inaccessible outside your private network.
-  * **Teleport Proxy Service:**&nbsp;The cluster frontend, which handles user requests, forwards user credentials to the Auth Service, and communicates with Teleport instances that enable access to specific resources in your infrastructure.
-  * **Teleport Application Service:**&nbsp;Enables secure access to web applications in private networks. In this tutorial, we will use Teleport to access a simple web service.
-  * **Teleport SSH Service:**&#xA0;An SSH server implementation that takes advantage of Teleport’s short-lived certificates, sophisticated RBAC, session recording, and other features.
+- **Teleport Auth Service:**&nbsp;The certificate authority for your cluster. It issues certificates and conducts authentication challenges. The Auth Service is typically inaccessible outside your private network.
+- **Teleport Proxy Service:**&nbsp;The cluster frontend, which handles user requests, forwards user credentials to the Auth Service, and communicates with Teleport instances that enable access to specific resources in your infrastructure.
+- **Teleport Application Service:**&nbsp;Enables secure access to web applications in private networks. In this tutorial, we will use Teleport to access a simple web service.
+- **Teleport SSH Service:**&#xA0;An SSH server implementation that takes advantage of Teleport’s short-lived certificates, sophisticated RBAC, session recording, and other features.
 
 Related Content:
 
-  * [How to run Open source teleport docker](/how-to-run-open-source-teleport-docker/ "How to run Open source teleport docker")
+- [How to run Open source teleport docker](/how-to-run-open-source-teleport-docker/ "How to run Open source teleport docker")
 
 ## Prerequisites
 
 To follow along, ensure that you have the following:
 
-  * A Rocky Linux 9 or RHEL 9 based server with only port 443 open to ingress traffic
-  * Sudo access or ability to install software on the server
-  * A two-factor authenticator app such as [Authy](https://authy.com/download/), [Google Authenticator](https://www.google.com/landing/2step/), or [Microsoft Authenticator](https://www.microsoft.com/en-us/account/authenticator)
-  * `python3` installed on your Linux machine. We will use this to run a simple HTTP file server, so you can use another HTTP server if you have one installed.
-  * You must also have one of the following:
-  * A registered domain name.
-  * An authoritative DNS nameserver managed by your organization, plus an existing certificate authority. If using this approach, ensure that your browser is configured to use your organization’s nameserver.
+- A Rocky Linux 9 or RHEL 9 based server with only port 443 open to ingress traffic
+- Sudo access or ability to install software on the server
+- A two-factor authenticator app such as [Authy](https://authy.com/download/), [Google Authenticator](https://www.google.com/landing/2step/), or [Microsoft Authenticator](https://www.microsoft.com/en-us/account/authenticator)
+- `python3` installed on your Linux machine. We will use this to run a simple HTTP file server, so you can use another HTTP server if you have one installed.
+- You must also have one of the following:
+- A registered domain name.
+- An authoritative DNS nameserver managed by your organization, plus an existing certificate authority. If using this approach, ensure that your browser is configured to use your organization’s nameserver.
 
 If you want to try docker locally without DNS, checkout [How to run Open source teleport docker](/how-to-run-open-source-teleport-docker/).
 
@@ -156,8 +156,8 @@ Next, configure Teleport to provide secure access to your web service. Edit your
 
 ```yaml
 app_service:
-    enabled: <strong>yes</strong>
-    apps:
+  enabled: <strong>yes</strong>
+  apps:
     - name: "demo"
       uri: "http://localhost:9000"
       public_addr: "demo.tele.citizix.com"

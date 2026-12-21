@@ -12,6 +12,7 @@ categories:
 tags:
   - kibana
 ---
+
 Kibana is a proprietary data visualization dashboard software for Elasticsearch, whose open source successor in OpenSearch is OpenSearch Dashboards. It is a data visualization and exploration tool used for log and time-series analytics, application monitoring, and operational intelligence use cases. It offers powerful and easy-to-use features such as histograms, line graphs, pie charts, heat maps, and built-in geospatial support. Kibana also acts as the user interface for monitoring, managing, and securing an Elastic Stack cluster - as well as the centralized hub for built-in solutions developed on the Elastic Stack.
 
 In this guide, we will learn how to install and configure Kibana on Debian 11.

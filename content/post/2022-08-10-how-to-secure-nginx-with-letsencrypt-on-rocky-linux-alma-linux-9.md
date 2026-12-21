@@ -12,8 +12,8 @@ categories:
 tags:
   - letsencrypt
   - nginx
-
 ---
+
 Let’s Encrypt is a certificate authority (CA) that provides free certificates for Transport Layer Security (TLS) encryption. It simplifies the process of creation, validation, signing, installation, and renewal of certificates by providing a software client—Certbot.
 
 It was developed by the Internet Security Research Group (ISRG) and trusted by all major browsers. It is used to automate the process of certificate creation, validation, signing, implementation, and renewal of certificates for secure websites.
@@ -24,16 +24,16 @@ Let’s encrypt supports automated certification issuance for Apache, Nginx, Ple
 
 ### Related Content
 
-  * [How to Secure Nginx with Letsencrypt on Rocky Linux/Centos 8](/how-to-secure-nginx-with-letsencrypt-on-centos-8/ "How to Secure Nginx with Letsencrypt on Rocky Linux/Centos 8")
-  * [How to Secure Nginx with Letsencrypt on Ubuntu 20.04](/how-to-secure-nginx-with-letsencrypt-on-ubuntu-20-04/)
-  * [How to Install and Setup Nginx, WordPress and Mysql 8 in Rocky Linux/Centos 8](/install-and-set-up-nginx-wordpress-and-mysql-8-in-centos-8/)
-  * [How to Install Nginx and configure Virtual host in Ubuntu 20.04](/install-nginx-and-configure-virtual-host-in-ubuntu-20-04/)
+- [How to Secure Nginx with Letsencrypt on Rocky Linux/Centos 8](/how-to-secure-nginx-with-letsencrypt-on-centos-8/ "How to Secure Nginx with Letsencrypt on Rocky Linux/Centos 8")
+- [How to Secure Nginx with Letsencrypt on Ubuntu 20.04](/how-to-secure-nginx-with-letsencrypt-on-ubuntu-20-04/)
+- [How to Install and Setup Nginx, WordPress and Mysql 8 in Rocky Linux/Centos 8](/install-and-set-up-nginx-wordpress-and-mysql-8-in-centos-8/)
+- [How to Install Nginx and configure Virtual host in Ubuntu 20.04](/install-nginx-and-configure-virtual-host-in-ubuntu-20-04/)
 
 ## Prerequisites:
 
-  * A Rocky Linux 9 server with internet access and public IP
-  * A valid domain name with DNS pointed to the server
-  * Root access to the server
+- A Rocky Linux 9 server with internet access and public IP
+- A valid domain name with DNS pointed to the server
+- Root access to the server
 
 ## Step 1 – Logging in to the server
 
@@ -131,7 +131,7 @@ Either log out and back in again or restart your system to ensure snap’s paths
 
 If you have any Certbot packages installed using an OS package manager, you should remove them before installing the Certbot snap to ensure that when you run the command `certbot` the snap is used rather than the installation from your OS package manager.
 
-  1. Run this command on the command line on the machine to install Certbot.
+1. Run this command on the command line on the machine to install Certbot.
 
 ```sh
 sudo snap install --classic certbot

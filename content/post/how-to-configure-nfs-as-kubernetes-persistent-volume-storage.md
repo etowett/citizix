@@ -13,6 +13,7 @@ tags:
   - nfs
   - kubernetes
 ---
+
 In this guide, we will learn how to setup dynamic nfs provisioning in a Kubernetes (k8s) cluster using the **[NFS subdir external provisioner](https://github.com/kubernetes-sigs/nfs-subdir-external-provisioner)** (`nfs-subdir-external-provisioner`), the standard NFS provisioner from Kubernetes SIGs.
 
 **In short**, dynamic NFS provisioning takes three steps:
@@ -57,9 +58,7 @@ $ sudo vim /etc/exports
 
 Save and close the file.
 
->  
 > Note: Don’t forget to change network in exports file that suits to your deployment.
->  
 
 To make above changes into the effect, run
 
@@ -87,9 +86,7 @@ chmod 700 get_helm.sh
 ./get_helm.sh
 ```
 
->  
 > You must already have an NFS Server.
->  
 
 Enable the helm repo by running following command:
 

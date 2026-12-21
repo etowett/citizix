@@ -11,23 +11,23 @@ categories:
 tags:
   - cassandra
   - scylla
-
 ---
+
 Scylla is a high-performance NoSQL database that is compatible with the Apache Cassandra database. It is designed to be highly scalable and able to handle large amounts of data and high levels of concurrency. Scylla is written in C++ and is built on top of the Seastar framework, which allows it to take advantage of modern multi-core processors and run on bare metal, virtual machines, or in the cloud. Some of the key features of Scylla include:
 
-  * High performance: Scylla is designed to handle very high write and read throughput, making it suitable for applications that require fast access to data.
-  * Scalability: Scylla is horizontally scalable, meaning it can scale out by adding more nodes to the cluster as needed.
-  * Data model: Scylla uses a column-family data model similar to Cassandra, which allows for efficient storage and retrieval of data.
-  * Compatibility: Scylla is compatible with the Cassandra query language (CQL), so users can easily migrate their Cassandra applications to Scylla.
-  * Replication: Scylla supports multiple levels of replication to ensure data durability and availability.
-  * Monitoring and management: Scylla includes a number of tools for monitoring and managing the database, including a web-based management console and a command-line interface.
+- High performance: Scylla is designed to handle very high write and read throughput, making it suitable for applications that require fast access to data.
+- Scalability: Scylla is horizontally scalable, meaning it can scale out by adding more nodes to the cluster as needed.
+- Data model: Scylla uses a column-family data model similar to Cassandra, which allows for efficient storage and retrieval of data.
+- Compatibility: Scylla is compatible with the Cassandra query language (CQL), so users can easily migrate their Cassandra applications to Scylla.
+- Replication: Scylla supports multiple levels of replication to ensure data durability and availability.
+- Monitoring and management: Scylla includes a number of tools for monitoring and managing the database, including a web-based management console and a command-line interface.
 
 In this guide we will learn how to install and configure ScyllaDB on a Rocky Linux 8 server.
 
 Related content
 
-  * [How to Install and Configure Apache Cassandra 4.0 in Rocky/Alma Linux 9](/how-to-install-and-configure-apache-cassandra-4-0-in-rocky-alma-linux-9/ "How to Install and Configure Apache Cassandra 4.0 in Rocky/Alma Linux 9")
-  * [How to run Cassandra 4 with Docker and Docker-Compose](/how-to-run-cassandra-4-with-docker-and-docker-compose/)
+- [How to Install and Configure Apache Cassandra 4.0 in Rocky/Alma Linux 9](/how-to-install-and-configure-apache-cassandra-4-0-in-rocky-alma-linux-9/ "How to Install and Configure Apache Cassandra 4.0 in Rocky/Alma Linux 9")
+- [How to run Cassandra 4 with Docker and Docker-Compose](/how-to-run-cassandra-4-with-docker-and-docker-compose/)
 
 ## Step 1. Update the system
 
@@ -70,13 +70,13 @@ $ sudo yum install scylla-4.5.3
 ## Step 4 – Configure and run ScyllaDB
 
 Configure the `/etc/scylla/scylla.yaml `file with the following parameters:
-| **Item** | **Content** |
-| --- | --- |
-| cluster_name | Name of the cluster, all the nodes in the cluster must have the same name |
-| seeds | Seed nodes are used during startup to bootstrap the gossip process and join the cluster |
-| listen_address | IP address that ScyllaDB uses to connect to other ScyllaDB nodes in the cluster |
-| rpc_address | IP address of interface for client connections (Thrift, CQL) |
- 
+
+| **Item**       | **Content**                                                                             |
+| -------------- | --------------------------------------------------------------------------------------- |
+| cluster_name   | Name of the cluster, all the nodes in the cluster must have the same name               |
+| seeds          | Seed nodes are used during startup to bootstrap the gossip process and join the cluster |
+| listen_address | IP address that ScyllaDB uses to connect to other ScyllaDB nodes in the cluster         |
+| rpc_address    | IP address of interface for client connections (Thrift, CQL)                            |
 
 More information regarding the [scylla.yaml](https://docs.scylladb.com/operating-scylla/admin/#scylla-yaml) file.
 
@@ -161,7 +161,7 @@ cqlsh>
 #### Run cassandra-stress
 
 ```sh
-cassandra-stress write -mode cql3 native 
+cassandra-stress write -mode cql3 native
 ```
 
 Conclusion

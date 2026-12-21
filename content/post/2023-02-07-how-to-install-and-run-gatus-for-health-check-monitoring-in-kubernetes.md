@@ -17,6 +17,7 @@ tags:
   - kubernetes
   - kustomize
 ---
+
 Gatus is a health dashboard that gives you the ability to monitor your services using HTTP, ICMP, TCP, and even DNS queries as well as evaluate the result of said queries by using a list of conditions on values like the status code, the response time, the certificate expiration, the body and many others. The icing on top is that each of these health checks can be paired with alerting via Slack, PagerDuty, Discord, Twilio and more.
 
 In this guide, we will configure Gatus as a health dashboard tool using Kubernetes.
@@ -153,20 +154,20 @@ spec:
         app: gatus
     spec:
       containers:
-      - name: gatus
-        image: twinproduction/gatus:latest
-        ports:
-        - containerPort: 8080
-          name: http
-          protocol: TCP
-        volumeMounts:
-        - name: gatus-config
-          mountPath: /config
+        - name: gatus
+          image: twinproduction/gatus:latest
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+          volumeMounts:
+            - name: gatus-config
+              mountPath: /config
       volumes:
-      - name: gatus-config
-        configMap:
-          defaultMode: 420
-          name: gatus-config
+        - name: gatus-config
+          configMap:
+            defaultMode: 420
+            name: gatus-config
 ```
 
 Create a deployment on monitoring namespace using the above file.
@@ -186,9 +187,9 @@ kubectl get pods --namespace=gatus
 
 You can view the deployed Gatus dashboard in three different ways.
 
-  1. Using Kubectl port forwarding
-  2. Exposing the Gatus deployment as a service with NodePort or a Load Balancer.
-  3. Adding an Ingress object if you have an Ingress controller deployed.
+1. Using Kubectl port forwarding
+2. Exposing the Gatus deployment as a service with NodePort or a Load Balancer.
+3. Adding an Ingress object if you have an Ingress controller deployed.
 
 #### Using Kubectl port forwarding
 
@@ -277,16 +278,16 @@ metadata:
   namespace: gatus
 spec:
   rules:
-  - host: gatus.citizix.com
-    http:
-      paths:
-      - backend:
-          service:
-            name: gatus
-            port:
-              number: 8080
-        path: /
-        pathType: ImplementationSpecific
+    - host: gatus.citizix.com
+      http:
+        paths:
+          - backend:
+              service:
+                name: gatus
+                port:
+                  number: 8080
+            path: /
+            pathType: ImplementationSpecific
 ```
 
 ## Using Kustomize

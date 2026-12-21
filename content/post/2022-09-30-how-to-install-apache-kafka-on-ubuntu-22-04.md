@@ -11,36 +11,36 @@ categories:
   - Queueing
 tags:
   - kafka
-
 ---
+
 Apache Kafka is a distributed event store and stream-processing platform. It is an open-source system developed by the Apache Software Foundation written in Java and Scala. The project aims to provide a unified, high-throughput, low-latency platform for handling real-time data feeds
 
 It is an open-source distributed event streaming platform used by thousands of companies for high-performance data pipelines, streaming analytics, data integration, and mission-critical applications.
 
 ### CORE CAPABILITIES
 
-  * HIGH THROUGHPUT – Deliver messages at network limited throughput using a cluster of machines with latencies as low as 2ms.
-  * SCALABLE – Scale production clusters up to a thousand brokers, trillions of messages per day, petabytes of data, hundreds of thousands of partitions. Elastically expand and contract storage and processing.
-  * PERMANENT STORAGE – Store streams of data safely in a distributed, durable, fault-tolerant cluster.
-  * HIGH AVAILABILITY – Stretch clusters efficiently over availability zones or connect separate clusters across geographic regions.
+- `HIGH THROUGHPUT` – Deliver messages at network limited throughput using a cluster of machines with latencies as low as 2ms.
+- `SCALABLE` – Scale production clusters up to a thousand brokers, trillions of messages per day, petabytes of data, hundreds of thousands of partitions. Elastically expand and contract storage and processing.
+- `PERMANENT STORAGE` – Store streams of data safely in a distributed, durable, fault-tolerant cluster.
+- `HIGH AVAILABILITY` – Stretch clusters efficiently over availability zones or connect separate clusters across geographic regions.
 
 Apache Kafka offers these four main interfaces (APIs – Application Programming Interfaces). Know more about each API at the [official documentation page](https://kafka.apache.org/documentation.html#api):
 
-  * Admin API
-  * Producer API
-  * Consumer API
-  * Streams API
-  * Connect API
+- Admin API
+- Producer API
+- Consumer API
+- Streams API
+- Connect API
 
 In this guide we will learn how to install and test Apache Kafka installation on an Ubuntu 22.04 server.
 
 Checkout this also:
 
-  * [How to install Apache Kafka on Rocky/Alma Linux 9 ](/how-to-install-apache-kafka-on-alma-linux-9/ "How to install Apache Kafka on Rocky/Alma Linux 9")
-  * [How to run Apache Kafka in Docker and Docker Compose](/how-to-run-apache-kafka-in-docker/)
-  * [How to install and set up Kafdrop – Kafka Web UI](/how-to-install-and-set-up-kafdrop-kafka-web-ui/)
-  * [How to run Kafdrop the Kafka Web UI in Docker and Docker compose](/how-to-run-kafdrop-the-kafka-web-ui-in-docker-and-docker-compose/ "How to run Kafdrop the Kafka Web UI in Docker and Docker compose")
-  * [How to install Apache Kafka on Rocky Linux or AlmaLinux8](/how-to-install-apache-kafka-on-rocky-linux-or-almalinux8/)
+- [How to install Apache Kafka on Rocky/Alma Linux 9 ](/how-to-install-apache-kafka-on-alma-linux-9/ "How to install Apache Kafka on Rocky/Alma Linux 9")
+- [How to run Apache Kafka in Docker and Docker Compose](/how-to-run-apache-kafka-in-docker/)
+- [How to install and set up Kafdrop – Kafka Web UI](/how-to-install-and-set-up-kafdrop-kafka-web-ui/)
+- [How to run Kafdrop the Kafka Web UI in Docker and Docker compose](/how-to-run-kafdrop-the-kafka-web-ui-in-docker-and-docker-compose/ "How to run Kafdrop the Kafka Web UI in Docker and Docker compose")
+- [How to install Apache Kafka on Rocky Linux or AlmaLinux8](/how-to-install-apache-kafka-on-rocky-linux-or-almalinux8/)
 
 ## Step 1: Ensure that the system is up to date
 

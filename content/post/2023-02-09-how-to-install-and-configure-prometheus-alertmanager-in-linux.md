@@ -26,6 +26,7 @@ tags:
   - linux
   - monitoring
 ---
+
 **Prometheus Alertmanager** receives alerts from the Prometheus server, deduplicates and groups them, and routes notifications to receivers such as **Slack**, email, PagerDuty, or OpsGenie. It also handles silencing and inhibition. Once **Prometheus** is scraping targets and evaluating rules, it can send alerts to Alertmanager when metrics cross thresholds—for example when a target is down. This guide walks through installing and configuring **Alertmanager on Linux** with systemd, wiring Prometheus to Alertmanager, creating an alert rule, and sending **Slack notifications** when a target is unavailable.
 
 **In this guide you'll learn:**
@@ -174,25 +175,27 @@ hostname -I
 Example `prometheus.yml` with an Alertmanager scrape job:
 
 ```yaml
+
 ...
 # A scrape configuration containing exactly one endpoint to scrape:
 scrape_configs:
-  - job_name: 'alertmanager'
+  - job_name: "alertmanager"
     static_configs:
-    - targets: ['127.0.0.1:9093']
+      - targets: ["127.0.0.1:9093"]
 ...
 ```
 
 Also add Alertmanager as the alert receiver in the `alerting.alertmanagers` section of `prometheus.yml`:
 
 ```yaml
+
 ...
 # Alertmanager configuration
 alerting:
   alertmanagers:
     - static_configs:
         - targets:
-          - 127.0.0.1:9093
+            - 127.0.0.1:9093
 ...
 ```
 
@@ -230,18 +233,18 @@ Now, type in the following lines in the `rules.yml` file.
 
 ```yaml
 groups:
-- name: Instances
-  rules:
-  - alert: InstanceDown
-    expr: up == 0
-    for: 1m
-    # Labels - additional labels to be attached to the alert
-    labels:
-      severity: 'critical'
-    # Prometheus templates apply here in the annotation and label fields of the alert.
-    annotations:
-      summary: 'Instance {{ $labels.instance }} down'
-      description: '{{ $labels.instance }} of job {{ $labels.job }} has been down for more than 1 minute.'
+  - name: Instances
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        # Labels - additional labels to be attached to the alert
+        labels:
+          severity: "critical"
+        # Prometheus templates apply here in the annotation and label fields of the alert.
+        annotations:
+          summary: "Instance {{ $labels.instance }} down"
+          description: "{{ $labels.instance }} of job {{ $labels.job }} has been down for more than 1 minute."
 ```
 
 Here, the alert **InstanceDown** will be fired when targets are not running or inaccessible to Prometheus (that is **up == 0**) for a minute (**1m**).
@@ -249,6 +252,7 @@ Here, the alert **InstanceDown** will be fired when targets are not running or i
 Now, update the Prometheus configuration file `/opt/prometheus/prometheus.yml` as follows:
 
 ```yaml
+
 ...
 # Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
 rule_files:
@@ -289,26 +293,26 @@ Then edit `/opt/alertmanager/alertmanager.yml`. Use the webhook URL you copied a
 ```yaml
 global:
   resolve_timeout: 1m
-  slack_api_url: 'https://hooks.slack.com/services/YOUR/WEBHOOK/URL'
+  slack_api_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
 
 route:
-  group_by: ['alertname']
+  group_by: ["alertname"]
   group_wait: 30s
   group_interval: 5m
   repeat_interval: 1h
-  receiver: 'slack-notifications'
+  receiver: "slack-notifications"
 receivers:
-  - name: 'slack-notifications'
+  - name: "slack-notifications"
     slack_configs:
-    - channel: '#your-alerts-channel'
-      send_resolved: true
-      text: 'Alert group {{ .GroupLabels.alertname }} triggered'
+      - channel: "#your-alerts-channel"
+        send_resolved: true
+        text: "Alert group {{ .GroupLabels.alertname }} triggered"
 inhibit_rules:
   - source_match:
-      severity: 'critical'
+      severity: "critical"
     target_match:
-      severity: 'warning'
-    equal: ['alertname', 'dev', 'instance']
+      severity: "warning"
+    equal: ["alertname", "dev", "instance"]
 ```
 
 In the above configs, we have updated the alertmanager receiver to `slack-notifications`, the receiver we have created and added configs. It will use that from now on.

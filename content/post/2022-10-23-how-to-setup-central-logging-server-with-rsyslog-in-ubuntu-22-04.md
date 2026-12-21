@@ -11,8 +11,8 @@ categories:
   - Logging
 tags:
   - rsyslog
-
 ---
+
 Rsyslog is an open-source software utility used on UNIX and Unix-like computer systems for forwarding log messages in an IP network. It is an open-source utility for log processing. It permits the logging of data from different types of systems in a central repository. Rsyslog is a Syslog protocol with more extensions, features, and benefits.
 
 Rsyslog can deliver over one million messages per second to local destinations when limited processing is applied making it so powerful. By default, Linux uses the syslog daemon to record logs about how the system is running and then putting these logs into a central repository in: /var/log where we can examine and investigate them.  
@@ -24,31 +24,31 @@ In this tutorial we learn how to install and configure rsyslog on Ubuntu 20.04.
 
 Directory where different sorts of logs stored are:
 
-  * /**var/log/syslog&nbsp;**– Stores all startup messages, application startup messages etc. Practically stores all global system logs.
-  * **/var/log/cron**&nbsp;– The Cron jobs are basically kind of scheduled and automated task created in the system, that runs periodically and repeatedly. You can see what this logs directory would store.
-  * **/var/log/kern.log**&nbsp;– it stores kernel logs. No matter what logs they are. Event logs, errors, or warning logs.
-  * **/var/log/auth.log**&nbsp;– Authentication logs
-  * **/var/log.boot.log&nbsp;**– System boot logs
-  * **/var/log/mysql.d**&nbsp;– Mysql logs
-  * **/var/log/httpd&nbsp;**– Apache logs directory
-  * **/var/log/maillog**&nbsp;– Mail server logs
+- /**var/log/syslog&nbsp;**– Stores all startup messages, application startup messages etc. Practically stores all global system logs.
+- **/var/log/cron**&nbsp;– The Cron jobs are basically kind of scheduled and automated task created in the system, that runs periodically and repeatedly. You can see what this logs directory would store.
+- **/var/log/kern.log**&nbsp;– it stores kernel logs. No matter what logs they are. Event logs, errors, or warning logs.
+- **/var/log/auth.log**&nbsp;– Authentication logs
+- **/var/log.boot.log&nbsp;**– System boot logs
+- **/var/log/mysql.d**&nbsp;– Mysql logs
+- **/var/log/httpd&nbsp;**– Apache logs directory
+- **/var/log/maillog**&nbsp;– Mail server logs
 
 Related content:
 
-  * [How to Setup Central Logging Server with Rsyslog in Ubuntu 20.04](/how-to-setup-central-logging-server-with-rsyslog-in-ubuntu-20-04/ "How to Setup Central Logging Server with Rsyslog in Ubuntu 20.04")
+- [How to Setup Central Logging Server with Rsyslog in Ubuntu 20.04](/how-to-setup-central-logging-server-with-rsyslog-in-ubuntu-20-04/ "How to Setup Central Logging Server with Rsyslog in Ubuntu 20.04")
 
 ## Prerequisites
 
-  * Two Ubuntu servers one to be set up as a rsyslog server (10.2.11.10 in my case) and a client (10.2.11.11).
+- Two Ubuntu servers one to be set up as a rsyslog server (10.2.11.10 in my case) and a client (10.2.11.11).
 
 ## Table of Content
 
-  1. Ensure that the server is up to date
-  2. Ensure that the Rsyslog is installed
-  3. Configuring Rsyslog
-  4. Configure firewall rules for Rsyslog
-  5. Configure the rsyslog client system
-  6. View Client’s log files
+1. Ensure that the server is up to date
+2. Ensure that the Rsyslog is installed
+3. Configuring Rsyslog
+4. Configure firewall rules for Rsyslog
+5. Configure the rsyslog client system
+6. View Client’s log files
 
 ### 1. Ensure that the server is installed
 
@@ -149,8 +149,8 @@ $template remote-incoming-logs,"/var/log/%HOSTNAME%/%PROGRAMNAME%.log"
 
 The log files will use the following naming convention:
 
-  * **/%HOSTNAME%/**&nbsp;– This is the hostname of the client system.
-  * **/%PROGRAMNAME%/**&nbsp;– This identifies the client program that created the log file.
+- **/%HOSTNAME%/**&nbsp;– This is the hostname of the client system.
+- **/%PROGRAMNAME%/**&nbsp;– This identifies the client program that created the log file.
 
 To apply the changes, restart the rsyslog daemon.
 

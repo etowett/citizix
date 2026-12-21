@@ -13,31 +13,31 @@ tags:
   - django
   - docker
   - docker-compose
-
 ---
+
 Django is a free and open-source, Python-based web framework that follows the model–template–views architectural pattern. Django advertises itself as “the web framework for perfectionists with deadlines” and “Django makes it easier to build better Web apps more quickly and with less code”. Django is known for the speed at which you can develop apps without compromising on robustness.
 
-Docker is an open platform that performs Operating System level virtualization also known as containerization. It makes it possible to build, ship, and run distributed applications in controlled environments with defined rules. 
+Docker is an open platform that performs Operating System level virtualization also known as containerization. It makes it possible to build, ship, and run distributed applications in controlled environments with defined rules.
 
-Docker Compose is a tool for defining and running multi-container Docker applications. With Compose, you use a YAML file to configure your application’s services. Then, with a single command, you create and start all the services from your configuration. 
+Docker Compose is a tool for defining and running multi-container Docker applications. With Compose, you use a YAML file to configure your application’s services. Then, with a single command, you create and start all the services from your configuration.
 
 ## **Docker basics** {#b35a}
 
-  * The Dockerfile: It’s a text file with a recipe to build an image of your app. Here you will add all the dependencies, from the OS and OS-level packages to Python packages, and also the application source code and anything else needed to run it.
-  * Image: The Dockerfile is used to build an image with everything needed packed inside. Images sizes can vary from a few megabytes to several gigabytes and it’s recommended to keep them small, adding only what is needed. Images can also start from other base images so you don’t need to start from zero.
-  * Registry: It’s a repository of docker images. DockerHub is a public registry where you can find [official images](https://docs.docker.com/docker-hub/official_images/) for most of the OSs and programming languages.
-  * Layers: Instructions from the Dockerfile are executed from top to bottom and each line adds a layer to the image. Layers are cached so they are reused in the next build if not modified. But the instructions order is important. If you modify a line in the dockerfile, that layer and all the layers bellow will be rebuild. So you should add the layers that you expect to change less frequently first and add the ones that can change more often later to optimize build times.
-  * Stages: With multistage builds, it is possible to build more than one artifact from a single Dockerfile. Also, the code and/or any generated artifacts of a stage can be reused in another stage reducing duplication and making docker files more maintainable.
-  * Container: It’s a running instance of an image. You can spin up several containers from a same image or from different images.
-  * Bind Mounts: They allow to mount part of the host filesystem in the container to share files. You can think of them as shared folders. They are useful during development, and in some use cases, but you should avoid them in production because they break the container isolation.
-  * Volumes: They are like virtual hard drives for the containers. They use some directory in the host filesystem to persist data, but the data can be only accessed from within docker containers.
+- The Dockerfile: It’s a text file with a recipe to build an image of your app. Here you will add all the dependencies, from the OS and OS-level packages to Python packages, and also the application source code and anything else needed to run it.
+- Image: The Dockerfile is used to build an image with everything needed packed inside. Images sizes can vary from a few megabytes to several gigabytes and it’s recommended to keep them small, adding only what is needed. Images can also start from other base images so you don’t need to start from zero.
+- Registry: It’s a repository of docker images. DockerHub is a public registry where you can find [official images](https://docs.docker.com/docker-hub/official_images/) for most of the OSs and programming languages.
+- Layers: Instructions from the Dockerfile are executed from top to bottom and each line adds a layer to the image. Layers are cached so they are reused in the next build if not modified. But the instructions order is important. If you modify a line in the dockerfile, that layer and all the layers bellow will be rebuild. So you should add the layers that you expect to change less frequently first and add the ones that can change more often later to optimize build times.
+- Stages: With multistage builds, it is possible to build more than one artifact from a single Dockerfile. Also, the code and/or any generated artifacts of a stage can be reused in another stage reducing duplication and making docker files more maintainable.
+- Container: It’s a running instance of an image. You can spin up several containers from a same image or from different images.
+- Bind Mounts: They allow to mount part of the host filesystem in the container to share files. You can think of them as shared folders. They are useful during development, and in some use cases, but you should avoid them in production because they break the container isolation.
+- Volumes: They are like virtual hard drives for the containers. They use some directory in the host filesystem to persist data, but the data can be only accessed from within docker containers.
 
 In this guide we will learn how to package a Django application as a docker image and run it with a linked postgress container.
 
 Related content:
 
-  * [How to Run PostgreSQL 18 with Docker and Docker Compose](/how-to-run-postgresql-with-docker-and-docker-compose/)
-  * [Getting started with Django – A Simple CRUD application](/getting-started-with-django-a-simple-crud-application/ "Getting started with Django – A Simple CRUD application")
+- [How to Run PostgreSQL 18 with Docker and Docker Compose](/how-to-run-postgresql-with-docker-and-docker-compose/)
+- [Getting started with Django – A Simple CRUD application](/getting-started-with-django-a-simple-crud-application/ "Getting started with Django – A Simple CRUD application")
 
 ## Prerequisites
 
@@ -137,7 +137,7 @@ The first directive in the&#xA0;**_Dockerfile,_**&#xA0;`FROM python:3.10-slim` t
 
 The next directive `ENV PYTHONUNBUFFERED 1`is an environment variable, which instructs Docker not to buffer the output from Python in the standard output buffer, but simply send it straight to the terminal.
 
-The directive that starts with `RUN` instructs Docker to execute what ever command that comes after as if you were executing it in a terminal on a server. The first RUN installs OS dependencies using apt while the second one instructs Docker to `RUN` the `pip` command to install the requirements listed in the `requirements.txt` 
+The directive that starts with `RUN` instructs Docker to execute what ever command that comes after as if you were executing it in a terminal on a server. The first RUN installs OS dependencies using apt while the second one instructs Docker to `RUN` the `pip` command to install the requirements listed in the `requirements.txt`
 
 The directive that starts with `WORKDIR` sets the working directory and all the directives that follow in the&#xA0;**_Dockerfile_**&#xA0;will be executed in that directory.
 
@@ -160,12 +160,12 @@ Once installed, confirm that it is working as expected by checking the version
 Docker Compose version v2.6.1
 ```
 
-If you have docker compose on your development machine, go ahead and create a&nbsp;***docker-compose.yml***&nbsp;file in your root directory, where the&nbsp;***Dockerfile***&nbsp;resides.
+If you have docker compose on your development machine, go ahead and create a&nbsp;_**docker-compose.yml**_&nbsp;file in your root directory, where the&nbsp;_**Dockerfile**_&nbsp;resides.
 
-Open the&nbsp;***docker-compose.yml***&nbsp;file and add the following lines;
+Open the&nbsp;_**docker-compose.yml**_&nbsp;file and add the following lines;
 
 ```yaml
-version: '3.9'
+version: "3.9"
 
 services:
   app:
@@ -213,7 +213,7 @@ networks:
   citizix_net:
 ```
 
-The first line in the&nbsp;***docker-compose.yml***&nbsp;file specifies which syntax version of Docker compose you want to use.
+The first line in the&nbsp;_**docker-compose.yml**_&nbsp;file specifies which syntax version of Docker compose you want to use.
 
 Next, we define a `service` called `app` and `db` . The `image` directive tells Docker compose to use the docker image given. That image needs to exist so we can build by running this command in the directory where the Dockerfile exist:
 
@@ -231,11 +231,11 @@ Finally, the `environment` directive defines the environment variables that will
 
 `db`: Contains the PostgreSQL database server.
 
-  * `image`: In this case, we set image to tell docker-compose to use a prebuilt [image from docker-hub](https://hub.docker.com/_/postgres) which includes PostgreSQL server version 14. Postgres maintains official images which are ready to use so there is no need to define a Dockerfile nor to do a manual build in this case.
-  * `restart`: The container will be automatically restarted whenever it is stopped (For example, if the container gets out of memory and exits)
-  * `ports`: We expose the database port to the host machine just in case we want to connect to the database later through some local psql client app. This is optional and we do it only for the development as it can be useful for inspecting the DB.
-  * `environment`: Here we pass environment variables (aka env vars) to the database container. As we don’t want to commit sensitive data such as database credentials in our repo, in addition we take the values from the host environment variables. We need to set those env vars locally before spinning up the containers as we will see later.
-  * `volumes`: This adds a persistent volume that is used to save the database data in the host filesystem.
+- `image`: In this case, we set image to tell docker-compose to use a prebuilt [image from docker-hub](https://hub.docker.com/_/postgres) which includes PostgreSQL server version 14. Postgres maintains official images which are ready to use so there is no need to define a Dockerfile nor to do a manual build in this case.
+- `restart`: The container will be automatically restarted whenever it is stopped (For example, if the container gets out of memory and exits)
+- `ports`: We expose the database port to the host machine just in case we want to connect to the database later through some local psql client app. This is optional and we do it only for the development as it can be useful for inspecting the DB.
+- `environment`: Here we pass environment variables (aka env vars) to the database container. As we don’t want to commit sensitive data such as database credentials in our repo, in addition we take the values from the host environment variables. We need to set those env vars locally before spinning up the containers as we will see later.
+- `volumes`: This adds a persistent volume that is used to save the database data in the host filesystem.
 
 ## Starting the Containers
 
@@ -292,9 +292,9 @@ In this guide we learnt how to dockerize a Django application. Docker and contai
 
 Other benefits of packaging software in containers are:
 
-  * Flexibility: Even the most complex applications can be containerized.
-  * Lightweight: Containers leverage and share the host kernel.
-  * Interchangeable: You can deploy updates and upgrades on-the-fly.
-  * Portability: You can build locally, deploy to the cloud, and run anywhere.
-  * Scalability: You can increase and automatically distribute container replicas.
-  * Stackable: You can stack services vertically and on-the-fly.
+- Flexibility: Even the most complex applications can be containerized.
+- Lightweight: Containers leverage and share the host kernel.
+- Interchangeable: You can deploy updates and upgrades on-the-fly.
+- Portability: You can build locally, deploy to the cloud, and run anywhere.
+- Scalability: You can increase and automatically distribute container replicas.
+- Stackable: You can stack services vertically and on-the-fly.

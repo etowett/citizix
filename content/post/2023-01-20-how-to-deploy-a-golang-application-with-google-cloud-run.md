@@ -16,6 +16,7 @@ tags:
   - gcp
   - kubernetes
 ---
+
 Google cloud run is a fully managed container execution environment. It is an environment specifically for request-driven workloads. It provides autoscaling, scaling down to zero, pretty fast deployments, automatic HTTPS support, global names and more. Google Cloud Run doesn't have language runtime restrictions as soon as the language runtime is supported on gVisor. It only requires the deployments to expose an HTTP server on a port.
 
 This guide assumes that you are familiar with cloud console and cloud shell environment.

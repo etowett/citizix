@@ -12,8 +12,8 @@ categories:
 tags:
   - sftp
   - vsftpd
-
 ---
+
 Vsftpd is a GPL licensed FTP server for UNIX systems, including Linux. It stands for Very Secure File Transfer Protocol Daemon. It is stable, secure and extremely fast.
 
 FTP stands for File Transfer Protocol. It has been a standard method for transferring files between computers for decades.
@@ -22,10 +22,10 @@ In this guide we will learn how to install an SFTP server in Rocky linux 9 using
 
 Related content:
 
-  * [How to set up an SFTP server on Alma/Rocky Linux Server 9](/how-to-set-up-an-sftp-server-on-alma-rocky-linux-server-9/)
-  * [How to install and set up sftp server in Ubuntu 20.04](/how-to-install-and-set-up-sftp-server-in-ubuntu-20-04/)
-  * [How to set up an SFTP server on OpenSUSE Leap 15.3 Server](/how-to-set-up-an-sftp-server-on-opensuse-leap-15-3-server/)
-  * [How to set up an SFTP server on Rocky Linux/CentOS 8 Server](/how-to-set-up-an-sftp-server-on-centos-8-rhel-8-server/)
+- [How to set up an SFTP server on Alma/Rocky Linux Server 9](/how-to-set-up-an-sftp-server-on-alma-rocky-linux-server-9/)
+- [How to install and set up sftp server in Ubuntu 20.04](/how-to-install-and-set-up-sftp-server-in-ubuntu-20-04/)
+- [How to set up an SFTP server on OpenSUSE Leap 15.3 Server](/how-to-set-up-an-sftp-server-on-opensuse-leap-15-3-server/)
+- [How to set up an SFTP server on Rocky Linux/CentOS 8 Server](/how-to-set-up-an-sftp-server-on-centos-8-rhel-8-server/)
 
 ### Ensure that the server is updated {#ensure-that-the-server-is-updated}
 

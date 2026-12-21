@@ -282,15 +282,15 @@ kubectl apply -f config-map.yaml
 
 **Scrape jobs in this config:**
 
-| Job                              | Description                                                                 |
-|----------------------------------|-----------------------------------------------------------------------------|
-| `node-exporter`                  | Endpoints named `node-exporter` (deploy Node Exporter DaemonSet for host).  |
-| `kubernetes-apiservers`          | API server metrics.                                                         |
-| `kubernetes-nodes`               | Kubelet metrics per node.                                                   |
-| `kubernetes-pods`                | Pods with annotation `prometheus.io/scrape=true` (and optional port/path).  |
-| `kube-state-metrics`             | kube-state-metrics in `kube-system` (deploy for deployment/pod/job).        |
-| `kubernetes-cadvisor`            | Container metrics (CPU, memory) per node.                                   |
-| `kubernetes-service-endpoints`   | Services with annotation `prometheus.io/scrape=true`.                       |
+| Job                            | Description                                                                |
+| ------------------------------ | -------------------------------------------------------------------------- |
+| `node-exporter`                | Endpoints named `node-exporter` (deploy Node Exporter DaemonSet for host). |
+| `kubernetes-apiservers`        | API server metrics.                                                        |
+| `kubernetes-nodes`             | Kubelet metrics per node.                                                  |
+| `kubernetes-pods`              | Pods with annotation `prometheus.io/scrape=true` (and optional port/path). |
+| `kube-state-metrics`           | kube-state-metrics in `kube-system` (deploy for deployment/pod/job).       |
+| `kubernetes-cadvisor`          | Container metrics (CPU, memory) per node.                                  |
+| `kubernetes-service-endpoints` | Services with annotation `prometheus.io/scrape=true`.                      |
 
 ## Create the Prometheus Deployment
 

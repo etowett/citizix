@@ -13,6 +13,7 @@ tags:
   - apache
   - ubuntu
 ---
+
 In this guide we are going to Install and set up Apache virtual host to serve PHP content on a Ubuntu 22.04 system.
 
 The Apache HTTP Server(Apache), is one of the most popular free and open-source cross-platform web server software, released under the terms of Apache License 2.0. Apache is popular as part of the LAMP setup, being the A in the Acronym. The apache server functionality can be extended with the many available modules.

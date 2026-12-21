@@ -13,6 +13,7 @@ categories:
 tags:
   - metabase
 ---
+
 Metabase is an open-source business intelligence tool. Metabase lets you ask questions about your data, and displays answers in formats that make sense, whether that's a bar chart or a detailed table. You can save your questions, and group questions into handsome dashboards.
 
 In this guide, we are going to learn how to run metabase using jar file. We will create a systemd service to manage it and proxy traffic with Nginx.

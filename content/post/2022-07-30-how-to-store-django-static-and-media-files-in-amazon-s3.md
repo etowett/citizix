@@ -13,8 +13,8 @@ tags:
   - django
   - python
   - s3
-
 ---
+
 Django is a free and open-source, Python-based web framework that follows the model–template–views architectural pattern. Django advertises itself as “the web framework for perfectionists with deadlines” and “Django makes it easier to build better Web apps more quickly and with less code”. Django is known for the speed at which you can develop apps without compromising on robustness.
 
 Amazon Simple Storage Service (Amazon S3) is an object storage service offering industry-leading scalability, data availability, security, and performance.
@@ -23,9 +23,9 @@ In this guide, we will learn how to use the Amazon S3 service to handle static a
 
 Related content:
 
-  * [Getting started with Django – A Simple CRUD application](/getting-started-with-django-a-simple-crud-application/)
-  * [How to run Django and Postgres in docker-compose](/how-to-run-django-and-postgres-in-docker-compose/)
-  * [How to upload files and Images with Python Django](/how-to-upload-files-and-images-with-python-django/ "How to upload files and Images with Python Django")
+- [Getting started with Django – A Simple CRUD application](/getting-started-with-django-a-simple-crud-application/)
+- [How to run Django and Postgres in docker-compose](/how-to-run-django-and-postgres-in-docker-compose/)
+- [How to upload files and Images with Python Django](/how-to-upload-files-and-images-with-python-django/ "How to upload files and Images with Python Django")
 
 ## Amazon S3 Bucket
 
@@ -67,17 +67,17 @@ Let us create a policy that will only allow access to our s3 bucker. Save this a
 
 ```json
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": "s3:*",
-            "Resource": [
-                "arn:aws:s3:::citizix-djuploads",
-                "arn:aws:s3:::citizix-djuploads/*"
-            ]
-        }
-    ]
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::citizix-djuploads",
+        "arn:aws:s3:::citizix-djuploads/*"
+      ]
+    }
+  ]
 }
 ```
 
@@ -168,7 +168,7 @@ cd djuploads
 python manage.py startapp uploads
 ```
 
-That will create a folder named `uploads` which will contain the django app files. 
+That will create a folder named `uploads` which will contain the django app files.
 
 Now add the app to installed apps in&#xA0;**djuploads/settings.py**:
 
@@ -213,16 +213,16 @@ python3 -m pip install psycopg2-binary
 Next update the settings file with Postgres connection properties:
 
 ```conf
-DATABASES = {  
-    'default': {  
-        'ENGINE': 'django.db.backends.postgresql',  
-        'NAME': 'djuploads',  
-        'USER':'djuploads',  
-        'PASSWORD':'Python@123',  
-        'HOST':'localhost',  
-        'PORT':'5432'  
-    }  
-}  
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'djuploads',
+        'USER':'djuploads',
+        'PASSWORD':'Python@123',
+        'HOST':'localhost',
+        'PORT':'5432'
+    }
+}
 ```
 
 ## Django Storages {#django-storages}
@@ -238,7 +238,7 @@ pip install boto3
 
 The&nbsp;**boto3**&nbsp;library is a public API client to access the Amazon Web Services (AWS) resources, such as the Amazon S3. It’s an official distribution maintained by Amazon.
 
-The&#xA0;**django-storages**&#xA0;is an open-source library to manage storage backends like Dropbox, OneDrive and Amazon S3. It’s very convenient, as it plugs in the built-in Django storage backend API. In other words, it will make you life easier, as it won’t drastically change how you interact with the static/media assets. We will only need to add a few configuration parameters and it will do all the hard work for us. 
+The&#xA0;**django-storages**&#xA0;is an open-source library to manage storage backends like Dropbox, OneDrive and Amazon S3. It’s very convenient, as it plugs in the built-in Django storage backend API. In other words, it will make you life easier, as it won’t drastically change how you interact with the static/media assets. We will only need to add a few configuration parameters and it will do all the hard work for us.
 
 Add `storages` to the `INSTALLED_APPS` in&nbsp;_settings.py_:
 
@@ -294,8 +294,8 @@ else:
 
 Take note of `USE_S3` and `STATICFILES_STORAGE`:
 
-  1. The `USE_S3` environment variable is used to turn the S3 storage on (value is `True`) and off (value is `False`). So, you could configure two Docker compose files: one for development with S3 off and the other for production with S3 on.
-  2. The `STATICFILES_STORAGE` setting configures Django to automatically add static files to the S3 bucket when the `collectstatic` command is run.
+1. The `USE_S3` environment variable is used to turn the S3 storage on (value is `True`) and off (value is `False`). So, you could configure two Docker compose files: one for development with S3 off and the other for production with S3 on.
+2. The `STATICFILES_STORAGE` setting configures Django to automatically add static files to the S3 bucket when the `collectstatic` command is run.
 
 Remember to add the appropriate environment variables.
 
@@ -370,9 +370,9 @@ Django’s form functionality can simplify and automate vast portions of this wo
 
 Django handles three distinct parts of the work involved in forms:
 
-  * preparing and restructuring data to make it ready for rendering
-  * creating HTML forms for the data
-  * receiving and processing submitted forms and data from the client
+- preparing and restructuring data to make it ready for rendering
+- creating HTML forms for the data
+- receiving and processing submitted forms and data from the client
 
 It is&nbsp;_possible_&nbsp;to write code that does all of this manually, but Django can take care of it all for you.
 
@@ -458,16 +458,16 @@ Add this to&nbsp;**uploads/templates/index.html**
 <!doctype html>
 <html lang="en">
   <head>
-    
-    
-    
-    
+
+
+
+
     <title>Citizix - Django file upload example</title>
 
     <link rel="canonical" href="https://citizix.com/">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
 
-    
+
 
     <style>
       .main-content {
@@ -594,7 +594,7 @@ In this guide we learnt how to work with django to Upload files to S3 using djan
 
 Checkout this related content:
 
-  * [How to Install Python 2 and Python 3 on Fedora 35](/how-to-install-python-2-and-python-3-on-fedora-35/)
+- [How to Install Python 2 and Python 3 on Fedora 35](/how-to-install-python-2-and-python-3-on-fedora-35/)
 
- [1]: https://django-storages.readthedocs.io/
- [2]: https://boto3.readthedocs.io/
+[1]: https://django-storages.readthedocs.io/
+[2]: https://boto3.readthedocs.io/

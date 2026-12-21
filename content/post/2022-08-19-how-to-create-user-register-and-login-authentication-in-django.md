@@ -13,6 +13,7 @@ tags:
   - django
   - python
 ---
+
 In this article, we will learn how to do user registration, login and log out on a site built with Django web framework.
 
 Django is a free and open-source, Python-based web framework that follows the model-template-views architectural pattern. Django advertises itself as "the web framework for perfectionists with deadlines" and "Django makes it easier to build better Web apps more quickly and with less code". Django is known for the speed at which you can develop apps without compromising on robustness.
@@ -102,24 +103,20 @@ In this guide we will be using a base template for uniform styling accross out s
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    
     <title>{% block title %}DJ Cart{% endblock %}</title>
   </head>
   <body>
     <header>
       <h1>DJCart</h1>
-      <a href="{% url 'core:home' %}">home</a> /
-      {% if user.is_authenticated %}
-        <a href="{% url 'accounts:logout' %}">logout</a>
+      <a href="{% url 'core:home' %}">home</a> / {% if user.is_authenticated %}
+      <a href="{% url 'accounts:logout' %}">logout</a>
       {% else %}
-        <a href="{% url 'accounts:login' %}">login</a> / <a href="{% url 'accounts:signup' %}">signup</a>
+      <a href="{% url 'accounts:login' %}">login</a> /
+      <a href="{% url 'accounts:signup' %}">signup</a>
       {% endif %}
-      <hr>
+      <hr />
     </header>
-    <main>
-      {% block content %}
-      {% endblock %}
-    </main>
+    <main>{% block content %} {% endblock %}</main>
   </body>
 </html>
 ```

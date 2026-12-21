@@ -47,10 +47,10 @@ rule_files: [/etc/prometheus/alerts.yml]
 scrape_configs:
   - job_name: node
     static_configs:
-      - targets: ['node:9100']
+      - targets: ["node:9100"]
   - job_name: cadvisor
     static_configs:
-      - targets: ['cadvisor:8080']
+      - targets: ["cadvisor:8080"]
 ```
 
 Create `alerts.yml`. Prometheus writes a sample called `up` for each target. A failed scrape sets it to zero. Requiring a minute of failures gives an exporter time to restart.
@@ -63,7 +63,7 @@ groups:
         expr: up{job=~"node|cadvisor"} == 0
         for: 1m
         annotations:
-          summary: 'Cannot scrape {{ $labels.instance }}'
+          summary: "Cannot scrape {{ $labels.instance }}"
 ```
 
 Save this as `datasource.yml`. Grafana reads the [data source provisioning file](https://grafana.com/docs/grafana/latest/administration/provisioning/) at startup. The URL uses the internal port even though we will publish a different port for the browser.

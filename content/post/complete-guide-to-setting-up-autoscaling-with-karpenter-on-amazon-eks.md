@@ -1,7 +1,19 @@
 ---
 title: "Set Up Autoscaling with Karpenter on Amazon EKS"
 description: "Karpenter on Amazon EKS: set up autoscaling with Terraform, IAM roles, EC2NodeClasses, and NodePools to provision nodes in under 60s and cut compute costs 40%."
-keywords: ["karpenter", "eks", "kubernetes", "terraform", "aws", "autoscaling", "cost-optimization", "spot-instances", "nodepool", "ec2nodeclass"]
+keywords:
+  [
+    "karpenter",
+    "eks",
+    "kubernetes",
+    "terraform",
+    "aws",
+    "autoscaling",
+    "cost-optimization",
+    "spot-instances",
+    "nodepool",
+    "ec2nodeclass",
+  ]
 url: /complete-guide-to-setting-up-autoscaling-with-karpenter-on-amazon-eks/
 type: post
 author: Eutychus Towett
@@ -9,19 +21,20 @@ date: 2026-01-23T09:39:53+03:00
 lastmod: 2026-07-27T17:13:30+00:00
 draft: false
 categories:
-- DevOps
-- Kubernetes
-- AWS
+  - DevOps
+  - Kubernetes
+  - AWS
 tags:
-- karpenter
-- eks
-- kubernetes
-- terraform
-- aws
-- autoscaling
-- cost-optimization
-- spot-instances
+  - karpenter
+  - eks
+  - kubernetes
+  - terraform
+  - aws
+  - autoscaling
+  - cost-optimization
+  - spot-instances
 ---
+
 ## Setting Up Autoscaling with Karpenter on Amazon EKS: A Complete Guide
 
 Kubernetes cluster autoscaling has evolved significantly over the years. If you're still using the traditional Cluster Autoscaler, you're likely experiencing slow scaling times (3-5 minutes) and the operational overhead of managing multiple node groups. Enter **Karpenter** - a flexible, high-performance Kubernetes cluster autoscaler that can provision right-sized compute resources in under 60 seconds.

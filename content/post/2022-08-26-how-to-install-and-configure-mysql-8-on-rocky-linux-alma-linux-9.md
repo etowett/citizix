@@ -11,8 +11,8 @@ categories:
 tags:
   - mysql
   - rocky-linux
-
 ---
+
 MySQL is an open-source relational database management system. Its one of the popular relational management system.
 
 Mysql is commonly installed as part of the popular LAMP or LEMP (Linux, Apache/Nginx, MySQL/MariaDB, PHP/Python/Perl) stack. It implements the relational model and Structured Query Language (SQL) to manage and query data.
@@ -21,11 +21,11 @@ In this guide we are going to install mysql 8 on Rocky Linux 9.
 
 #### Related Posts:
 
-  * [How to install and Configure Mysql Server 8 on Fedora 34/35](/how-to-install-and-configure-mysql-server-8-on-fedora-34-35/)
-  * [How to Install and Set Up mysql 8 on Ubuntu 22.04][1]
-  * [How to run Mysql 8 with Docker and Docker-Compose](/how-to-run-mysql-8-with-docker-and-docker-compose/)
-  * [Using Ansible to Install and Initialize Mysql 8 on Centos 8](/using-ansible-to-install-and-initialize-mysql-8-on-centos-8/)
-  * [Install and Configure MariaDB 10 on Rocky/AlmaLinux 9](/how-to-install-and-configure-mariadb-10-in-alma-linux-9/)
+- [How to install and Configure Mysql Server 8 on Fedora 34/35](/how-to-install-and-configure-mysql-server-8-on-fedora-34-35/)
+- [How to Install and Set Up mysql 8 on Ubuntu 22.04][1]
+- [How to run Mysql 8 with Docker and Docker-Compose](/how-to-run-mysql-8-with-docker-and-docker-compose/)
+- [Using Ansible to Install and Initialize Mysql 8 on Centos 8](/using-ansible-to-install-and-initialize-mysql-8-on-centos-8/)
+- [Install and Configure MariaDB 10 on Rocky/AlmaLinux 9](/how-to-install-and-configure-mariadb-10-in-alma-linux-9/)
 
 ### Step 1 – Ensure that the system is up to date
 
@@ -158,11 +158,11 @@ sudo mysql_secure_installation
 
 This will take you through a series of prompts asking if you want to make certain changes to your MySQL installation’s security options. These options include:
 
-  * setting up root user password
-  * enabling the VALIDATE PASSWORD COMPONENT that ensures strong passwords are used
-  * Removing anonymous users
-  * Disabling root to login remotely
-  * Removing test databases
+- setting up root user password
+- enabling the VALIDATE PASSWORD COMPONENT that ensures strong passwords are used
+- Removing anonymous users
+- Disabling root to login remotely
+- Removing test databases
 
 Here is a sample output from my server:
 
@@ -262,4 +262,4 @@ mysql>
 
 In this guide we managed to install and configure mysql 8 on a Rocky linux 9 server.
 
- [1]: /how-to-install-and-set-up-mysql-8-on-ubuntu-22-04/
+[1]: /how-to-install-and-set-up-mysql-8-on-ubuntu-22-04/

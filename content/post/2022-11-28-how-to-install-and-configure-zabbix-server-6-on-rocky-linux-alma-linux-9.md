@@ -38,6 +38,7 @@ tags:
   - monitoring
   - devops
 ---
+
 Zabbix is a powerful open-source monitoring solution for IT infrastructure—networks, servers, virtual machines, and cloud services. It collects metrics such as network utilization, CPU load, and disk usage, and gives administrators flexibility to monitor exactly what matters. The backend is written in C; the web frontend uses PHP. **Zabbix** can send **alerts** when metrics cross thresholds you define, and it supports both agent-based and agentless monitoring. Installing Zabbix agents on hosts gives you detailed metrics (CPU, network, disk) for more accurate monitoring.
 
 This guide walks you through installing and configuring **Zabbix Server 6** (6.2) on **Rocky Linux 9** and **Alma Linux 9**, using MariaDB, PHP 8.2, and Apache. The same steps apply to other RHEL 9–based systems such as Oracle Linux 9.
@@ -418,7 +419,7 @@ You will be taken to the Zabbix login page. Use the default credentials:
 - **Username:** `Admin`
 - **Password:** `zabbix`
 
-Click **Sign in** to open the dashboard. **Change the default password immediately** from *Administration → Users → Admin* for security.
+Click **Sign in** to open the dashboard. **Change the default password immediately** from _Administration → Users → Admin_ for security.
 
 ## Summary
 

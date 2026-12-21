@@ -14,8 +14,8 @@ tags:
   - alma-linux
   - redis
   - rocky-linux
-
 ---
+
 Redis is an in-memory data structure store, used as a distributed key-value database, cache, and message broker, with optional durability. Redis supports different data structures such as strings, lists, hashes, sets, sorted sets, HyperLogLogs, bitmaps, streams, and spatial indices.
 
 In this tutorial, we are going to learn how to install **Redis 7** on **Rocky Linux/AlmaLinux 9**, enable the service, and apply common configuration changes (authentication, persistence, and remote access).

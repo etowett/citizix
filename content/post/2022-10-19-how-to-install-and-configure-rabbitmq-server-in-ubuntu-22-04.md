@@ -11,6 +11,7 @@ categories:
 tags:
   - rabbitmq
 ---
+
 In this guide we will explore how to install the latest release of RabbitMQ in Ubuntu 22.04 Server or Workstation
 
 RabbitMQ is an open source message broker software that implements the Advanced Message Queuing Protocol (AMQP). RabbitMQ works by receiving messages from publishers (applications that publish them) and routes them to consumers (applications that process them).

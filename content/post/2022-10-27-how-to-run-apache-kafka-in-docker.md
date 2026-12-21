@@ -12,8 +12,8 @@ categories:
 tags:
   - docker
   - kafka
-
 ---
+
 Apache Kafka is a distributed event store and stream-processing platform. It is an open-source system developed by the Apache Software Foundation written in Java and Scala. The project aims to provide a unified, high-throughput, low-latency platform for handling real-time data feeds
 
 It is an open-source distributed event streaming platform used by thousands of companies for high-performance data pipelines, streaming analytics, data integration, and mission-critical applications.
@@ -40,18 +40,18 @@ Let us take a look at some high level definitions of some concepts in this guide
 
 Checkout these related guides:
 
-  * [How to install Apache Kafka on Rocky/Alma Linux 9](/how-to-install-apache-kafka-on-alma-linux-9/ "How to install Apache Kafka on Rocky/Alma Linux 9")
-  * [How to install Apache Kafka on Ubuntu 22.04](/how-to-install-apache-kafka-on-ubuntu-22-04/)
-  * [How to install and set up Kafdrop – Kafka Web UI](/how-to-install-and-set-up-kafdrop-kafka-web-ui/)
-  * [How to run Kafdrop the Kafka Web UI in Docker and Docker compose](/how-to-run-kafdrop-the-kafka-web-ui-in-docker-and-docker-compose/)
-  * [How to install Apache Kafka on Rocky Linux or AlmaLinux8](/how-to-install-apache-kafka-on-rocky-linux-or-almalinux8/)
+- [How to install Apache Kafka on Rocky/Alma Linux 9](/how-to-install-apache-kafka-on-alma-linux-9/ "How to install Apache Kafka on Rocky/Alma Linux 9")
+- [How to install Apache Kafka on Ubuntu 22.04](/how-to-install-apache-kafka-on-ubuntu-22-04/)
+- [How to install and set up Kafdrop – Kafka Web UI](/how-to-install-and-set-up-kafdrop-kafka-web-ui/)
+- [How to run Kafdrop the Kafka Web UI in Docker and Docker compose](/how-to-run-kafdrop-the-kafka-web-ui-in-docker-and-docker-compose/)
+- [How to install Apache Kafka on Rocky Linux or AlmaLinux8](/how-to-install-apache-kafka-on-rocky-linux-or-almalinux8/)
 
 ## Ensure docker is installed and up and running
 
 Before proceeding, please ensure that you have docker up and running in your system. Checkout these guides on how to install docker:
 
-  * [How to install and configure docker in Rocky Linux/Alma Linux 9](/how-to-install-and-configure-docker-in-alma-linux-9/ "How to install and configure docker in Rocky Linux/Alma Linux 9")
-  * [How to Install and Use Docker Engine on Ubuntu 26.04 LTS](/how-to-install-and-use-docker-on-ubuntu-26-04/)
+- [How to install and configure docker in Rocky Linux/Alma Linux 9](/how-to-install-and-configure-docker-in-alma-linux-9/ "How to install and configure docker in Rocky Linux/Alma Linux 9")
+- [How to Install and Use Docker Engine on Ubuntu 26.04 LTS](/how-to-install-and-use-docker-on-ubuntu-26-04/)
 
 Also install the latest copy of docker-compose for your OS from the releases page [here](https://github.com/docker/compose/releases "here") .
 
@@ -62,7 +62,7 @@ We need a kafka broker and zookeeper. These can be defined as a dependency in a 
 Create a docker-compose.yaml and add the following:
 
 ```yaml
-version: '3'
+version: "3"
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:latest
@@ -80,7 +80,7 @@ services:
       - zookeeper
     environment:
       KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper:2181'
+      KAFKA_ZOOKEEPER_CONNECT: "zookeeper:2181"
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka:29092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
@@ -177,7 +177,7 @@ and another one
 and the third
 ```
 
-To write more messages to the topic, you can leave the consumer command running then in a new terminal window, run the kafka-console-producer again. 
+To write more messages to the topic, you can leave the consumer command running then in a new terminal window, run the kafka-console-producer again.
 
 Enter some more messages and note how they are displayed almost instantaneously in the consumer terminal.
 
@@ -188,7 +188,7 @@ Press Ctrl-D to exit the producer, and Ctrl-C to stop the consumer.
 For more stable environments, we’ll need a resilient setup. We can define a multi node set up by creating more than one containers as shown in the following docker-compose.yaml file:
 
 ```yaml
-version: '3'
+version: "3"
 services:
   zookeeper-1:
     image: confluentinc/cp-zookeeper:latest
@@ -214,13 +214,13 @@ services:
       - zookeeper
     environment:
       KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper-1:2181,zookeeper-2:2181'
+      KAFKA_ZOOKEEPER_CONNECT: "zookeeper-1:2181,zookeeper-2:2181"
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka-1:29092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-    
+
   kafka-2:
     image: confluentinc/cp-kafka:latest
     ports:
@@ -229,7 +229,7 @@ services:
       - zookeeper
     environment:
       KAFKA_BROKER_ID: 2
-      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper-1:2181,zookeeper-2:2181'
+      KAFKA_ZOOKEEPER_CONNECT: "zookeeper-1:2181,zookeeper-2:2181"
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka-2:29092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
@@ -263,4 +263,4 @@ docker-compose rm
 
 In this guide, we used docker and docker compose to spin up a one node and multi node Kafka with zookeeper set up.
 
- [1]: https://developer.confluent.io/quickstart/kafka-docker/?build=operate#5-read-messages-from-the-topic
+[1]: https://developer.confluent.io/quickstart/kafka-docker/?build=operate#5-read-messages-from-the-topic

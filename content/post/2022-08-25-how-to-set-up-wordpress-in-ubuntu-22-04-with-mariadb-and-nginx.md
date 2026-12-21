@@ -12,8 +12,8 @@ categories:
 tags:
   - ubuntu
   - wordpress
-
 ---
+
 WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. WordPress is one of the most popular CMS available today.
 
 WordPress.com is a hosted software-as-a-service (SaaS) platform that lets you build a website using WordPress building blocks. It will cost you to host your website on the WordPress site.
@@ -22,19 +22,19 @@ The WordPress software is free and Open Source but to have it up and running you
 
 Related Content:
 
-  * [How to install and Configure Mariadb 10 in Ubuntu 22.04](/how-to-install-and-configure-mariadb-10-in-ubuntu-22-04/ "How to install and Configure Mariadb 10 in Ubuntu 22.04")
-  * [Host WordPress in Ubuntu 20.04, Mysql 8, Ubuntu 20.04, Nginx](/host-wordpress-in-ubuntu-20-04-mysql-8-ubuntu-20-04-nginx/ "Host WordPress in Ubuntu 20.04, Mysql 8, Ubuntu 20.04, Nginx")
-  * [How to Install and Setup Nginx, WordPress and Mysql 8 in Rocky Linux/Centos 8](/install-and-set-up-nginx-wordpress-and-mysql-8-in-centos-8/ "How to Install and Setup Nginx, WordPress and Mysql 8 in Rocky Linux/Centos 8")
-  * [Using DigitalOcean App Platform to host WordPress – Part 2](/using-digitalocean-app-platform-to-host-wordpress-part-2/)
-  * [Install Nginx and Configure Virtual Host in Ubuntu 20.04](/install-nginx-and-configure-virtual-host-in-ubuntu-20-04/)
+- [How to install and Configure Mariadb 10 in Ubuntu 22.04](/how-to-install-and-configure-mariadb-10-in-ubuntu-22-04/ "How to install and Configure Mariadb 10 in Ubuntu 22.04")
+- [Host WordPress in Ubuntu 20.04, Mysql 8, Ubuntu 20.04, Nginx](/host-wordpress-in-ubuntu-20-04-mysql-8-ubuntu-20-04-nginx/ "Host WordPress in Ubuntu 20.04, Mysql 8, Ubuntu 20.04, Nginx")
+- [How to Install and Setup Nginx, WordPress and Mysql 8 in Rocky Linux/Centos 8](/install-and-set-up-nginx-wordpress-and-mysql-8-in-centos-8/ "How to Install and Setup Nginx, WordPress and Mysql 8 in Rocky Linux/Centos 8")
+- [Using DigitalOcean App Platform to host WordPress – Part 2](/using-digitalocean-app-platform-to-host-wordpress-part-2/)
+- [Install Nginx and Configure Virtual Host in Ubuntu 20.04](/install-nginx-and-configure-virtual-host-in-ubuntu-20-04/)
 
 ## Prerequisites
 
 To follow along this guide, we need the following:
 
-  * An up to date Ubuntu 22.04 server with internet connection
-  * Root access in the server or a user with sudo access
-  * Knowledge of Linux terminal usage
+- An up to date Ubuntu 22.04 server with internet connection
+- Root access in the server or a user with sudo access
+- Knowledge of Linux terminal usage
 
 ## Step 1 – Ensure that the system is up to date
 

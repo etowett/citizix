@@ -15,6 +15,7 @@ tags:
   - kubernetes
   - external-secrets
 ---
+
 Learn how to sync **Kubernetes secrets** from **AWS Secrets Manager** using the **External Secrets Operator**—so you can keep credentials out of Git and manage them centrally across dev, stage, and production.
 
 In most enterprise systems, release cycles use separate environments (dev, stage, live), each with its own configuration. An application might need three different sets of database credentials—one per environment—so developers work against a dedicated database without touching production. Managing these credentials securely is where **Kubernetes External Secrets** and **AWS Secrets Manager** fit in.
