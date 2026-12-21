@@ -51,7 +51,7 @@ jobs:
             --no-progress
             --include-fragments=anchor-only
             --index-files index.html
-            --remap "^https?://(www[.])?citizix[.]com/(.*) file://${{ github.workspace }}/public/$2"
+            --remap '^https?://(www[.])?citizix[.]com/(.*) file://${{ github.workspace }}/public/$2'
             --exclude "(?i)^https?://"
             --root-dir public
             public/**/*.html
