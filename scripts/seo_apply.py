@@ -25,6 +25,8 @@ Usage:
     uv run --project scripts scripts/seo_apply.py --map seo-descriptions.json --apply    # write
 """
 import argparse
+from pathlib import Path
+import tempfile
 import difflib
 import json
 import os
@@ -126,8 +128,22 @@ def set_description(text, new_desc):
     return "\n".join(lines)
 
 
+def validate_paths(pairs):
+    root = Path("content/post").resolve()
+    seen = set()
+    for name, description in pairs:
+        if not isinstance(name, str) or not isinstance(description, str) or not description.strip():
+            raise ValueError("expected a filename and nonempty description")
+        path = Path(name)
+        resolved = path.resolve()
+        if (path.is_symlink() or resolved.parent != root or resolved.suffix != ".md"
+                or not resolved.is_file() or resolved in seen):
+            raise ValueError(f"invalid or duplicate post: {name}")
+        seen.add(resolved)
+
+
 def load_map(path):
-    data = json.load(open(path, encoding="utf-8"))
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data, dict):
         return list(data.items())
     pairs = []
@@ -150,7 +166,12 @@ def main(argv=None):
     ap.add_argument("--loose", action="store_true", help="apply even if outside MIN-MAX")
     args = ap.parse_args(argv)
 
-    pairs = load_map(args.map)
+    try:
+        pairs = load_map(args.map)
+        validate_paths(pairs)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        ap.error(str(exc))
+    pending = []
     applied = skipped_same = out_of_band = missing = 0
 
     for path, desc in pairs:
@@ -165,9 +186,10 @@ def main(argv=None):
             out_of_band += 1
             continue
 
-        original = open(path, encoding="utf-8").read()
+        original = Path(path).read_text(encoding="utf-8")
         fm, _ = split_front_matter(original)
         if fm is None:
+            missing += 1
             print("!! no front matter: %s" % path, file=sys.stderr)
             continue
         if get_field(fm, "description") == desc:
@@ -189,12 +211,26 @@ def main(argv=None):
         sys.stdout.writelines(diff)
         print()
 
-        if args.apply:
-            os.makedirs(args.backup_dir, exist_ok=True)
-            shutil.copy2(path, os.path.join(args.backup_dir, os.path.basename(path) + ".bak"))
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(updated)
+        pending.append((path, updated))
         applied += 1
+
+    if args.apply and pending:
+        if missing or out_of_band:
+            ap.error("invalid entries, no files written")
+        os.makedirs(args.backup_dir, exist_ok=True)
+        backup = Path(tempfile.mkdtemp(dir=args.backup_dir, prefix="seo-"))
+        for path, _ in pending:
+            shutil.copy2(path, backup / Path(path).name)
+        print(f"Originals saved in {backup}")
+        for path, updated in pending:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8",
+                                             dir=Path(path).parent, delete=False) as fh:
+                fh.write(updated)
+            try:
+                shutil.copymode(path, fh.name)
+                os.replace(fh.name, path)
+            finally:
+                Path(fh.name).unlink(missing_ok=True)
 
     mode = "APPLIED" if args.apply else "DRY-RUN (no files written; pass --apply to write)"
     print("=" * 78)

@@ -50,7 +50,7 @@ fi
 
 # The markers. A pattern rather than a literal list, so this file can describe what
 # it blocks without tripping over itself.
-markers='[Cc]o-[Aa]uthored-[Bb]y:.*([Cc]laude|[Aa]nthropic|noreply@anthropic)|Claude-Session:|[Gg]enerated with .*[Cc]laude|🤖|claude\.ai/code'
+markers='[Cc]o-[Aa]uthored-[Bb]y:.*([Cc]laude|[Aa]nthropic|[Cc]odex|ChatGPT|Copilot)|Claude-Session:|[Gg]enerated with .*([Cc]laude|[Cc]odex|ChatGPT|Copilot)|🤖|claude\.ai/code'
 
 # Split the RAW command into segments on separators that are OUTSIDE quotes, so a
 # `;` or `|` inside a commit message never splits it. Segments are emitted \x01-

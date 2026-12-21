@@ -1,6 +1,6 @@
 # Citizix
 
-Content for personal blog at [citizix.com](https://citizix.com)]
+Content for personal blog at [citizix.com](https://citizix.com)
 
 Slogan: Automate. Innovate. Optimize.
 
@@ -46,88 +46,20 @@ git commit -m "chore: add hugo-theme-stack as submodule"
 git submodule update --init --recursive
 ```
 
-## Testing
+## Local development
 
-**Validate content sanity (same as CI)** — run before pushing to avoid CI failing on future/expired pages:
-
-```sh
-make content-sanity
-```
-
-If it fails, CI rejects future-dated or expired content. To see which pages to fix:
+Install Hugo extended 0.172.4, Dart Sass, uv and lychee. From the repository root run
 
 ```sh
-hugo list future
-
-hugo list expired
+git submodule update --init --recursive
+make doctor
+make hooks
+make serve
 ```
 
-Then either update the front matter (`date` or `expirydate`) in those files, or remove the content. Re-run `make content-sanity` until it passes.
-
-To test prod build
-
-Build
-
-```sh
-hugo
-```
-
-Run
-
-```sh
-python -m http.server -d ./public
-```
-
-## Getting Last modified date
-
-For the `lastmod` date in meta
-
-```sh
-date -u +"%Y-%m-%dT%H:%M:%S%z"
-```
-
-## Working with the blog
-
-Create new post, example
-
-```sh
-hugo new post/how-to-setup-deepseek-locally-on-ubuntu-22.04-server-with-ollama.md
-```
-
-Add these to the header metadata - frontmatter
-
-```toml
----
-title: "SEO friendly title, good enough"
-description: "description for SEO friendly title, good enough"
-keywords: ["ai", "ubuntu", "deepseek", "ollama", "open-webui"]
-url: /how-to-site-url-friendly/
-type: post
-author: Eutychus Towett
-date: 2025-02-18T10:40:23+03:00
-categories:
-  - Linux
-  - AI
-tags:
-  - ai
-  - ubuntu
-  - deepseek
-  - ollama
-  - open-webui
----
-```
-
-If modified
-
-```toml
-lastmod: 2025-01-27T07:50:58+00:00
-```
-
-Gen with
-
-```sh
-date -u +"%Y-%m-%dT%H:%M:%S%z"
-```
+Preview drafts at http://localhost:1313. Run `make check` before pushing.
+See [AGENTS.md](AGENTS.md) for current front matter, [the handbook](docs/README.md)
+for operations and [shared skills](.agents/skills/) for article workflows.
 
 ## SEO
 
@@ -145,7 +77,7 @@ The image is generated from `scripts/generate_og_image.py`. Pillow is provided
 by the uv project, so no manual venv is needed:
 
 ```sh
-uv run scripts/generate_og_image.py
+uv run --project scripts scripts/generate_og_image.py
 # or: make og-image
 ```
 
@@ -156,37 +88,3 @@ Edit the script to tweak the wordmark, slogan, colours, or layout, then re-run.
 Cloudflare (Workers/Pages) builds and serves the site from this repo; every push to `main` deploys. Build command `./build.sh`, output directory `public`. Path redirects go in `static/_redirects` (Cloudflare syntax); the `www` -> apex redirect is configured in the Cloudflare dashboard. When bumping Hugo, update `.github/workflows/*.yml` and the `HUGO_VERSION` build variable on Cloudflare.
 
 The theme stylesheet needs Dart Sass: `brew install sass/sass/sass`.
-
-## AI Prompt
-
-I would like to create a blog on how to To export Amazon EKS logs to CloudWatch using Fluent Bit. After successfully setting up @k8s/releases/aws-fluent-bit/ for exporting logs to cloudwatch, I would like to set
-up a blog article for my blog at citizix.com based on hugo static site generator.
-Please analyze the set up here @k8s/releases/aws-fluent-bit/ and from it create a detailed and comprehensive blog.
-Make it comprehensive and detailed and explain everything from ground up from details about what it is, what we need, how we set up with code snippets well explained for everything.
-
-Use this as an example for frontmatter for the header metadata and make it well optimized for SEO, but please update to fit our blog
-
-```
----
-title: "How to To export Amazon EKS logs to CloudWatch using Fluent Bit "
-description: "Step-by-step guide on To export Amazon EKS logs to CloudWatch using Fluent Bit"
-keywords: ["ai", "ubuntu", "deepseek", "ollama", "open-webui"]
-url: /how-to-setup-deepseek-locally-on-ubuntu-22.04-server-with-ollama/
-type: post
-author: Eutychus Towett
-date: 2025-02-18T10:40:23+03:00
-categories:
-  - EKS
-  - AI
-tags:
-  - ai
-  - ubuntu
-  - deepseek
-  - ollama
-  - open-webui
----
-```
-
-## Simple for existing
-
-Please help improve and seo optimize this blog article. Make it thorough.

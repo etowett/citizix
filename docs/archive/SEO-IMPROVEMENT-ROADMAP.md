@@ -1,3 +1,5 @@
+> Historical record only. Follow [current instructions](../../AGENTS.md).
+
 # Citizix Blog - SEO Improvement Roadmap
 
 **Last Updated:** January 29, 2026

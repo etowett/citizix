@@ -11,8 +11,10 @@ Google does not use IndexNow; it reads the sitemap. See docs/analytics.md.
 
 import datetime as dt
 import json
+import itertools
 import os
-import re
+import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 import sys
 import urllib.error
 import urllib.request
@@ -22,18 +24,37 @@ HOST = "citizix.com"
 SITEMAP = "public/sitemap.xml"
 
 
+def sitemap_urls(path, cutoff):
+    root = ET.parse(path).getroot()
+    if root.tag.split("}")[-1] != "urlset":
+        raise ValueError("expected a URL sitemap")
+    for entry in root.findall("{*}url"):
+        url = entry.findtext("{*}loc", "").strip()
+        parts = urlsplit(url)
+        if parts.scheme != "https" or parts.netloc != HOST:
+            raise ValueError(f"unexpected sitemap URL: {url}")
+        stamp = entry.findtext("{*}lastmod")
+        if cutoff is None or (stamp and dt.datetime.fromisoformat(stamp) >= cutoff):
+            yield url
+
+
 def main():
     days = int(os.environ.get("DAYS") or 7)
-    entries = re.findall(r"<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?", open(SITEMAP).read())
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
-    if os.environ.get("ALL") == "1":
-        urls = [u for u, _ in entries]
-    else:
-        urls = [u for u, lm in entries if lm and dt.datetime.fromisoformat(lm) >= cutoff]
+    urls = list(sitemap_urls(SITEMAP, None if os.environ.get("ALL") == "1" else cutoff))
     if not urls:
         print(f"No sitemap URLs changed in the last {days} days; nothing to submit.")
         return
-    body = {"host": HOST, "key": KEY, "keyLocation": f"https://{HOST}/{KEY}.txt", "urlList": urls[:10000]}
+    if os.environ.get("DRY_RUN") == "1":
+        print(f"Would submit {len(urls)} URLs")
+        print(*urls, sep="\n")
+        return
+    for batch in itertools.batched(urls, 10000):
+        submit(batch)
+
+
+def submit(urls):
+    body = {"host": HOST, "key": KEY, "keyLocation": f"https://{HOST}/{KEY}.txt", "urlList": urls}
     req = urllib.request.Request("https://api.indexnow.org/IndexNow", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json; charset=utf-8"})
     try:

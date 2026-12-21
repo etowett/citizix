@@ -22,6 +22,11 @@ matter, ready for publishing, and validated.
 
 Follow these steps in order.
 
+Search existing articles for overlapping intent before creating a file. Check
+filenames, URLs and aliases for collisions. Never overwrite an existing article.
+Keep requested drafts unpublished. Set `draft: false` only for a finished article
+intended for publication. Verify version-sensitive instructions against upstream sources.
+
 ## 1. Obtain the input content
 
 - If the user passed a file path as an argument (e.g. `/create-blog ./draft.md`,
@@ -46,7 +51,7 @@ Read the input fully, then derive:
 
 Do **not** invent new categories or tags when an existing one fits.
 
-- Pick the closest category; the table in `AGENTS.md` §6 is the only valid list (e.g. `CICD`, not `CI/CD`).
+- Pick the closest category; the list in `scripts/categories.txt` is the only valid list (e.g. `CICD`, not `CI/CD`).
 - To discover existing **tags** already in use, grep the front matter of
   existing posts, for example:
 
@@ -105,7 +110,7 @@ categories:
   - <existing category>
 tags:
   - <existing tag>
-draft: false
+draft: true
 ---
 ```
 
@@ -124,7 +129,7 @@ Enforce all of the following when writing the post body:
 
 - **Strong intro paragraph** that states what the reader will learn and
   includes the primary keyword early (ideally in the first sentence or two).
-- **Heading hierarchy**: use only `##` (H2) and `###` (H3). The H1 comes from
+- **Heading hierarchy**: use H2 through H4 without skipping levels. The H1 comes from
   the title — never add an H1 in the body. The theme TOC uses heading levels
   2–4.
 - **Code blocks must specify a language** for syntax highlighting — use
@@ -133,26 +138,17 @@ Enforce all of the following when writing the post body:
   is installation guides, how-tos, and complete walkthroughs. Number the steps
   or use clear H2 sections.
 - **Related Content / internal links**: add a section linking to related
-  existing posts where relevant. Use full `https://citizix.com/<slug>/` URLs or
-  relative `/<slug>/` links discovered in step 3.
+  existing posts where relevant. Prefer root-relative `/<slug>/` links discovered in step 3.
 - **Conclusion**: a short closing section summarizing what was accomplished.
 - **Fidelity**: preserve the user's technical substance. Do not fabricate
   commands, flags, or output — keep examples faithful to the source content.
 
 ## 7. Validate
 
-After writing the file, validate the content:
-
-```bash
-make content-sanity
-```
-
-(equivalently `uv run --project scripts scripts/content_sanity.py`). This is the same check CI
-runs — it fails on future-dated or expired pages. Report the results. If it
-fails, fix the issue (most often a future `date`) and re-run.
-
-Every push to `main` deploys to production (Cloudflare). Do **not** commit or
-push unless the user explicitly asks.
+Run `make content-sanity` and `make content-lint-changed`. Run `make check` for
+publication-ready articles. Drafts are excluded from the production build, so
+preview them with `make serve` and verify link targets separately. Report
+untested commands and unresolved issues. Do not commit, push or deploy without a request.
 
 ## 8. Final output
 

@@ -266,12 +266,14 @@ def score_post(path, today):
         "raw": score,
         "age": age,
         "title": title,
+        "draft": (get_field(fm, "draft") or "").lower() == "true",
         "reasons": reasons,
     }
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Triage Hugo posts that need a refresh.")
+    ap.add_argument("--include-drafts", action="store_true")
     ap.add_argument("--dir", default="content/post", help="directory of .md posts")
     ap.add_argument("--top", type=int, default=40, help="show top N (0 = all)")
     ap.add_argument("--min-score", type=int, default=0, help="only show score >= this")
@@ -291,6 +293,8 @@ def main(argv=None):
         return 1
 
     records = [score_post(p, today) for p in files]
+    if not args.include_drafts:
+        records = [r for r in records if not r["draft"]]
     # rank by raw score, then oldest first (age None sorts last)
     records.sort(key=lambda r: (-r["raw"], -(r["age"] or 0), r["file"]))
     records = [r for r in records if r["raw"] >= args.min_score]

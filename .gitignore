@@ -18,3 +18,5 @@ seo-backups/
 seo-descriptions.json
 seo-targets.txt
 seo-targets-missing.txt
+
+.decruft-backup/

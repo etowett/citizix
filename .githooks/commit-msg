@@ -11,7 +11,7 @@
 # Strips, rather than rejects: by the time git runs this hook there is no agent
 # left to correct, and a rejected commit just loses the message. The agent-facing
 # block lives in .claude/hooks/guard-attribution.sh, which runs first.
-set -uo pipefail
+set -euo pipefail
 
 msg_file="$1"
 [ -r "$msg_file" ] || exit 0
@@ -20,9 +20,9 @@ before=$(wc -c <"$msg_file")
 
 # Drop the trailer lines, then collapse the blank lines they leave behind at EOF.
 perl -i -ne '
-  next if /^\s*Co-[Aa]uthored-[Bb]y:.*(Claude|Anthropic|noreply\@anthropic)/i;
+  next if /^\s*Co-[Aa]uthored-[Bb]y:\s*(Claude( Code)?|Anthropic|Codex|ChatGPT|Copilot)\s*(<|$)/i;
   next if /^\s*Claude-Session:/i;
-  next if /^\s*(\x{1F916}\s*)?Generated with .*Claude/i;
+  next if /^\s*(\xF0\x9F\xA4\x96\s*)?Generated with .*(Claude|Codex|ChatGPT|Copilot)/i;
   next if m{^\s*https?://claude\.ai/code};
   print;
 ' "$msg_file"

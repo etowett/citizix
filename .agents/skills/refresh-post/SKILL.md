@@ -55,6 +55,10 @@ A refreshed post should satisfy all of these:
 - [ ] `lastmod` set to now; original `date` untouched.
 - [ ] `make content-sanity` passes.
 
+For audit-only requests use review-post and make no edits. Scope technical or
+SEO-only requests accordingly. Skip lastmod changes for cosmetic edits and
+no-op refreshes. Preserve the publication state, original date and URL.
+
 ## 1. Select the target post
 
 - If the user passed a **path, filename, slug, or URL**, resolve it to a file
@@ -144,7 +148,7 @@ gather first, then apply in step 4.
 - `url:` is a clean kebab-case slug — **do not change an existing published
   `url`** (it would break inbound links); only add one if missing.
 - `categories` / `tags` reuse the **existing taxonomy** — don't invent new
-  categories. Valid categories: the table in `AGENTS.md` §6 is the only valid list (e.g. `CICD`, not `CI/CD`).
+  categories. Valid categories: the list in `scripts/categories.txt` is the only valid list (e.g. `CICD`, not `CI/CD`).
   Discover existing tags:
 
   ```bash
@@ -202,7 +206,7 @@ If, after verifying (step 3a), you still cannot confirm current best practice:
 
 ## 6. Record the update
 
-Set `lastmod` to the timestamp from step 2 (add the field right after `date:` if
+For substantive edits, set `lastmod` to the timestamp from step 2 (add the field right after `date:` if
 it is missing); **leave `date:` unchanged**. Add any missing canonical fields.
 Reference template (only fill what's missing — don't reorder existing fields
 unnecessarily):
@@ -220,7 +224,7 @@ categories:
   - <existing category>
 tags:
   - <existing tag>
-draft: false
+draft: false   # preserve existing value
 ---
 ```
 
@@ -228,15 +232,10 @@ draft: false
 
 ## 7. Validate
 
-Run the same check CI runs; it fails on future-dated or expired pages:
-
-```bash
-make content-sanity
-```
-
-If you made broad structural edits, optionally confirm the site still builds
-with `make hugo` (or preview via `make serve` → http://localhost:1313). Fix any
-issue and re-run. Report the result.
+Run `make content-sanity` and `make content-lint-changed`. Run `make check` for
+publication-ready articles. Drafts are excluded from the production build, so
+preview them with `make serve` and verify link targets separately. Report
+untested commands and unresolved issues. Do not commit, push or deploy without a request.
 
 ## 8. Report to the user
 

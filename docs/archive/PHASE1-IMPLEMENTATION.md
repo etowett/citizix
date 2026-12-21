@@ -1,3 +1,5 @@
+> Historical record only. Follow [current instructions](../../AGENTS.md).
+
 # Phase 1 Implementation Summary
 
 **Implementation Date:** January 29, 2026
