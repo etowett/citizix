@@ -88,3 +88,18 @@ class ToolTests(unittest.TestCase):
             path.write_text(path.read_text().replace("citizix.com", "example.org"))
             with self.assertRaises(ValueError):
                 list(indexnow.sitemap_urls(path, None))
+
+    def test_archive_redirects(self):
+        import check_archive_redirects
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "_redirects").write_text("/tags/test/page/6/ /tags/test/ 301\n")
+            archive = root / "tags/test"
+            archive.mkdir(parents=True)
+            self.assertEqual(len(list(check_archive_redirects.check(root))), 1)
+            (archive / "index.html").touch()
+            self.assertEqual(list(check_archive_redirects.check(root)), [])
+            page = archive / "page/6"
+            page.mkdir(parents=True)
+            (page / "index.html").touch()
+            self.assertIn("masking", next(check_archive_redirects.check(root)))

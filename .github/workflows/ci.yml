@@ -43,6 +43,9 @@ jobs:
       - name: Content sanity (drafts/future/expired)
         run: make content-sanity
 
+      - name: Check archive redirects against the production build
+        run: uv run --locked --project scripts scripts/check_archive_redirects.py
+
       - name: Link check (internal links and #fragments in public/)
         uses: lycheeverse/lychee-action@v2
         with:

@@ -5,7 +5,7 @@ keywords: ["lxc", "containers", "ubuntu 20.04", "linux containers", "lxc-webpane
 author: Eutychus Towett
 type: post
 date: 2021-08-24T16:36:19+00:00
-lastmod: 2025-01-30
+lastmod: 2025-01-30T00:00:00+00:00
 url: /install-and-use-lxc-to-manage-containers-in-ubuntu-20-04/
 categories:
   - Containers

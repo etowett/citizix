@@ -1,5 +1,5 @@
 ---
-title: How to install Webmin in Debian 11
+title: "How to Install Webmin on Debian 11 Using the APT Repository"
 description: "Install Webmin on Debian 11 by adding the official APT repository and GPG key, then start the service, open port 10000 in ufw and log in over HTTPS securely."
 author: Eutychus Towett
 type: post
@@ -9,7 +9,9 @@ url: /how-to-install-webmin-in-debian-11/
 categories:
   - Monitoring
   - Open Source
-
+tags:
+  - webmin
+  - debian
 ---
 In this guide we will install and set up Webmin on an Debian 11 server.
 

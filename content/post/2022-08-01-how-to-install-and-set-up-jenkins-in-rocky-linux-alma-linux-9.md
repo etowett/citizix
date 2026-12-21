@@ -1,5 +1,5 @@
 ---
-title: "Install and Set Up Jenkins on Rocky/AlmaLinux 9"
+title: "How to Install Jenkins on Rocky Linux 9 and AlmaLinux 9"
 description: "Install Jenkins on Rocky Linux and Alma Linux 9: update packages, install Java, add the Jenkins repo, then start, enable, and unlock Jenkins to run a first job."
 author: Eutychus Towett
 type: post
@@ -10,7 +10,10 @@ amazonS3_cache:
   - 'a:6:{s:116:"//i0.wp.com/citizix.fra1.digitaloceanspaces.com/wp-media/uploads/2021/11/23194740/Citizix-Jenkins-install-unlock.png";a:1:{s:9:"timestamp";i:1659385531;}s:125:"//i0.wp.com/citizix.fra1.digitaloceanspaces.com/wp-media/uploads/2021/11/23194740/Citizix-Jenkins-install-unlock-1024x469.png";a:1:{s:9:"timestamp";i:1659385531;}s:111:"//i0.wp.com/citizix.fra1.digitaloceanspaces.com/wp-media/uploads/2021/11/23195018/Citizix-Cuztomize-jenkins.png";a:1:{s:9:"timestamp";i:1659385531;}s:120:"//i0.wp.com/citizix.fra1.digitaloceanspaces.com/wp-media/uploads/2021/11/23195018/Citizix-Cuztomize-jenkins-1024x493.png";a:1:{s:9:"timestamp";i:1659385531;}s:125:"//i0.wp.com/citizix.fra1.digitaloceanspaces.com/wp-media/uploads/2021/08/24033244/Citizix-Jenkins-Create-First-Admin-User.png";a:1:{s:9:"timestamp";i:1659385531;}s:134:"//i0.wp.com/citizix.fra1.digitaloceanspaces.com/wp-media/uploads/2021/08/24033244/Citizix-Jenkins-Create-First-Admin-User-1024x664.png";a:1:{s:9:"timestamp";i:1659385531;}}'
 categories:
   - Linux
-
+tags:
+  - jenkins
+  - rocky-linux
+  - alma-linux
 ---
 In this Guide we are going to learn how to install and configure Jenkins in Rocky Linux 9. This will also work for other RHEL 9 derivatives like Alma Linux.
 

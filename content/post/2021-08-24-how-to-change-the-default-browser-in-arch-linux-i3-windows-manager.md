@@ -6,7 +6,7 @@ keywords:
 author: Eutychus Towett
 type: post
 date: 2021-08-24T15:24:10+00:00
-lastmod: 2025-01-30
+lastmod: 2025-01-30T00:00:00+00:00
 url: /how-to-change-the-default-browser-in-arch-linux-i3-windows-manager/
 categories:
   - Linux
