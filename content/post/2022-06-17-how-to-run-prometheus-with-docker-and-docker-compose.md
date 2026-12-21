@@ -14,7 +14,7 @@ keywords:
 author: Eutychus Towett
 type: post
 date: 2022-06-17T15:50:02+00:00
-lastmod: 2026-07-28T09:46:24+00:00
+lastmod: 2026-12-21T17:09:44+00:00
 url: /how-to-run-prometheus-with-docker-and-docker-compose/
 categories:
   - Containers
@@ -328,6 +328,8 @@ You now have Prometheus running with Docker or Docker Compose:
 From here you can add more scrape jobs (Node Exporter, application exporters), configure [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/), or connect [Grafana](https://grafana.com/) to Prometheus for dashboards. For installing and configuring Prometheus on a bare Linux server, see [How to Install and Configure Prometheus on a Linux Server](/how-to-install-and-configure-prometheus-on-a-linux-server/); for Kubernetes, see [Production-Ready Prometheus on Kubernetes](/production-ready-prometheus-on-kubernetes-complete-guide/).
 
 ## Related Posts
+
+- [Monitor Docker with Prometheus and Grafana on Linux](/prometheus-grafana-docker-compose-monitoring/)
 
 - [Monitor Linux Server With Prometheus and Grafana](/monitor-linux-server-with-prometheus-and-grafana/) – Node Exporter, Prometheus, and Grafana on a Linux host
 - [How to Install and Configure Prometheus on a Linux Server](/how-to-install-and-configure-prometheus-on-a-linux-server/) – Host-based Prometheus installation

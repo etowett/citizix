@@ -4,7 +4,7 @@ description: "Run Grafana OSS in Docker and Docker Compose: use the grafana/graf
 author: Eutychus Towett
 type: post
 date: 2022-12-06T07:30:22+00:00
-lastmod: 2026-11-02T11:23:41+00:00
+lastmod: 2026-12-21T17:09:44+00:00
 url: /how-to-run-grafana-oss-in-docker-and-docker-compose/
 categories:
   - Containers
@@ -152,5 +152,7 @@ Since we mounted the port to localhost:3000, head over to that url in your brows
 Login with your admin user (default `admin`/`admin`). You will be prompted to change your password the first time you login.
 
 ## Conclusion
+
+To put this instance to work, see [how to monitor Docker with Prometheus and Grafana](/prometheus-grafana-docker-compose-monitoring/). The guide provisions a data source and shows how to match CPU spikes to a container ID.
 
 In this guide we managed to run Grafana using Docker and Docker Compose. You can now add data sources and create graphs.
