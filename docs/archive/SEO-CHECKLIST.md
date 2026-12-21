@@ -1,3 +1,5 @@
+> Historical record only. Follow [current instructions](../../AGENTS.md).
+
 # Citizix SEO Implementation Checklist
 
 Quick reference checklist for implementing SEO improvements.

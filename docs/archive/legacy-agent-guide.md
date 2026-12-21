@@ -1,3 +1,5 @@
+> Historical record only. Follow [current instructions](../../AGENTS.md).
+
 # Citizix Blog - AI Agent Guide
 
 > **No worktrees.** Make all changes in the current working tree; use a worktree only when the

@@ -59,3 +59,12 @@ Base: `https://api.cloudflare.com/client/v4/accounts/<account>/pages/projects/ci
 
 - `GET <base>?per_page=5` lists deployments: `id`, `short_id`, `latest_stage`, `deployment_trigger.metadata.commit_hash`.
 - `GET <base>/<id>/history/logs` returns the build log as `result.data[].line`.
+
+## Preview fails before build.sh starts
+
+If asdf requests a release named `vHUGO_VERSION`, check the Pages project's
+**Preview** environment variables separately from **Production**. Set
+`HUGO_VERSION` to the numeric Hugo version pinned in
+[CI](../.github/workflows/ci.yml), currently `0.172.4`. A literal variable name
+causes a download failure before the repository build command can run.
+Retry the preview after correcting the setting.

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Canonical agent guide for **citizix.com**. Cross-tool standard (Claude Code, Cursor, Codex, etc.). Keep it accurate; for exhaustive detail see [`.claude/agents.md`](.claude/agents.md).
+Canonical agent guide for **citizix.com**. Cross-tool standard (Claude Code, Cursor, Codex, etc.). Claude and Codex share the same instructions and skills.
 
 ## 1. Project overview
 
@@ -8,7 +8,7 @@ Citizix is a technical blog covering Linux, DevOps, databases, containers, Kuber
 
 - **Slogan:** Automate. Innovate. Optimize.
 - **Live URL:** https://citizix.com
-- **Content:** ~495 posts in `content/post/`, plus static pages in `content/page/`.
+- **Content:** Posts in `content/post/`, plus static pages in `content/page/`.
 
 ## 2. Tech stack
 
@@ -25,7 +25,7 @@ Citizix is a technical blog covering Linux, DevOps, databases, containers, Kuber
 ├── config.yaml                 # Hugo site config (YAML)
 ├── content/
 │   ├── _index.md               # Homepage content
-│   ├── post/                   # ~495 blog posts
+│   ├── post/                   # Blog posts
 │   └── page/                   # about-us, contact-us, privacy-policy, search
 ├── layouts/                    # Local theme overrides (_default, partials, shortcodes, ...)
 ├── static/                     # Favicons, robots.txt, ads.txt, images
@@ -45,7 +45,7 @@ Citizix is a technical blog covering Linux, DevOps, databases, containers, Kuber
 │   └── markdownlint.yaml       # Markdown lint
 ├── build.sh                    # Production build — Cloudflare build command; `make hugo` wraps it
 ├── Makefile
-└── .claude/agents.md           # Detailed legacy guide
+└── .agents/skills/             # Shared skills, linked from .claude/skills/
 ```
 
 **Permalinks:** posts default to `/p/:slug/`, but most posts set an explicit `url:` in front matter (e.g. `/how-to-merge-multiple-kubeconfig-files-into-one/`) which overrides. Pages -> `/:slug/`.
@@ -55,7 +55,7 @@ Citizix is a technical blog covering Linux, DevOps, databases, containers, Kuber
 | Task | Command |
 |------|---------|
 | Local dev server (incl. drafts) | `make serve` |
-| **All CI checks (run before pushing)** | **`make check`** |
+| **Required checks before pushing** | **`make check`** |
 | Production build | `make hugo` |
 | Content sanity check | `make content-sanity` |
 | Internal link check (lychee) | `make link-check` |
@@ -70,9 +70,20 @@ Citizix is a technical blog covering Linux, DevOps, databases, containers, Kuber
 | Init/update theme submodule | `git submodule update --init --recursive` |
 | Clean build artifacts | `make clean` |
 
+Use `.agents/skills/<name>/SKILL.md` for these tasks. Claude discovers the same files via symlinks.
+
+| Request | Skill |
+|---|---|
+| Write a new article | create-blog |
+| Update an existing post | refresh-post |
+| Review an article without edits | review-post |
+| Assess archive quality | audit-content |
+| Diagnose or repair links | fix-links |
+| Plan new articles and refreshes | content-strategy |
+
 ## 5. Creating a blog post
 
-**Prefer the `create-blog` skill** at `.claude/skills/create-blog/` — it scaffolds SEO-ready posts with the correct front matter and slug. When asked to create a post, use it first.
+**Prefer the `create-blog` skill** at `.agents/skills/create-blog/` — it scaffolds SEO-ready posts with the correct front matter and slug. When asked to create a post, use it first.
 
 Manual fallback: create `content/post/<kebab-slug>.md` and use the canonical front matter below. Get the date via `date -u +"%Y-%m-%dT%H:%M:%S+00:00"`.
 
@@ -88,7 +99,7 @@ categories:
   - Linux
 tags:
   - ubuntu
-draft: false
+draft: true
 ---
 ```
 
@@ -105,7 +116,7 @@ suppressing the TOC on one page would need a layout override.
 
 ## 5a. Refreshing an existing post
 
-**Prefer the `refresh-post` skill** at `.claude/skills/refresh-post/` — it audits,
+**Prefer the `refresh-post` skill** at `.agents/skills/refresh-post/` — it audits,
 validates, fixes, and modernizes an existing post (outdated versions, EOL distros,
 deprecated commands, dead links, SEO) **conservatively**, preserving the author's
 voice and structure. It sets `lastmod`, leaves the original `date` and published
@@ -121,28 +132,7 @@ age out.
 ## 6. Conventions
 
 - **File naming:** kebab-case, optional `YYYY-MM-DD-` prefix (e.g. `2021-11-12-how-to-install-erlang-on-fedora-35.md`).
-- **Categories:** pick from the list below. **Do not invent a new one** — a category with one
-  post is thin content, and the previous version of this list was wrong (it named two categories
-  that did not exist and omitted 27 that did), which is how the archive grew to 41 categories for
-  497 posts. If nothing fits, use the closest match and add a specific **tag** instead.
-
-  | Category | Posts | | Category | Posts |
-  |---|--:|---|---|--:|
-  | `Linux` | 223 | | `Terraform` | 18 |
-  | `Database` | 114 | | `DevOps` | 17 |
-  | `Containers` | 69 | | `Logging` | 13 |
-  | `Open Source` | 68 | | `Queueing` | 11 |
-  | `Kubernetes` | 65 | | `Caching` | 9 |
-  | `Monitoring` | 58 | | `GCP` | 9 |
-  | `How-To` | 47 | | `BSD` | 8 |
-  | `Automation` | 35 | | `Cloud` | 6 |
-  | `Security` | 30 | | `Infrastructure` | 6 |
-  | `Programming` | 28 | | `Virtualization` | 6 |
-  | `AWS` | 26 | | `Networking` | 5 |
-  | `CICD` | 22 | | `Web Servers` | 5 |
-  | | | | `Disaster Recovery`, `GitOps`, `AI`, `Self-Hosting` | 1–2 |
-
-  Note `CICD`, not `CI/CD` — a slash in a term makes a messy URL.
+- **Categories:** Choose from [scripts/categories.txt](scripts/categories.txt). Use the closest match and a specific tag if needed. Use `CICD`, never `CI/CD`.
 
 - **Tags:** reuse existing ones; they are free-form and specific. Use lowercase kebab-case
   (`rocky-linux`, `docker-compose`), never spaces or mixed case — variants like `rocky linux` and
@@ -157,7 +147,7 @@ age out.
 - **Description:** 150-160 chars, includes the primary keyword.
 - **No `keywords:` front matter.** The field is retired. Search engines have ignored
   `<meta name="keywords">` since 2009, so the theme no longer renders it and it is not
-  emitted in JSON-LD either. Existing values on ~141 older posts are inert; leave them
+  emitted in JSON-LD either. Existing values on older posts are inert; leave them
   alone, but do not add the field to new posts. Put the keyword work into the **title**,
   **description** and **headings**, which are what actually rank.
 - **Slug:** clean, descriptive, set via `url:`.
@@ -169,23 +159,22 @@ age out.
 
 - **No AI attribution, anywhere.** Commits and pull requests carry **no** `Co-Authored-By: Claude`
   trailer, **no** `Claude-Session:` link, and **no** "🤖 Generated with Claude Code" footer. This is
-  a personal blog under a byline; the history should read as the author's. It is enforced in three
-  places, so you do not have to remember it:
+  a personal blog under a byline; the history should read as the author's. Three safeguards help enforce this rule:
   1. `.claude/settings.json` sets `attribution` to empty strings (`commit`, `pr`) with
      `sessionUrl: false` — Claude Code never appends the footer in the first place.
-  2. `.claude/hooks/guard-attribution.sh` (a `PreToolUse` hook on `Bash`) **blocks** any
-     `git commit` / `gh pr create` / `gh pr edit` whose message or body still contains one.
+  2. `.claude/hooks/guard-attribution.sh` (a `PreToolUse` hook on `Bash`) checks
+     `git commit` / `gh pr create` / `gh pr edit` for common attribution markers.
   3. `.githooks/commit-msg` **strips** it from any commit, from any tool — run `make hooks` once
      per clone to enable it (git does not track `.git/hooks`).
 - **No worktrees. Work in the current working tree.** Make every change in the checkout the session
   started in, on whatever branch is checked out — do not run `EnterWorktree` or `git worktree add`,
   and do not create a branch per change. This overrides any global "worktree before touching files"
   rule. Use a worktree only when the user explicitly asks for one in the current conversation.
-  Small edits pile up in one tree and ship together; one PR per tweak is noise.
+  If a substantial commit is requested while on main, create one branch for the related work in this checkout. Preserve unrelated changes and stage only intended paths.
 - **Commit messages:** imperative subject; blank line; body explaining **why**. The diff already
   shows *what* changed.
 - **Never commit to `main` directly** if the change is non-trivial — branch, then open a PR.
-- **Run `make check` before pushing** anything that touches `content/`. It runs exactly what CI runs
+- **Run `make check` before pushing** anything that touches `content/`. It runs the required local checks
   (production build, content sanity, link check) in ~5s. `.githooks/pre-push` runs it automatically
   once `make hooks` is enabled; `git push --no-verify` bypasses it.
 
@@ -204,7 +193,7 @@ age out.
 
 ## 10. More detail
 
-For the exhaustive legacy guide, see [`.claude/agents.md`](.claude/agents.md).
+See [tooling](docs/tooling.md) for validation, backups and script usage.
 
 Analytics and search access (GA4, Search Console, Bing, IndexNow, AdSense) and the monthly KPI
 routine: [`docs/analytics.md`](docs/analytics.md). Cloudflare Pages deploy status and build logs (`make cf-logs`): [`docs/cloudflare.md`](docs/cloudflare.md). This repo is self-contained: keep the docs it needs in `docs/`

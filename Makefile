@@ -36,7 +36,7 @@ link-check:
 	}
 	@test -d public || { echo "public/ not found — run 'make hugo' first (or use 'make check')"; exit 1; }
 	@echo "Checking internal links in public/"
-	@lychee --no-progress --include-fragments=anchor-only --index-files index.html --exclude "(?i)^https?://" --root-dir public 'public/**/*.html'
+	@lychee --no-progress --include-fragments=anchor-only --index-files index.html --remap '^https?://(www\.)?citizix\.com/(.*) file://$(CURDIR)/public/$$2' --exclude "(?i)^https?://" --root-dir public 'public/**/*.html'
 
 # Outbound links. Deliberately NOT part of `make check`: it takes ~80s, hits the
 # network, and fails for reasons that have nothing to do with the change under
@@ -53,7 +53,8 @@ link-check-external:
 	@lychee --no-progress --config .lychee.external.toml --root-dir public 'public/**/*.html'
 
 # Everything CI enforces, in CI's order. Run this before pushing content.
-check: hugo content-sanity link-check
+check: test content-lint-changed hugo content-sanity
+	@$(MAKE) link-check
 	@echo "All checks passed."
 
 # Monthly GA4 + Search Console KPI table (markdown) for the roadmap issue. MONTH=YYYY-MM, INDEX=1 adds index coverage.
@@ -62,7 +63,7 @@ ga-report:
 
 # Ping IndexNow (Bing etc.) with URLs changed recently. Run after a deploy. DAYS=N, ALL=1.
 indexnow: hugo
-	@DAYS="$(DAYS)" ALL="$(ALL)" uv run --project scripts scripts/indexnow.py
+	@DAYS="$(DAYS)" ALL="$(ALL)" DRY_RUN="$(DRY_RUN)" uv run --project scripts scripts/indexnow.py
 
 # Cloudflare Pages: recent deployments + build log (docs/cloudflare.md). DEPLOY=<short id>, LINES=N.
 LINES ?= 60
@@ -92,3 +93,22 @@ serve:
 hugo:
 	@./build.sh
 
+
+.PHONY: clean hooks content-sanity link-check link-check-external check ga-report indexnow cf-logs refresh-triage og-image serve hugo test doctor content-lint content-lint-changed
+
+BASE ?= $(shell git merge-base HEAD origin/main 2>/dev/null || echo HEAD)
+
+test:
+	@uv run --locked --project scripts python -m unittest discover -s scripts/tests
+
+content-lint:
+	@uv run --locked --project scripts scripts/content_lint.py
+
+content-lint-changed:
+	@uv run --locked --project scripts scripts/content_lint.py --base "$(BASE)"
+
+doctor:
+	@hugo version
+	@for tool in git uv sass lychee; do "$$tool" --version || exit 1; done
+	@test -f themes/hugo-theme-stack/theme.toml || { echo 'Initialize the theme submodule'; exit 1; }
+	@git config --get core.hooksPath || echo 'Run make hooks to enable local checks'
