@@ -21,7 +21,7 @@ In this guide, we are going to learn how to install Python 2 and python 3 in Fed
 
 Related Content:
 
-- [How to Install and Configure Ansible on Rocky Linux/CentOS 8](/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/)
+- [How to Install Ansible on Rocky Linux 10 and 9 (AlmaLinux)](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/)
 - [How to Install and Configure Ansible on Fedora 35](/how-to-install-and-configure-ansible-on-fedora-35/ "https://citizix.com/how-to-install-and-configure-ansible-on-fedora-35/")
 
 Ensure you have the latest packages before proceeding:

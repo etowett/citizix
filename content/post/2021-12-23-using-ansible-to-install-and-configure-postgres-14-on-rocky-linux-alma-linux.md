@@ -37,7 +37,7 @@ To follow along, ensure that you have the following:
 
 - An updated Rocky Linux server
 - SSH access to the server with user having sudo access
-- Latest version of Ansible installed locally
+- Latest version of Ansible installed locally (see [how to Install Ansible on Rocky Linux 10 and 9 (AlmaLinux)](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/))
 
 ## Ensuring that the server is up to date
 

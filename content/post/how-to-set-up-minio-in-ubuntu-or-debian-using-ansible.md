@@ -34,7 +34,7 @@ When managing large volumes of unstructured data — images, logs, or backups �
 
 You will use a single playbook that updates the system, installs the MinIO binary, creates a dedicated user and directories, configures environment variables and a systemd service, and starts MinIO. The S3 API will listen on port **9000** and the web console on port **9001**.
 
-**Prerequisites:** Ansible installed on your control node (see [How to Install and Configure Ansible on Rocky Linux](/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/) or install via pip/apt); SSH access to one or more Ubuntu or Debian hosts; an [inventory file](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html) defining your target hosts (e.g. `citizixsrv`).
+**Prerequisites:** Ansible installed on your control node (see [How to Install and Configure Ansible on Rocky Linux](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/) or install via pip/apt); SSH access to one or more Ubuntu or Debian hosts; an [inventory file](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html) defining your target hosts (e.g. `citizixsrv`).
 
 > **Project status (as of November 2026):** the MinIO community edition is no longer maintained. Its [minio/minio](https://github.com/minio/minio) and [minio/mc](https://github.com/minio/mc) GitHub repositories are archived, and MinIO stopped publishing community images and binaries in October 2025. The `dl.min.io` download URL used in this guide now returns `410 Gone`, so the playbook's `minio_download_url` download task fails until you point it at another source. For a new setup, use RustFS instead: see [How to Run RustFS Object Storage in Docker and Compose](/how-to-run-rustfs-in-docker-and-docker-compose/). If you already run MinIO, [How to Run MinIO Object Storage in Docker and Docker Compose](/how-to-run-minio-in-docker-and-docker-compose/) covers Silo in Docker, a maintained fork that keeps the same data format.
 
@@ -372,5 +372,5 @@ For other deployment options, see [How to Run MinIO in Docker and Docker Compose
 
 - [How to Run MinIO in Docker and Docker Compose](/how-to-run-minio-in-docker-and-docker-compose/) – MinIO in containers
 - [How to Set Up MinIO as Object Storage on Rocky Linux](/how-to-set-up-minio-as-an-object-storage-in-rocky-linux-server/) – Manual MinIO on Rocky Linux
-- [How to Install and Configure Ansible on Rocky Linux](/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/) – Install Ansible
+- [How to Install and Configure Ansible on Rocky Linux](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/) – Install Ansible
 - [How to Install Docker Engine in Debian 11 Using Ansible](/how-to-install-docker-engine-in-debian-11-using-ansible/) – Ansible on Debian

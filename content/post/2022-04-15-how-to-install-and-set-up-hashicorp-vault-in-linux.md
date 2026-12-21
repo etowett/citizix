@@ -388,4 +388,6 @@ Finally, Copy the `root_token` and enter its value in the&#xA0;**Token**&#xA0;fi
 
 In this tutorial, we learned how to install and use the powerful CRUD features of Vault to store arbitrary secrets. On its own, this is already a useful but basic feature. Key/Value secrets engine is one of the secrets engines that Vault offers.
 
+If you run Kubernetes, you can sync these KV secrets into Kubernetes Secrets with the External Secrets Operator, as shown in [How to Set Up External Secrets Operator With HashiCorp Vault](/how-to-set-up-external-secrets-with-hashicorp-vault/).
+
  [1]: https://www.vaultproject.io/docs/commands/kv

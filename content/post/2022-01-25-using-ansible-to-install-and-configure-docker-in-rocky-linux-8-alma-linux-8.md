@@ -168,7 +168,7 @@ This is the full playbook to install and set up docker in Rocky Linux 8. I have 
 
 ## Run the playbook
 
-To run the playbook you need to have ansible installed. Install ansible with this pip command:
+To run the playbook you need to have ansible installed. On a Rocky Linux or AlmaLinux control node, follow [how to Install Ansible on Rocky Linux 10 and 9 (AlmaLinux)](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/). Otherwise, install ansible with this pip command:
 
 ```sh
 sudo pip install ansible

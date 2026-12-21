@@ -34,7 +34,7 @@ Puppet is shipped as several packages: **puppetserver** (runs on the JVM and com
 - Open port 8140 (ufw or firewalld), add Puppet binaries to `PATH`, and run the agent (including signing the certificate)
 - Create a simple manifest to install and enable Nginx and verify with `puppet agent -t`
 
-**Related:** [Puppet 8 on Rocky Linux/AlmaLinux 9](/how-to-install-puppet-7-server-on-rocky-linux-alma-linux-9/) · [Puppet 7 on Ubuntu 20.04](/how-to-install-and-configure-puppet-7-server-on-ubuntu-20-04/) · [Puppet 7 on Rocky Linux/CentOS 8](/how-to-install-puppet-7-server-on-rocky-linux-centos-8/) · [Ansible on Rocky Linux/CentOS 8](/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/)
+**Related:** [Puppet 8 on Rocky Linux/AlmaLinux 9](/how-to-install-puppet-7-server-on-rocky-linux-alma-linux-9/) · [Puppet 7 on Ubuntu 20.04](/how-to-install-and-configure-puppet-7-server-on-ubuntu-20-04/) · [Puppet 7 on Rocky Linux/CentOS 8](/how-to-install-puppet-7-server-on-rocky-linux-centos-8/) · [Ansible on Rocky Linux/AlmaLinux 10 and 9](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/)
 
 ---
 

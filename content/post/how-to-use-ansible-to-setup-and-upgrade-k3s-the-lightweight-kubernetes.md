@@ -30,7 +30,7 @@ Checkout these related posts:
 To follow along, you need the followjing
 
 - At least one master and one node server to set up k3s in
-- Ansible set up locally
+- Ansible set up locally (on Rocky Linux or AlmaLinux, see [how to Install Ansible on Rocky Linux 10 and 9 (AlmaLinux)](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/))
 - SSH access to all nodes
 
 ## Set up inventory file

@@ -28,6 +28,10 @@
 /how-to-install-and-configure-docker-on-debian-11/ /how-to-install-and-use-docker-on-ubuntu-26-04/ 301
 /how-to-install-and-use-docker-on-ubuntu-20-04/ /how-to-install-and-use-docker-on-ubuntu-26-04/ 301
 
+# Consolidated duplicates (#76)
+/how-to-install-and-configure-ansible-on-rocky-linux-centos-8/ /how-to-install-and-configure-ansible-on-rocky-alma-linux-9/ 301
+/how-to-install-and-configure-ansible-on-rocky-linux-centos-8 /how-to-install-and-configure-ansible-on-rocky-alma-linux-9/ 301
+
 # Consolidated duplicates, batch 2 (#137)
 /how-to-install-and-set-up-jenkins-in-centos-8/ /how-to-install-and-set-up-jenkins-in-rocky-linux-alma-linux-9/ 301
 /how-to-install-and-set-up-jenkins-in-debian-11/ /how-to-install-and-configure-jenkins-in-ubuntu-22-04/ 301

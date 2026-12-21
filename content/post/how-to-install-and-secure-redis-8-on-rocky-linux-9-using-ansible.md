@@ -31,7 +31,7 @@ If you prefer Ubuntu, check out my earlier Ansible guide for Redis 6: [How to Us
 ## Prerequisites
 
 - A Rocky Linux 9 server with sudo privileges.
-- Ansible installed on your control machine.
+- Ansible installed on your control machine. If you don't have it yet, follow [how to Install Ansible on Rocky Linux 10 and 9 (AlmaLinux)](/how-to-install-and-configure-ansible-on-rocky-alma-linux-9/) first.
 - SSH access to the target host(s).
 - A secure password you’ll use for Redis authentication.
 
