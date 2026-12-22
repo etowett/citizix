@@ -6,7 +6,7 @@ type: post
 description: "MariaDB in Kubernetes using Helm and Kustomize: deploy with overlays, manage persistent storage, secure credentials with External Secrets, and use Helmfile."
 keywords: ["kubernetes", "mariadb", "helm", "kustomize"]
 date: 2025-05-05T20:37:21+03:00
-lastmod: 2026-01-29T06:21:23+00:00
+lastmod: 2026-12-21T18:19:12+00:00
 categories:
   - Database
   - Containers
@@ -70,7 +70,7 @@ Save this under `external-secret.yaml`.
 ```yaml
 # external-secret.yaml
 ---
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: mariadb-credentials

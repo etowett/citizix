@@ -4,7 +4,7 @@ description: "External Secrets with GCP Secret Manager syncs secrets into Kubern
 author: Eutychus Towett
 type: post
 date: 2022-06-29T11:05:21+00:00
-lastmod: 2026-07-27T17:13:30+00:00
+lastmod: 2026-12-21T18:19:12+00:00
 url: /how-to-use-external-secrets-with-gcp-secrets-manager/
 categories:
   - GCP
@@ -151,13 +151,15 @@ gcloud secrets versions access latest --secret="sm-json-citizix-db-secret"
 
 ## Deploy Secret store
 
+> **API version:** the manifests below use `external-secrets.io/v1`. External Secrets Operator 3.0 no longer serves `v1beta1`, so older copies of this guide fail with `no matches for kind "SecretStore" in version "external-secrets.io/v1beta1"`. See [External Secrets Operator with HashiCorp Vault](/how-to-set-up-external-secrets-with-hashicorp-vault/) for the full upgrade note.
+
 A Secret Store is a namespaced resource that determines how your external Secret will be accessed from an authentication perspective. It contains references to Secrets that have the credentials to access the external API. External Secrets also has a ClusterSecretStore which is a global or cluster-wide SecretStore that can be referenced from all namespaces to provide a central gateway to your secrets manager. In our case we will use a SecretStore.
 
 Let us create a Secret store called `google-secret-manager` that will use the earlier defined secret `gcp-sm-sa-secret`.
 
 ```sh
 cat <<EOF | kubectl apply -f -
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: SecretStore
 metadata:
   name: google-secret-manager
@@ -190,7 +192,7 @@ Let us create an external secret for our db secret. Here we are accessing the se
 
 ```sh
 cat <<EOF | kubectl apply -f -
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: es-citizix-db-secret
@@ -250,7 +252,7 @@ We can extract json key values as secret data. External secret provides the data
 
 ```sh
 cat <<EOF | kubectl apply -f -
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: es-json-citizix-db-secret
